@@ -1,14 +1,14 @@
-# RoundedGeometry 2.3 — Unified Lean 4 Formalization & Reproducibility Suite
+# RoundedGeometry 2.4 — Unified Lean 4 Formalization & Reproducibility Suite
 
 `RoundedGeometry` is the unified, zero-custom-axiom **Lean 4.37.0** formalization and deterministic experimental reproducibility repository accompanying two companion papers on floating-point rounding geometry, critical clearance topology, and connected-component complexity:
 
 1. **Paper 1 (FMSD)** — *What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs*
    - Characterizes what the boundary-clearance field and multi-radius component counts of a fixed-precision (`binary32`) program determine across closed-cube perturbations: strong deformation retraction onto a single closed core across collision-free regular intervals (Theorem 7, Corollaries 1–2), unlabelled reachability ambiguity across an eight-program `binary32` two-level family at shifted-wall collisions (Theorem 8), exact Bell-number coding capacity $B_n$ and $2^n B_n$ across all radii simultaneously (Theorems 9–10), scene-binding via marked-component parity (Proposition 2, Theorem 11), and kernel-verified path, oblique plane-barrier, eroded-quotient, and mixed-precision origin-rebasing checkers (Theorems 3, 5, 6, 12, and Equation (35)).
 2. **Paper 2 (TCS)** — *Counting Components of Rounded Addition Guards in Three Dimensions*
-   - Classifies two-point reachability and connected-component counting for three-dimensional shared-operand rounded addition guards across both the accepted set and its ambient interior, at radius zero and under positive rational $L_\infty$ erosion: polynomial-time phase-compressed dynamic programming under bounded multi-scale interactions versus exponential labelled boundary templates (Section 3), `#P` separations on isolated parallel-row slices and two-terminal serial chains with the $\mathrm{NP} \subseteq \mathrm{SPP}$ barrier (Sections 4–5), `PSPACE`-completeness of reachability and count parity alongside `FPSPACE(poly)`-completeness of exact counting via nested quantifier slice blocks (Section 6), a sharp $> 2\varepsilon$ cell-width invariance threshold and translated-union parity readout (Theorems 7.1–7.4), and promise-preserving `PSPACE`-completeness of critical attainment at supremum $1$ even when both probes remain strictly safe at $1$ (Theorem 7.5).
+   - Classifies two-point reachability and connected-component counting for three-dimensional shared-operand rounded addition guards across both the accepted set and its ambient interior, at radius zero and under positive rational $L_\infty$ erosion: polynomial-time phase-compressed dynamic programming under bounded multi-scale interactions versus exponential labelled boundary templates (Section 3, mechanized in `Span*.lean`), `#P` separations on isolated parallel-row slices and two-terminal serial chains together with the $\mathrm{NP} \subseteq \mathrm{SPP}$ barrier (Sections 4–5, mechanized in `Rows*.lean`), `PSPACE`-completeness of reachability and count parity alongside `FPSPACE(poly)`-completeness of exact counting via nested quantifier slice blocks (Section 6, mechanized in `RoundedGuards/` and `Unified/CountingQueries.lean`), a sharp $> 2\varepsilon$ cell-width invariance threshold and translated-union parity readout (Theorems 7.1–7.4, mechanized with `Unified/CrossPaper.lean`), and promise-preserving `PSPACE`-completeness of critical attainment at supremum $1$ even when both probes remain strictly safe at $1$ (Theorem 7.5, mechanized in `Unified.Rails.Endpoint`).
 
-Canonical shared Lean source revision (covering all 268 core proof modules and 6 CLI adapters):
-`1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c`.
+Canonical shared Lean source revision (covering all **297** core proof modules and **7** CLI adapters, with **1,269** audited declarations in [Audit.lean](Audit.lean)):
+`b52c9d392483a9ff384d5ecefa34a3129778a6c7a3a8dc76df9357a8e3840085`.
 
 ---
 
@@ -16,21 +16,21 @@ Canonical shared Lean source revision (covering all 268 core proof modules and 6
 
 ```text
 .
-├── RoundedGeometry.lean      # Top-level shared Lean 4 entry point (268 modules, 887 audited declarations)
-├── RN32Proof.lean            # Paper 1 (FMSD) standalone theory entry point (87 audited declarations)
-├── Unified.lean              # Unified IEEE-754 ranks, regular filtrations & unit-promise extensions
+├── RoundedGeometry.lean      # Top-level shared Lean 4 entry point (297 modules, 1,269 audited declarations)
+├── RN32Proof.lean            # Paper 1 (FMSD) standalone theory entry point (114 modules, 87 audited declarations)
+├── Unified.lean              # Unified IEEE-754 ranks, regular filtrations, counting queries & CrossPaper bridge
 ├── Audit.lean                # Axiom audit script (permits only propext, Classical.choice, Quot.sound)
-├── lakefile.lean             # Lake 4.37.0 build configuration (5 libraries, 6 native CLI executables)
+├── lakefile.lean             # Lake 4.37.0 build configuration (5 libraries, 7 native CLI executables)
 ├── lean-toolchain            # Pinned leanprover/lean4:v4.37.0 (zero external dependencies)
 ├── release.json              # Canonical module inventory, CLI targets, and source revision digest
 ├── SHA256SUMS                # SHA-256 integrity manifest for the shared Lean 4 core & CLI fixtures
 ├── GeometryCore/             # Shared L_infty norm, continuous arcs, polygonal paths & closed-cube erosion
 ├── RN32Proof/                # Paper 1 (FMSD) candidate search, certificates, LiDAR & mixed-precision proofs
-├── RoundedGuards/            # Paper 2 (TCS) 3D quantifier-block guard reductions & sharp width bounds
-├── Unified/                  # Unified floating-point semantics, regular-gap isotopy & Theorem 7.5 machine
-├── cli/                      # 6 Lean console executables (rn32_*, guard_words, rounded_reference)
-├── tests/                    # Native CLI & rounding regression drivers and fixtures
-├── bridge/                   # Cross-paper bridge CrossPaper.lean (13 audited declarations) + verify.py
+├── RoundedGuards/            # Paper 2 (TCS) Sections 3–7: Span*, Rows*, QBF slice blocks & sharp width bounds
+├── Unified/                  # Unified floating-point semantics, regular-gap isotopy, CountingQueries, CrossPaper & Endpoint
+├── cli/                      # 7 Lean console executables (rn32_*, guard_words, row_words, rounded_reference)
+├── tests/                    # Native CLI & rounding regression drivers (incl. compare_words.py & compare_rows.py)
+├── bridge/                   # Isolated dual-kernel replay harness for Unified/CrossPaper.lean (13 declarations)
 ├── critical_layers/          # Paper 1 CriticalLayers 1.0.0 library (110 modules) + scene/SceneCheck.lean
 ├── artifacts/
 │   ├── fmsd/                 # Paper 1 & Supplement (C1–C4, S1–S9) checks, Dear ImGui, LAS/LAZ & Z3 suites
@@ -39,7 +39,7 @@ Canonical shared Lean source revision (covering all 268 core proof modules and 6
 ├── docs/zh/                  # Archived Chinese mathematical notes and Chinese overview
 ├── verify.py / .cmd / .sh    # Integrity check, clean Lake build, dual fresh kernel replay & axiom audit
 ├── export.py                 # Standalone package exporter (--paper FMSD / TCS / Endpoint)
-├── benchmark.py              # Five-suite paired timing benchmark driver
+├── benchmark.py              # Paired timing benchmark driver
 ├── CITATION.cff              # Repository and companion-paper citation metadata
 └── LICENSE                   # Apache License 2.0 (third-party fixture notices retained in place)
 ```
@@ -48,11 +48,11 @@ Canonical shared Lean source revision (covering all 268 core proof modules and 6
 
 ## Theorem & Documentation Maps
 
-- **Shared Unified Semantics & Filtrations**: [THEOREMS.md](THEOREMS.md)
+- **Shared Unified Semantics, Counting Queries & Filtrations**: [THEOREMS.md](THEOREMS.md)
 - **Paper 1 (FMSD) Theorem Map**: [FMSD_THEOREMS.md](FMSD_THEOREMS.md), [critical_layers/CriticalLayers/THEOREMS.md](critical_layers/CriticalLayers/THEOREMS.md), and [artifacts/fmsd/README.md](artifacts/fmsd/README.md)
-- **Paper 2 (TCS) Theorem Map**: [TCS_THEOREMS.md](TCS_THEOREMS.md) and [artifacts/tcs/README.md](artifacts/tcs/README.md)
+- **Paper 2 (TCS) Complete Sections 3–7 Theorem Map (469 Declarations)**: [TCS_THEOREMS.md](TCS_THEOREMS.md) and [artifacts/tcs/README.md](artifacts/tcs/README.md)
 - **Unit-Supremum Promised Reachability (`Unified.Rails.Endpoint`, Paper 2 Theorem 7.5)**: [ENDPOINT.md](ENDPOINT.md)
-- **Cross-Paper Marked-Component & Parity Bridge (`CrossPaper`)**: [bridge/CrossPaper.lean](bridge/CrossPaper.lean)
+- **Cross-Paper Marked-Component & Parity Bridge (`CrossPaper`)**: [Unified/CrossPaper.lean](Unified/CrossPaper.lean)
 - **Chinese Reference Notes**: [docs/zh/README.md](docs/zh/README.md) and [docs/zh/proof/](docs/zh/proof/)
 
 ---
@@ -86,24 +86,24 @@ python -B artifacts/fmsd/check.py --critical
 ### 2. Full Lean 4.37.0 Build, Dual `--fresh` Kernel Replay & Axiom Audits
 
 ```sh
-# 1. Shared RoundedGeometry 2.3 core (268 modules, 6 CLIs, 887 audited declarations + native regressions)
+# 1. Shared RoundedGeometry 2.4 core (297 modules, 7 CLIs, 1,269 audited declarations + native regressions)
 python -B verify.py
 # (Use --proofs to skip native CLI regressions, or --serial on memory-constrained machines.)
 
-# 2. Cross-paper bridge CrossPaper.lean (13 audited declarations + dual fresh kernel replays)
+# 2. Isolated replay of the 13 CrossPaper bridge declarations
 python -B bridge/verify.py
 
 # 3. Paper 1 CriticalLayers 1.0.0 (110 modules) and named-scene comparator SceneCheck.lean
 python -B artifacts/fmsd/check.py --layers
 python -B artifacts/fmsd/check.py --scene
 
-# 4. Paper 2 Lean-to-Python 202,440-endpoint guard comparison & Theorem 7.5 endpoint export check
+# 4. Paper 2 Lean-to-Python 202,440-endpoint QBF check, 40,384-endpoint row/serial check & Theorem 7.5 check
 python -B artifacts/tcs/check.py --lean
 ```
 
 ### 3. Exporting Standalone Per-Paper Lean Bundles
 
-To extract self-contained Lean 4 packages along exact `import` closures (for FMSD, TCS, or the Theorem 7.5 `Endpoint` subproject) into a new external directory:
+To extract self-contained Lean 4 packages along exact `import` closures (FMSD: 114 modules / 87 audits; TCS: 90 modules / 469 audits; Endpoint: 171 modules / 454 audits) into a new external directory:
 
 ```sh
 python -B export.py --paper FMSD TCS Endpoint --out ../exported_bundles
@@ -114,8 +114,8 @@ python -B export.py --paper FMSD TCS Endpoint --out ../exported_bundles
 ## Trusted Computing Base & Scope Boundaries
 
 - **Real Geometry Hypothesis**: Continuous topological statements quantify explicitly over linearly ordered fields satisfying the least-upper-bound property (`RN.CompleteD K`), without axiomatizing floating-point rounding, wire incidences, or cellular homology.
-- **Axiom Gate**: Every audited theorem in `Audit.lean` (887), `bridge/BridgeAudit.lean` (13), `critical_layers/CriticalLayers/Audit.lean`, and `critical_layers/scene/Audit.lean` is checked to depend exclusively on subsets of Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with both `leanchecker --fresh` and `leanchecker-paranoid --fresh` replaying the full root environment closures from scratch.
-- **Formal vs. Paper Boundaries**: In Paper 2, Lean formalizes the 3D guard reductions, sharp cell-width threshold, exact probe spectra, de Bruijn QBF normalization, rule-writer transition counts, and bounded-countdown search state widths; phase compression (Section 3), restricted-family `FP`/`#P` reductions (Sections 4–5), and multitape Turing-machine bit/tape accounting remain mathematical proofs in the manuscript. Compiler toolchains, OS I/O, and external C++17 / Python / Z3 drivers lie outside the Lean kernel TCB.
+- **Axiom Gate**: Every audited theorem in `Audit.lean` (1,269, including the 13 `CrossPaper` bridge declarations), `critical_layers/CriticalLayers/Audit.lean` (1,899), and `critical_layers/scene/Audit.lean` is checked to depend exclusively on subsets of Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with both `leanchecker --fresh` and `leanchecker-paranoid --fresh` replaying the full root environment closures from scratch.
+- **Formal vs. Paper Boundaries**: In Paper 2, Lean formalizes the Section 3 seam algebra, phase recurrence, compressed evaluation DAGs, and two-track exponential boundary-template lower bounds (`Span*.lean`); the Section 4–5 parallel-row and serial-chain physical component counts, monotone 2-CNF / parsimonious NAND-circuit single-query reductions, accepting-tree witness depth bounds, and parametric `NP ⊆ SPP` gap construction (`Rows*.lean`); and the Section 6–7 3D QBF reductions, bitwise counting-query reconstruction (`Unified/CountingQueries.lean`), sharp cell-width threshold, exact probe spectra, de Bruijn QBF normalization, rule-writer transition counts, and bounded-countdown search state widths. Deriving periodicity certificates directly from arbitrary unstructured inputs, standard Boolean source-problem completeness theorems, and low-level multitape Turing-machine head/arithmetic bit costs remain mathematical arguments in the manuscript. Compiler toolchains, OS I/O, and external C++17 / Python / Z3 drivers lie outside the Lean kernel TCB.
 
 ---
 

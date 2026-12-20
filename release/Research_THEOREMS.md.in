@@ -5,6 +5,8 @@ Paper-specific theorem tables are in [FMSD_THEOREMS.md](FMSD_THEOREMS.md) and [T
 ## Shared Geometric Core & Unified Interface (`namespace Unified`)
 
 - [GeometryCore/Paths](GeometryCore/Paths.lean), [Arcs](GeometryCore/Arcs.lean), and [Cubes](GeometryCore/Cubes.lean): $L_\infty$ norm, continuous arcs, polygonal paths, connected components, and closed-cube erosion.
+- [SpanDAG](RoundedGuards/SpanDAG.lean), [SpanPhysical](RoundedGuards/SpanPhysical.lean), [RowsTheorems](RoundedGuards/RowsTheorems.lean), and [RowsBranches](RoundedGuards/RowsBranches.lean): Section 3 phase-compressed seam evaluation plans and exponential boundary-template lower bounds; Section 4–5 parallel/serial physical counts, monotone 2-CNF / NAND-circuit single-query reductions, and conditional `GapP` witness trees.
+- [CountingQueries](Unified/CountingQueries.lean) and [CrossPaper](Unified/CrossPaper.lean): end-to-end binary QBF counting-query reconstruction and the 13 cross-paper marked-component and parity-readout bridge theorems.
 - [code_eq, code32, code64](Unified/Formats.lean), [round_iff](Unified/Rounding.lean), [addition_exact](Unified/IEEEBridge.lean): unified rank coordinates, ties-to-even midpoints, finite rank bounds, and overflow.
 - [Diagram.correct](Unified/Diagram.lean), [Program.spectrum](Unified/Program.lean): multi-format critical-radius spectra over positive-dimensional rational boxes.
 - [Legacy.binary_eq, Legacy.exact_eq](Unified/FrontEnd.lean), [Legacy.certificate_agreement](Unified/Agreement.lean): front-end equivalence and solver/certificate agreement across common denominators.

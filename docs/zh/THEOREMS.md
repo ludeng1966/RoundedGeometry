@@ -2,6 +2,14 @@
 
 两篇的独立定理表分别在 [FMSD_THEOREMS.md](../../FMSD_THEOREMS.md) 和 [TCS_THEOREMS.md](../../TCS_THEOREMS.md)，完整研究版另有下列接口。此处路径均相对于本包根目录。实数层按定理所列条件使用具有最小上界性质的线性有序域，`RN.CompleteD K` 是显式假设。有理数承担可执行计算。
 
+## 第二篇论文的计数归约
+
+[第二篇定理表](../../TCS_THEOREMS.md)逐项列出第 3–5 节的新增结果。用 `Wiring.Rows.CNF.single_query` 从两柱实例的连续分量数恢复 3-CNF 的模型数。用 `Wiring.Rows.Circuit.circuit_query` 可直接从二输入 NAND 电路出发。具体复验见 `tests/compare_rows.py`。
+
+[Unified/CountingQueries](../../Unified/CountingQueries.lean) 的 `stream_queries` 把任意编码 QBF 的正规化接到原始三表归约，在同一个平移量下处理指定半径窗口和两条轨道。`bit_reconstruction` 在给定各输出位的零测试公式时，证明恰好用输出位数次精确计数恢复原自然数。[Unified/CrossPaper](../../Unified/CrossPaper.lean) 纳入 R4.7 原先单独复验的 13 条桥接声明。
+
+仍使用明确的复杂性论前提。[SpanDAG](../../RoundedGuards/SpanDAG.lean) 从周期性和降层条件构造共享计算计划，验证接缝序列、摘要求值和节点上界。[SpanPhysical](../../RoundedGuards/SpanPhysical.lean) 在两条连续轨道上证明边界读出接口的指数下界。[RowsBranches](../../RoundedGuards/RowsBranches.lean) 验证并行计数和条件性差值构造的接受路径数及按猜测、分支、文字测试计费的路径深度。一般输入的完整相位压缩实现、任意半径计数的多带机空间核算、标准复杂性类的完备性和电路族的一致生成均未在这里推出。半径 1 的承诺问题与一般计数的上界分开陈述。
+
 ## 承诺端点的独立研究拓展
 
 [承诺问题定理表与边界](ENDPOINT.md)列出从嵌套闭 QBF、规范公式和源比特串到两种精确谱的证明、完整程序中的字表及其编解码、上界所用的空间分析与检查范围。主入口是 [hardness 和 upper](../../Unified/PromiseComplexity.lean)。[补充分类器](../../Unified/PromiseClassify.lean)还可以识别承诺本身。本拓展不改变两篇论文原有的验证入口。
@@ -38,4 +46,4 @@
 | [quick_eq](../../Unified/Quick.lean)，[bracket_iff、index_eq、exact_round](../../Unified/Selector.lean) | 清分母得到整数比较。指数估计只给出候选秩，需通过左右相邻墙验证，否则回退到单调搜索。结论不依赖估计恰好正确。 |
 | [Wiring.Frame.batch_eq](../../RoundedGuards/FastWords.lean) | 原字表只生成一次，填充和竖直平移恢复两份对照，列表的顺序和重复项完全一致。 |
 
-[Audit.lean](../../Audit.lean) 合计列出 887 项审计，根模块闭包包括 268 个本地模块。枚举适合有限小网格。性能对照是特定输入的复验，未给出普遍耗时保证。
+[Audit.lean](../../Audit.lean) 合计列出 1269 项审计，根模块闭包包括 297 个本地模块。枚举适合有限小网格。性能对照是特定输入的复验，未给出普遍耗时保证。

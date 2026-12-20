@@ -61,8 +61,9 @@ if args.lean:
     if not shutil.which('lake'):
         sys.exit('Use Lean 4.37.0 with lake on PATH.')
     run(repo_root,sys.executable,'-X','utf8','-B','-u','verify.py','--proofs')
-    run(repo_root,'lake','build','guard_words')
+    run(repo_root,'lake','build','guard_words','row_words')
     check('compare_words')
+    check('compare_rows')
     check('unit_bypass','--lean')
 
 check('extra/derived')

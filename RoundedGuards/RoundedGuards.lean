@@ -5,3 +5,11 @@ import EightRows
 import Reduction
 import Evaluation
 import FastWords
+import RowsSize
+import RowsCircuit
+import SpanGraph
+import SpanPhase
+import SpanLeaf
+import RowsBranches
+import SpanDAG
+import SpanPhysical

@@ -1,8 +1,8 @@
-# RoundedGeometry 2.3 · 统一 Lean 4 形式化理论库
+# RoundedGeometry 2.4 · 统一 Lean 4 形式化理论库
 
-本仓库是两篇舍入几何论文与半径 1 承诺可达性研究拓展的统一 Lean 4 源码库。理论入口为 `import RoundedGeometry`，包含 **268** 个项目证明模块、**6** 个控制台适配器与 **887** 项无自定义公理的具名定理审计（仅允许 `propext`、`Classical.choice`、`Quot.sound` 的子集）。
+本仓库是两篇舍入几何论文与半径 1 承诺可达性研究拓展的统一 Lean 4 源码库。理论入口为 `import RoundedGeometry`，包含 **297** 个项目证明模块、**7** 个控制台适配器与 **1,269** 项无自定义公理的具名定理审计（仅允许 `propext`、`Classical.choice`、`Quot.sound` 的子集）。
 
-共享源版本（覆盖全部证明模块与 CLI 适配器）：`1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c`。
+共享源版本（覆盖全部证明模块与 CLI 适配器）：`b52c9d392483a9ff384d5ecefa34a3129778a6c7a3a8dc76df9357a8e3840085`。
 
 ## 仓库目录结构
 

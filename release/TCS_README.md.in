@@ -1,8 +1,10 @@
 # Counting Components of Rounded Addition Guards in Three Dimensions
 
-This standalone artifact uses `import RoundedGuards`. It contains the reduction, real geometry, word generation and evaluation proofs, the native adapter, regression inputs and verification record. All dependencies on the common geometry library are included locally. No sibling project is needed.
+This standalone artifact uses `import RoundedGuards`. It contains the reduction, real geometry, word generation and evaluation proofs, two native adapters, regression inputs and verification record. All dependencies on the common geometry library are included locally. No sibling project is needed.
 
-The native test compares 75 normalized formulas, 225 generated lists, 50,610 rectangles and 202,440 endpoint ranks against an independent Python construction. It checks the probes, bounds, truth values, multiplicities and rejection of an out-of-scope literal. The exact order of the optimized lists is also proved in Lean.
+The [proof map](THEOREMS.md) covers the parallel and serial row generators, the boundary summary lemmas and the normalized QBF reduction. The extra `row_words` test checks 426 layouts on both tracks against an independent tick constructor and scanner. It compares 40,384 endpoint ranks including multiplicities and checks the opening examples, repeated and complementary literals, unsatisfiable formulas, and the unused-bit decoder.
+
+The QBF test compares 75 normalized formulas, 225 generated lists, 50,610 rectangles and 202,440 endpoint ranks against an independent Python construction. It checks the probes, bounds, truth values, multiplicities and rejection of an out-of-scope literal. The exact order of the optimized lists is also proved in Lean.
 
 ## Reproduction
 
@@ -20,4 +22,4 @@ Running `verify.py` writes verification logs and its summary result to `rerun/re
 
 ## Source identity
 
-The common Lean source revision is `{{REVISION}}`. It covers the complete research library and all six Lean console adapters. [release.json](release.json) identifies this package's {{MODULES}} local proof modules, entry points and audit size. File hashes for this distribution are in [SHA256SUMS](SHA256SUMS).
+The common Lean source revision is `{{REVISION}}`. It covers the complete research library and all seven Lean console adapters. [release.json](release.json) identifies this package's {{MODULES}} local proof modules, entry points and audit size. File hashes for this distribution are in [SHA256SUMS](SHA256SUMS).

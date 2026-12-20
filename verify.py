@@ -17,8 +17,8 @@ EXCLUDED = {".git", ".lake", "__pycache__", "rerun", "bridge", "critical_layers"
 ROLES = {
     "Endpoint": ("Unified.PromiseLanguages", ()),
     "FMSD": ("RN32Proof", ("Main", "MarginMain", "CoupledMain", "ReferenceMain")),
-    "TCS": ("RoundedGuards", ("EmitMain",)),
-    "Research": ("RoundedGeometry", ("Main", "MarginMain", "CoupledMain", "ReferenceMain", "EmitMain", "RoundedMain")),
+    "TCS": ("RoundedGuards", ("EmitMain", "RowsMain")),
+    "Research": ("RoundedGeometry", ("Main", "MarginMain", "CoupledMain", "ReferenceMain", "EmitMain", "RowsMain", "RoundedMain")),
 }
 
 def sources(d):
@@ -112,6 +112,7 @@ def checks(info, proofs):
         yield "certificates",[sys.executable,"-B","tests/replay.py"]
     if role!="FMSD":
         yield "words",[sys.executable,"-B","tests/compare_words.py"]
+        yield "rows",[sys.executable,"-B","tests/compare_rows.py"]
 
 def validate(d, info, tag, s):
     if tag=="audit":
@@ -132,6 +133,9 @@ def validate(d, info, tag, s):
     elif tag=="words":
         if "PASS Lean/Python 75 formulas, 225 lists, 50610 rectangles, 202440 endpoint ranks; invalid literal rejected" not in s:
             raise ValueError("Incomplete table comparison")
+    elif tag=="rows":
+        if "PASS rows 426 layouts, 852 tracks, 40384 endpoint ranks, 4 invalid inputs rejected" not in s:
+            raise ValueError("Incomplete parallel and serial comparison")
     elif tag=="rounding":
         if "PASS 7700 rank comparisons, 1540 midpoints, 5 malformed rows rejected" not in s:
             raise ValueError("Incomplete boundary checks")

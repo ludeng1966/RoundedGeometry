@@ -1,6 +1,6 @@
 # Counting Components of Rounded Addition Guards in Three Dimensions
 
-This directory contains the deterministic geometric scan suite, forward-rounding 3D block-flooding checks, eight-row QBF circuit ablations, figure/table verification data, and Theorem 7.5 unit-bypass regressions for Paper 2 (*Counting Components of Rounded Addition Guards in Three Dimensions*, TCS). The shared `RoundedGeometry 2.3` Lean 4.37.0 library resides at the [repository root](../../README.md), and the cross-paper bridge resides in [`../../bridge/`](../../bridge/CrossPaper.lean).
+This directory contains the deterministic geometric scan suite, forward-rounding 3D block-flooding checks, eight-row QBF circuit ablations, figure/table verification data, and Theorem 7.5 unit-bypass regressions for Paper 2 (*Counting Components of Rounded Addition Guards in Three Dimensions*, TCS). The shared `RoundedGeometry 2.4` Lean 4.37.0 library resides at the [repository root](../../README.md), and the cross-paper bridge resides in [`../../bridge/`](../../Unified/CrossPaper.lean).
 
 ## Independent experimental supplement & verification
 
@@ -70,7 +70,7 @@ Within the negative target ranges $(-2P,-3)$ used by our benchmarks, coordinates
 | Figure 9 | `figures/thick.tex`, `evidence/diagram_checks.py` and `evidence/width_check.py` | Planar cross-section of two width-`6*eps` rank products confirming rank-set inclusion at centers `6.5`, `7.5`, and `9` under either wall ownership (illustrating the paper proof of Theorem 7.1). |
 | Figure 10 and Table S7 | `figures/spectrum.tex`, `evidence/spectrum_check.py`, `../../Unified/ExactRails.lean` | The exact intervals concern the original pair of probes. The three counts are guaranteed together when twice the query radius is strictly below the half-spacing. |
 | Appendix A, Table A.1 | `evidence/eight_row.json` | Stores outer-to-inner prefixes, signed clauses, normalized prefixes, ground-truth Booleans, and `(count, probe, slice_boxes)` triples for `W`, `W+`, and their separated union. |
-| Theorem 7.4, Figure S2 and Table S8 | `evidence/parity_endpoint.py` and `../../bridge/CrossPaper.lean` | A count of the translated union at radius 1/4 predicts the answers for the unfilled pair at radius 1. The positive-radius transfer follows from the proofs and the inputs are the archived zero-radius scans. |
+| Theorem 7.4, Figure S2 and Table S8 | `evidence/parity_endpoint.py` and `../../Unified/CrossPaper.lean` | A count of the translated union at radius 1/4 predicts the answers for the unfilled pair at radius 1. The positive-radius transfer follows from the proofs and the inputs are the archived zero-radius scans. |
 | Theorem 7.5 and Appendix B | `evidence/unit_bypass.py` and `../../Unified/PromiseSpectrum.lean` | Independent 3D rank-inversion and eroded upper/lower sandwich scan on the modified three-word bypass lists, verifying probe safety at 1, bypass connectivity below 1, `[0,1]` vs `[0,1)` truth separation, channel-deletion failure, and exact agreement with `Unified.Rails.Endpoint` under `--lean`. |
 | Table A.2 | [`../../RoundedGuards/`](../../RoundedGuards/) and [`../../Unified/`](../../Unified/) | The reduction derives the count identity directly from the emitted guard lists. The shared development adds the exact radius, endpoint convention and common scale. |
 

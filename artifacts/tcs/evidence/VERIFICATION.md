@@ -45,7 +45,7 @@ Table S5 checks rational one-cell instances in `evidence/width_check.py`. Table 
 
 ## Connecting the count to the critical radius
 
-The separate module [CrossPaper.lean](../../../bridge/CrossPaper.lean) imports `RoundedGeometry`. To replay it run `python -B check.py --bridge` at the archive root. The wrapper checks the shared manifest, copies the listed files to a temporary project and adds one library target in that copy. It requires a local Lean 4.37.0 toolchain with both checkers on PATH. It preserves the shared release byte for byte. Fresh runs write to `evidence/bridge/rerun/`. Run `python -B ../../../bridge/verify.py` to execute the isolated build, axiom audit, and two fresh kernel replays (writing logs to `bridge/rerun/`). The audit covers 13 names in this extension separately from the 887 selected names in the shared release.
+The separate module [CrossPaper.lean](../../../Unified/CrossPaper.lean) imports `RoundedGeometry`. To replay it run `python -B check.py --bridge` at the archive root. The wrapper checks the shared manifest, copies the listed files to a temporary project and adds one library target in that copy. It requires a local Lean 4.37.0 toolchain with both checkers on PATH. It preserves the shared release byte for byte. Fresh runs write to `evidence/bridge/rerun/`. Run `python -B ../../../bridge/verify.py` to execute the isolated build, axiom audit, and two fresh kernel replays (writing logs to `bridge/rerun/`). The audit covers 13 names in this extension separately from the 887 selected names in the shared release.
 
 | Declarations in `CrossPaper` | What is proved |
 | --- | --- |

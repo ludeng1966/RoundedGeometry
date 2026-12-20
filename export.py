@@ -13,11 +13,11 @@ import verify
 HERE=Path(__file__).resolve().parent
 BINS={"Main":"rn32_dag_checker", "MarginMain":"rn32_margin_checker",
       "CoupledMain":"rn32_fiber_checker","ReferenceMain":"rn32_reference",
-      "EmitMain":"guard_words","RoundedMain":"rounded_reference"}
+      "EmitMain":"guard_words","RowsMain":"row_words","RoundedMain":"rounded_reference"}
 PAPERS=("FMSD","TCS")
 
 def revision(ms):
-    # Includes the roots, the dependency closure and the six IO adapters.
+    # Includes the roots, the dependency closure and the seven IO adapters.
     h=hashlib.sha256()
     for name,p in sorted(ms.items()):
         if name not in {"Audit","lakefile"}:
@@ -39,7 +39,7 @@ def lakefile(role, proof):
     for name in sorted(proof):
         top=name.split('.')[0]
         groups[top if top in groups else "RoundedGuards"].append(name)
-    rows=["import Lake","open Lake DSL","package RoundedGeometry where",'  version := v!"2.3.0"']
+    rows=["import Lake","open Lake DSL","package RoundedGeometry where",'  version := v!"2.4.0"']
     for group,ns in groups.items():
         if not ns:
             continue
@@ -89,14 +89,14 @@ def common(d,dest,role,ms):
     if role not in ("TCS","Endpoint"):
         files.extend([tests/"reference.py",tests/"replay.py",*(tests/"data").glob("*")])
     if role not in ("FMSD","Endpoint"):
-        files.extend(tests/n for n in ("compare_words.py","eight.py","eight_row.json","geometry.py"))
+        files.extend(tests/n for n in ("compare_words.py","compare_rows.py","eight.py","eight_row.json","geometry.py"))
     if role=="Research":
         files.append(tests/"rounding.py")
     for p in files:
         if p.is_file():copy(p,dest/p.relative_to(d))
     put(dest/"lakefile.lean",lakefile(role,proof))
     put(dest/"Audit.lean",audit_text(d,role))
-    meta=dict(package=role,version="2.3.0",revision=revision(ms),root=lib,
+    meta=dict(package=role,version="2.4.0",revision=revision(ms),root=lib,
               modules=sorted(proof),executables={w:BINS[w] for w in wrappers},
               audit_count=len(verify.names(dest)))
     put(dest/"release.json",json.dumps(meta,indent=2)+"\n")

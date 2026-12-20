@@ -1,8 +1,13 @@
-import RoundedGeometry
+import RN32Proof
+import RoundedGuards
+import Unified.Agreement
+import Unified.ComponentMaps
+import Unified.Levels
+import Unified.PromiseLanguages
 
 /-!
 Endpoint tests and component counts.
-Built against the unmodified mathematical modules of RoundedGeometry 2.3.
+From the R4.7 bridge, integrated into the shared proof root.
 -/
 open Lean.Grind Std
 namespace CrossPaper
