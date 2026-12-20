@@ -1,0 +1,8 @@
+(2, 0, 0) 40 samples, 8 exact midpoints, 6 overflow
+(2, -3, 3) 160 samples, 32 exact midpoints, 6 overflow
+(3, -4, 2) 320 samples, 64 exact midpoints, 6 overflow
+(4, 1, 5) 480 samples, 96 exact midpoints, 6 overflow
+(5, -8, 5) 2400 samples, 480 exact midpoints, 6 overflow
+(24, -126, 127) 2150 samples, 430 exact midpoints, 6 overflow
+(53, -1022, 1023) 2150 samples, 430 exact midpoints, 6 overflow
+PASS 7700 rank comparisons, 1540 midpoints, 5 malformed rows rejected

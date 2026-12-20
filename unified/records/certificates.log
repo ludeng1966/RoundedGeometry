@@ -1,0 +1,20 @@
+pair_open.stmt 2 inline ACCEPT
+pair_open.stmt 2 pair_open.quotient ACCEPT
+pair_open.stmt 2 pair_open-mutant.quotient REJECT quotient
+pair_max.stmt 2 inline ACCEPT
+pair_max.stmt 2 pair_max.quotient ACCEPT
+pair_max.stmt 2 pair_max-mutant.quotient REJECT quotient
+seam_handoff_2d.rstmt 1/67108864 seam_handoff_2d.qcert ACCEPT
+seam_return.rstmt 3/134217728 seam_max.cert ACCEPT
+seam_return.rstmt 1/67108864 seam_max.cert REJECT certificate
+seam_return.rstmt 1/33554432 seam_max.cert REJECT certificate
+sensor_handoff_8d.rstmt 3/1000 upper.cert ACCEPT
+sensor_handoff_8d.rstmt 31/10000 control.cert ACCEPT
+sensor_handoff_8d.rstmt 3/1000 control.cert REJECT certificate
+sensor_handoff_8d.rstmt 3/1000 sensor_max.cert ACCEPT
+oblique_detour_5d.stmt 29 hcut.cert ACCEPT
+oblique_detour_5d.stmt 0 hcut.cert REJECT certificate
+voxel_16pts.las100 7/800 voxel_16pts_las100_open.cert ACCEPT
+voxel_16pts.stmt 9395241/1073741824 voxel_16pts_stmt_open.cert ACCEPT
+voxel_16pts.stmt 7/800 stmt-yes-7_800.cert ACCEPT
+PASS 19 expected decisions
