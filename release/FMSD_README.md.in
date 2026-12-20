@@ -1,0 +1,23 @@
+# Certified connectivity and robustness of rounded relative coordinates
+
+This standalone artifact uses `import RN32Proof`. It contains the proof modules needed by this paper, its four console adapters, the regression inputs and the verification record. The common geometry files and the finite-coordinate cache are included locally. No sibling project is needed.
+
+The default native replay checks eight binary endpoint queries, one rational endpoint query, two malformed inputs and nineteen margin-certificate decisions, including six deliberately rejected certificates. The endpoint solver used here is the specialized `rn32_reference`.
+
+## Reproduction
+
+Use Lean 4.37.0, its native compiler, `lake`, `leanchecker`, `leanchecker-paranoid` and Python 3.10 or later with assertions enabled. The project has no external Lake or Python dependencies. Extract to a short writable path. At the project root run
+
+    python -B verify.py
+
+On Windows, `verify.cmd` runs the same checks. On Unix, `sh verify.sh` does so. Set `LEAN_BIN` to the toolchain bin directory if it is outside PATH. For the launchers, `RG_PYTHON` may point to a particular Python executable.
+
+The default checks file integrity and local imports, builds the project, then runs both complete `--fresh` kernel replays in separate processes. A third process group runs the axiom audit and regression tests. Use `--serial` on a memory-constrained host. Use `--proofs` to omit native regression tests or `--integrity` to check only the file and import inventory. Start from a new extraction for a clean build.
+
+[The theorem map](THEOREMS.md) gives assumptions, scope and source links. [Audit.lean](Audit.lean) lists all {{AUDIT}} selected declarations. Their reported axiom sets must be subsets of `propext`, `Classical.choice`, `Quot.sound`. Both replay tools come from the Lean toolchain. They replay the dependency closure of the library root, including local definitions outside the selection. Console adapters compile separately. The compiler, runtime, Python tests and file I/O remain outside the mathematical proofs.
+
+Running `verify.py` writes verification logs and its summary result to `rerun/results.json` (and `rerun/*.log`). SHA256SUMS covers the delivered files except itself. Generated `.lake/`, `rerun/` and `__pycache__/` directories are ignored.
+
+## Source identity
+
+The common Lean source revision is `{{REVISION}}`. It covers the complete research library and all six Lean console adapters. [release.json](release.json) identifies this package's {{MODULES}} local proof modules, entry points and audit size. File hashes for this distribution are in [SHA256SUMS](SHA256SUMS).

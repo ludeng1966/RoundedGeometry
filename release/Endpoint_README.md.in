@@ -1,0 +1,19 @@
+# 半径 1 的承诺可达性 · Lean 4
+
+本包随附[数学证明](proof/PROOF.zh.md)、[定理对应与覆盖边界](THEOREMS.md)、[原字表](proof/WIRING.zh.md)、[位编码和复杂度说明](proof/ENCODING.zh.md)、[承诺识别](proof/PROMISE.zh.md)（本地复验结果将写入 `rerun/results.json`）。专题包可以独立使用。完整研究库按本专题的实际 import 依赖导出 {{MODULES}} 个本地模块。入口为 `import {{ROOT}}`。
+
+在统一库的命名空间 `Unified.Rails.Endpoint` 中，[hardness](Unified/PromiseComplexity.lean) 从任意嵌套闭 QBF 的比特串给出合法目标和精确谱。真假两类在半径 1 的两个探针都安全。[reduction](Unified/PromiseTheorem.lean) 是从规范 QBF 开始的版本。[upper](Unified/PromiseComplexity.lean) 给出承诺输入的判定、停止界和搜索工作状态长度。对几何判定用具有最小上界性质的线性有序域，`RN.CompleteD K` 是显式条件。对图灵机上的 PSPACE 完全性，归约和空间分析还需使用数学证明中的标准复杂性论证。
+
+[classify_iff](Unified/PromiseClassify.lean) 还给出承诺外输入的识别。对应的两个附加查询只用于分类器，主问题仍直接进行一次闭立方体测试。
+
+## 复验
+
+使用 Lean 4.37.0、lake、leanchecker、leanchecker-paranoid 和 Python 3.10 或以上版本。不需要 mathlib、第三方 Python 包、原项目路径、论文或另一份源码包。解压到可写目录。Windows 双击 `verify.cmd`，Unix 用 `sh verify.sh`，也可在根目录执行
+
+    python -B verify.py
+
+如果 Lean 命令不在 PATH，设置 LEAN_BIN 为工具链 bin 目录。两个启动脚本可用 RG_PYTHON 指定 Python。低内存环境可加 `--serial`。仅检查完整性和依赖清单可用 `--integrity`。
+
+默认验证文件校验和、依赖闭包、Lean 构建、两次完整 `--fresh` 内核重放和 [Audit.lean](Audit.lean) 的 {{AUDIT}} 项专题公理报告，不运行完整研究库的命令行回归。只接受 propext、Classical.choice、Quot.sound 的子集。运行 `verify.py` 后，核验日志与汇总结果写入 `rerun/`（含 `rerun/results.json`）。SHA256SUMS 排除其自身、.lake、rerun 与 __pycache__。精简包与完整研究库共享 Lean 源版本 `{{REVISION}}`，实际所含文件逐项校验。
+
+若只需查看顶层命题，打开 [Unified/PromiseComplexity.lean](Unified/PromiseComplexity.lean)。上界的搜索控制状态与本地算术分开计量。代码中的穷举参考求解器不承担空间上界。

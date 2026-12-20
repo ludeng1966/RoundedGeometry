@@ -1,0 +1,11 @@
+/.lake/
+/build/
+/rerun/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.exe
+*.out
+.DS_Store
+Thumbs.db
