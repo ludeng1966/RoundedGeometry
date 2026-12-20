@@ -34,9 +34,9 @@
 ├── verify.py / .cmd / .sh    # 完整性校验、构建、双检查器重放与回归测试入口
 ├── export.py                 # 从统一库导出 FMSD / TCS / Endpoint 独立源码包
 ├── benchmark.py              # 五组回归对照计时脚本
-├── LICENSE                   # 仓库顶层 MIT 许可证
-├── LICENSE-FMSD              # FMSD 独立导出包 MIT 许可证
-└── LICENSE-TCS               # TCS 独立导出包 MIT 许可证
+├── LICENSE                   # 仓库顶层 Apache 2.0 许可证
+├── LICENSE-FMSD              # FMSD 独立导出包 Apache 2.0 许可证
+└── LICENSE-TCS               # TCS 独立导出包 Apache 2.0 许可证
 ```
 
 ## 定理导航与研究拓展
@@ -98,4 +98,4 @@ python -B benchmark.py --before ../RoundedGeometry_v1 --repeats 3 --suites words
 
 ## 许可证
 
-本仓库采用 [MIT License](LICENSE)。分篇独立导出包保留 [LICENSE-FMSD](LICENSE-FMSD) 与 [LICENSE-TCS](LICENSE-TCS)；`tests/data/` 中上游测试数据的归属说明见 [tests/data/PDAL-LICENSE.txt](tests/data/PDAL-LICENSE.txt)。
+本仓库采用 [Apache License 2.0](LICENSE)。分篇独立导出包同步提供 [LICENSE-FMSD](LICENSE-FMSD) 与 [LICENSE-TCS](LICENSE-TCS)（均为 Apache License 2.0）；`tests/data/` 中第三方上游测试数据的归属与许可保持原状，详见 [tests/data/PDAL-LICENSE.txt](tests/data/PDAL-LICENSE.txt)。
