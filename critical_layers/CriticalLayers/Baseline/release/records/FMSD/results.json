@@ -1,0 +1,88 @@
+{
+  "package": "FMSD",
+  "revision": "1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c",
+  "lean": "Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "clean_build": true,
+  "project_modules": 114,
+  "public_declarations": 87,
+  "proofs_only": false,
+  "serial": false,
+  "checks": [
+    {
+      "step": "build",
+      "seconds": 119.026,
+      "exit_code": 0,
+      "log": "build.log",
+      "argv": [
+        "lake",
+        "build"
+      ]
+    },
+    {
+      "step": "fresh",
+      "seconds": 236.573,
+      "exit_code": 0,
+      "log": "fresh.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "--fresh",
+        "RN32Proof"
+      ]
+    },
+    {
+      "step": "paranoid",
+      "seconds": 278.522,
+      "exit_code": 0,
+      "log": "paranoid.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "-v",
+        "--fresh",
+        "RN32Proof"
+      ]
+    },
+    {
+      "step": "audit",
+      "seconds": 4.181,
+      "exit_code": 0,
+      "log": "audit.log",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ]
+    },
+    {
+      "step": "specialized",
+      "seconds": 2.92,
+      "exit_code": 0,
+      "log": "specialized.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/reference.py"
+      ],
+      "ENDPOINT_EXE": "rn32_reference"
+    },
+    {
+      "step": "certificates",
+      "seconds": 7.844,
+      "exit_code": 0,
+      "log": "certificates.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/replay.py"
+      ]
+    }
+  ],
+  "total_seconds": 401.836
+}

@@ -1,0 +1,159 @@
+\banner{Two programs with the same component counts}
+Unmarked component counts agree at every tested radius, yet across all 39 track-and-radius comparisons of the marked pair in Figure~2 the original closed-cube test at $5/2$ gives opposite verdicts.
+
+{\small\color{ink}Supplement to \emph{What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs}. Pages C1--C4 test the predictions of Theorems~7--11, while pages S1--S9 record the application, solver and certificate controls under an independent table series.\par}
+
+\topic{Shared geometry and the eight endpoint reports}
+The eight programs below share one absolute operating box, eight input axes and two marked stations ($0$ and $4$). Each comprises 36 modes of seven binary32 output guards with pins placed at local height 6---above the passage ceiling yet below the room roof---and in Table~C1, $a$ and $b$ record whether pins 0 and 4 survive radius 3 while $j$ records whether they communicate at $5/2$.
+
+\ctab{1}{The marked count before and after joining the pins at $5/2$. The last two columns give the integer for the full report under the universal and fixed-height encodings, respectively.}
+{\centering
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lcccrrr@{}}
+\toprule
+Program & $a$ & $b$ & $j$ & $N_0\to M_0$ & Universal & Local\\
+\midrule
+\rowfile{supplement/layer-roofs}
+\bottomrule
+\end{tabular*}\par}
+Indexing programs by suffix $a+2b+4j$, the universal and fixed-height encodings map each report to $4(1-j)+2b+a$ and $7-a-2j-4b$, respectively. While the integer ordering itself is conventional, both encodings exhaust all eight messages and separate the eight reports bijectively.
+
+\topic{Marked joins versus unmarked counts}
+At radius $5/2$ the closed-cube blocks are $\{0,1,2,3\}$ and $\{4,5\}$ in \texttt{roof-3} versus $\{0,1,2,4\}$ and $\{3,5\}$ in \texttt{roof-7}, with both pins present in each program. Joining the two pin markers merges two components in \texttt{roof-3} ($2\to1$) and none in \texttt{roof-7} ($2\to2$), whereas the strict track drops $6\to5$ and the limiting track stays $1\to1$ in both, causing Proposition~2 to return $[0,5/2)$ and $[0,5/2]$. At radius 3, self-queries test pin membership directly rather than station counts, since an absent pin's room still survives at height 5 (archived separately in the grid records).
+
+\topic{Record coverage}
+The released suite covers 48 programs, 900 modes and 6,146 gates across three tracks (using $S$ itself on the limiting column at zero) at thirteen radii, totaling 1,872 rows:
+\[
+ 0,\ 1,\ 7/4,\ 511/256,\ 2,\ 513/256,\ 9/4,\ 639/256,\ 5/2,\ 641/256,\ 11/4,\ 3,\ 13/4 .
+\]
+Inspecting all 39 rows per program confirms agreement across the sampled grid, while Theorem~8 extends the equivalence to all real radii.
+
+\newpage
+\banner{Can a consistent report belong to the wrong program?}
+Yes: in this family every report is consistent with the common numerical height matrix of every program, so only the eight diagonal assignments out of 64 describe the named program correctly.
+
+\topic{A controlled substitution}
+Hold each row program and its two physical pins fixed while substituting the column program's full report (self-queries included, all with diagonal height 3 and off-diagonal height $5/2$). We first verified symmetry and the decorated ultrametric inequalities---testing abstract grid realizability (Theorem~10)---before comparing the three endpoint bits against the row program itself (Theorem~11).
+
+\begingroup
+\expandafter\def\csname shade=\endcsname{pine}
+\def\shadeP{peach}
+\def\shadeD{ink!11}
+\def\shadeB{ink!78}
+\expandafter\def\csname letters=\endcsname{white}
+\def\lettersP{rust}
+\def\lettersD{ink}
+\def\lettersB{white}
+\newcommand{\swapcell}[3]{%
+  \edef\shade{\csname shade#3\endcsname}%
+  \edef\letters{\csname letters#3\endcsname}%
+  \fill[fill=\shade,rounded corners=1.4pt] (#2,-#1) ++(-.47,-.46) rectangle ++(.94,.92);
+  \node[text=\letters,font=\sffamily\small\bfseries] at (#2,-#1) {#3};}
+{\centering
+\begin{tikzpicture}[x=.82cm,y=.69cm,text=ink,font=\small]
+ \foreach \k in {0,...,7}{
+   \node at (\k,.94) {\k};
+   \node at (-.94,-\k) {\k};}
+ \node at (3.5,1.75) {\textbf{Submitted report}};
+ \node[rotate=90] at (-1.92,-3.5) {\textbf{Named program}};
+ \input{supplement/layer-swaps}
+ \foreach \y/\code/\legendtext in {-.6/=/{Correct report},-2.25/P/{Pair only},-3.90/D/{Self-query only},-5.55/B/{Both kinds}}{
+  \edef\cc{\csname shade\code\endcsname}
+  \edef\ttc{\csname letters\code\endcsname}
+  \fill[fill=\cc,rounded corners=1.4pt] (8.6,\y) ++(-.47,-.46) rectangle ++(.94,.92);
+  \node[text=\ttc,font=\sffamily\small\bfseries] at (8.6,\y) {\code};
+  \node[anchor=west] at (9.23,\y) {\legendtext};}
+\end{tikzpicture}\par}
+\endgroup
+{\small\textbf{Figure C1.} Each axis uses the suffix from Table~C1, and cell codes classify which queries disagree (for example, row~3, column~7 preserves both self-queries while flipping reachability at $5/2$).\par}
+
+\ctab{2}{Reports surviving different checks. The positive controls are the eight diagonal cells.}
+{\centering
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Check after consistency & Correct accepted & Wrong accepted & Rejected\\
+\midrule
+\rowfile{supplement/layer-totals}
+\bottomrule
+\end{tabular*}\par}
+
+\topic{Two independent readings}
+A Python reconstruction extracts signed rank bounds from each program, cross-checks the implied room and passage switches against the archived labels and evaluates all 64 report exchanges. Independently, \texttt{SceneCheck.accept} in Lean replays the same 64 assignments---producing the $8\times8$ identity acceptance matrix---alongside six negative controls covering empty spectra, singleton spectra, noncanonical encodings and height mismatches. Both checks operate on typed reports assuming verified heights and critical-level observations, while page~S7 tests the separate file parser.
+
+\newpage
+\banner{Admissible flag completions of a fixed height matrix}
+For the five-pin height matrix below, ultrametric consistency reduces the $2^{15}$ symmetric flag assignments to just 180 full completions, and to 20 off-diagonal completions once self-queries are ignored.
+
+\topic{Count by events or enumerate the flags}
+Extracted from a two-dimensional program, the numerical height matrix $\mathbf H$ below contains two all-zero rows that still require attention because height zero can represent either disconnection or zero-radius-only contact:
+\[
+ \mathbf H=
+ \begin{pmatrix}
+ 0&0&0&0&0\\
+ 0&1&1&1&0\\
+ 0&1&3&2&0\\
+ 0&1&2&2&0\\
+ 0&0&0&0&0
+ \end{pmatrix}.
+\]
+At each height $r$, weak blocks group pairs with $H_{ij}\ge r$ and strict blocks group pairs with $H_{ij}>r$ (under singleton completion), where any strict-block representative of self-height $r$ may optionally vanish.
+
+\ctab{3}{One row per distinct event. The weak block is named by its least label. The last two columns count local choices before multiplication.}
+{\centering
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}cccrrr@{}}
+\toprule
+$r$ & Block & Representatives & Optional & Pairs only & Full\\
+\midrule
+\rowfile{supplement/layer-choices}
+\midrule
+\multicolumn{4}{l}{Product} & 20 & 180\\
+\bottomrule
+\end{tabular*}\par}
+At $r=0$, labels $1,2,3$ already communicate strictly above zero and collapse onto representative $1$. Among the three surviving representatives $\{0,1,4\}$ only $0$ and $4$ have self-height $0$, yielding five partitions when neither vanishes, four when one vanishes and one when both vanish ($10$ local choices). Independently enumerating all $2^{15}$ upper-triangular bit masks against every index triple confirms that $180$ full tables---and $20$ off-diagonal projections, requiring eight and five fixed bits---survive across general bounded product grids (Theorem~10).
+
+\topic{A wrong merge with only three labels}
+On a three-pin test where every pin attains self-height $3$, pair $0$--$1$ has open supremum $2$ while pairs $0$--$2$ and $1$--$2$ attain height $1$. At $r=1$ the strict partition is $01/2$, so linking least representatives inserts only edge $0$--$2$, and adding no edge at $r=2$ transmits $Z=02/1$. Evaluating the decoder across $r\in\{0,1/2,1,3/2,2,5/2,3,4\}$ recovers every pair exactly, whereas linking raw labels at $r=1$ would transmit $012$ and falsely connect $0$ to $1$ at $r=2$.
+
+{\small\textbf{Inputs.} \texttt{examples/heights.csv} and \texttt{examples/nested.csv} under \texttt{evidence/CriticalLayers}; the release verifier also exercises the compiled encoders and decoders.\par}
+
+\newpage
+\banner{Exact center displacement across a collision-free gap}
+Within a collision-free gap, raising clearance to $v>c(x)$ requires a displacement of exactly $v-c(x)$. We tested the explicit wall transport of Theorem~7 on a planar grid set whose final closed-cube layer vanishes completely.
+
+\topic{One missing corner}
+Put $S=[0,8]^2\cap\{\min(x,y)\le4\}$ and delete the single re-entrant corner $(4,4)$ to form $S'$, so that both general-grid sets share the same open interior and common box clearance
+\[
+ c(x,y)=\max\{0,\min(x,y,8-x,8-y,\max(4-x,4-y))\}.
+\]
+With axis cuts at $0,4,8$, the upper limiting core $L(2)$ on the gap $[0,2]$ consists of the two dark segments below, where every radius-$2$ closed square contains $(4,4)$.
+
+{\centering
+\begin{tikzpicture}[x=.52cm,y=.52cm,font=\small,text=ink]
+ \foreach \shift/\tag in {0/{Original set},13/{Corner removed}}{
+ \begin{scope}[shift={(\shift,0)}]
+  \filldraw[draw=pine,fill=foam] (0,0)--(8,0)--(8,4)--(4,4)--(4,8)--(0,8)--cycle;
+  \draw[ink,densely dashed] (0,4)--(4,4)--(4,0);
+  \draw[ink,line width=1.7pt] (2,6)--(2,2)--(6,2);
+  \draw[rust,thick] (2,0) rectangle (6,4);
+  \fill[rust] (4,2) circle (2.6pt);
+  \ifnum\shift=0 \fill[pine] (4,4) circle (3pt);
+  \else\draw[draw=rust,fill=white,line width=1pt] (4,4) circle (3pt);\fi
+  \foreach \v in {0,4,8}{\node[below] at (\v,-.1) {\v};}
+  \foreach \v in {4,8}{\node[left] at (-.12,\v) {\v};}
+  \node at (4,8.88) {\tag};
+ \end{scope}}
+\end{tikzpicture}\par}
+{\small\textbf{Figure C2.} On this general grid (not a single binary32 rank partition), the dark segments form $L(2)$ in both sets while the radius-$2$ square centered at $(4,2)$ passes in $S$ and fails in $S'$.\par}
+
+\ctab{4}{Passing centers among the $33^2$ quarter-grid points. At zero the limiting column is omitted. The counts are of sampled points, not components.}
+{\centering\small
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+Radius & Strict & Closed in $S'$ & Closed in $S$ & Limiting\\
+\midrule
+\rowfile{supplement/layer-flow}
+\bottomrule
+\end{tabular*}\par}
+
+Starting from each of the $705$ quarter-grid points of positive clearance, we held the point fixed until the requested level exceeded $c(x)$ and interpolated the shifted cuts thereafter. Across all $45$ ordered pairs $u\le v$ from the nine tabulated radii, all $31{,}725$ rational checks of attained clearance, $\ell_\infty$ displacement and both semigroup compositions passed, as did direct distance checks for both Minkowski dilation identities.
+
+{\small\textbf{Replay C1--C4.} Run \texttt{python -B check.py --critical} at the archive root (or pass \texttt{--layers} separately to regenerate the full grids and replay the Lean library).\par}

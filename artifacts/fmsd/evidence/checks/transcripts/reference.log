@@ -1,0 +1,10 @@
+pair_open 2 open
+pair_max 2 closed
+seam_handoff_2d 3/134217728 closed
+even_subnormal 1/1427247692705959881058285969449495136382746624 closed
+odd_subnormal 1/1427247692705959881058285969449495136382746624 open
+singleton_radius 0 closed
+missing_pin EMPTY
+disconnected EMPTY
+PASS 8 exact endpoint answers and a separate malformed input rejection
+PASS rational seam 3/134217728 closed and zero-denominator rejection

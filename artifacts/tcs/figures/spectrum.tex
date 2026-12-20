@@ -1,0 +1,29 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  txt/.style={anchor=east,text=ink}, panellabel/.style={font=\small\bfseries,text=ink}]
+\node[panellabel] at (3,3.02) {True formula};
+\node[panellabel] at (9.14,3.02) {False formula};
+\draw[ink!40] (7.34,-.09)--(7.34,3.28);
+\foreach \x in {0,2.9,5.8}{\draw[densely dashed,ink!36] (\x,.05)--(\x,2.64);}
+\foreach \y/\txt in {2.33/{Original},1.54/{Interior},.67/{All three counts}}{
+  \node[txt] at (-.25,\y) {\txt};
+  \draw[ink!30] (0,\y)--(6.57,\y);
+}
+\foreach \y/\cl in {2.33/pine,1.54/rust}{
+  \draw[line width=1.65pt,\cl] (0,\y)--(5.8,\y);
+  \fill[\cl] (0,\y) circle(2.45pt);
+  \node[text=ink] at (9.14,\y) {$\varnothing$};
+}
+\fill[pine] (5.8,2.33) circle(2.5pt);
+\draw[rust,fill=white,line width=1pt] (5.8,1.54) circle(2.5pt);
+\draw[ink,line width=1.65pt] (0,.67)--(2.9,.67);
+\fill[ink] (0,.67) circle(2.45pt);
+\draw[ink,fill=white,line width=1pt] (2.9,.67) circle(2.45pt);
+\node[anchor=west,font=\footnotesize,text=ink,fill=white,inner sep=1.8pt] at (3.10,.67) {sufficient range};
+\node[text=ink] at (9.14,.67) {$[0,s_t/2)$};
+\draw[ink,->] (-.1,.05)--(6.61,.05) node[right] {$\eps$};
+\foreach \x/\lab in {0/0,2.9/{s_t/2},5.8/{s_t}}{\draw[ink] (\x,.11)--(\x,-.02) node[below] {$\lab$};}
+\end{tikzpicture}
+\caption{Feasible-radius spectra $\mathcal{F}_0$ (original track) and $\mathcal{F}_1$ (interior track) for the root probes of $W$, alongside the common invariance window $[0, s_t/2)$ preserving all three global counts $C, C^+, C + C^+$ (Corollary~\ref{cor:window}). Filled endpoints belong to the spectrum; hollow endpoints are excluded.}\label{fig:spectrum}
+\end{figure}

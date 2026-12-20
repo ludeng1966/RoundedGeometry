@@ -1,0 +1,7 @@
+n=5  Bell=52  off_bits=6  full_bits=11
+radius  parent  children  optional  off_count  full_count
+3  2  [2]  [2]  1  2
+1  1  [1, 2]  [1]  2  3
+2  2  [2, 3]  [3]  2  3
+0  0  [0, 1, 4]  [0, 4]  5  10
+off_messages=20  full_messages=180  off_bits=5  full_bits=8

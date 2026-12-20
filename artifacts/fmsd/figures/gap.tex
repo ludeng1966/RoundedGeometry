@@ -1,0 +1,24 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=4.12cm,y=.72cm,font=\small,text=ink]
+\foreach \yy/\txt in {4/{Safe set $S$},3/{$L(1/4)$},2/{$E_0(1/4)$},1/{$E_1(1/4)$},0/{$C=L(1/2)$}}{
+ \node[anchor=east] at (-1.10,\yy) {\txt};}
+\foreach \xx/\lab in {-1/{-1},-.5/{-1/2},0/{0},.5/{1/2},1/{1}}{
+ \draw[ink!26,dashed] (\xx,-.17)--(\xx,4.24);
+ \node at (\xx,4.66) {$\lab$};}
+\draw[ink,line width=1.4pt] (-1,4)--(1,4);
+\foreach \s in {-1,1}{
+ \fill[ink] (\s,4) circle (2.3pt);
+ \foreach \yy in {1,2,3}{
+  \draw[pine,line width=1.5pt] (.25*\s,\yy)--(.75*\s,\yy);
+  \fill[pine] (.25*\s,\yy) circle (2.3pt) (.75*\s,\yy) circle (2.3pt);}
+ \foreach \yy in {1,2}{\draw[rust,fill=white,line width=.98pt] (.25*\s,\yy) circle (2.3pt);}
+ \draw[rust,fill=white,line width=.98pt] (.75*\s,1) circle (2.3pt);
+ \fill[ink] (.5*\s,0) circle (3pt);
+ \foreach \tt in {.29,.71}{\draw[ink!65,->] (\tt*\s,.77)--(.5*\s+.032*\s, .18);}
+}
+\draw[draw=rust,fill=white,line width=.98pt] (0,4) circle (2.3pt);
+\node[anchor=west] at (1.07,0) {$E_0(1/2)=\varnothing$};
+\end{tikzpicture}
+\caption{Recovery on the gap $[0,1/2]$ for $S=[-1,0)\cup(0,1]$. Open and filled circles indicate excluded and included endpoints. Dilating the two core points by a closed or open interval recovers the limiting or strict layer. The intermediate test retains the outer ends but loses the inner ends to the missing origin.}\label{fig:gap}
+\end{figure}

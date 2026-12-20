@@ -1,0 +1,87 @@
+Rebuild for What Clearance Determines
+Selected PASS lines from this edition's validation. See scene/ for the new Lean replays.
+The first four suites used isolated copies of the pinned baseline, application inputs and
+witnesses. Their pre-renumbering figure labels (2 and 4) correspond to Figures 3 and 8
+of this edition. Figures themselves were unchanged in those two tests.
+Tests are not verification-time measurements.
+
+check.py --lean --gui --live
+PASS component maps via common refinements and collision control
+PASS 246 archived calls, 5 paired suites, identical test files and matching 2.3 transcripts
+PASS 389844 spectra, 8186724 positive-radius triples
+PASS 144 scenes with fixed pins, all four positive-radius patterns
+PASS seam, forward and reversed pins, midpoint owners, 14 enumerations
+PASS four complete arms, six centers, one failed midpoint, split tree {'split': 21, 'below': 4, 'unsafe': 13, 'above': 5}
+PASS Figure 2: both clearance profiles, their segments and all endpoint flags
+PASS Figure 4: 81 target strata, both projected sets, the pins and four arm tips
+PASS 8-D rational segment covers [66, 19, 50] first higher output 8323069/4
+PASS 60,928 frame records, both page transitions and all four residues
+PASS 5,325 LAS point/width pairs, 32,000 local scaled remainder checks
+PASS 11 workloads, 165 original timings including outliers
+PASS native GUI replay: 12 configurations, 60,928 rows match the stored traces
+PASS 103 floating-point tests and one box exit {'unsat': 79, 'sat': 25}
+PASS FMSD 1f21615719a3 161 files, 114 modules
+PASS build 0.633 s
+PASS audit 1.0 s
+PASS specialized 1.137 s
+PASS certificates 1.455 s
+PASS fresh 61.996 s
+PASS paranoid 71.836 s
+PASS FMSD 87 axiom reports, total 73.796 s
+PASS 8 exact endpoint answers and a separate malformed input rejection
+PASS rational seam 3/134217728 closed and zero-denominator rejection
+PASS 19 expected decisions
+PASS endpoints
+PASS inject
+PASS rates
+PASS clipper
+PASS tiles
+PASS stl
+PASS all selected checks
+
+check.py --experiments --decode
+PASS component maps via common refinements and collision control
+PASS 246 archived calls, 5 paired suites, identical test files and matching 2.3 transcripts
+PASS endpoints
+PASS 389844 spectra, 8186724 positive-radius triples
+PASS inject
+PASS predictions
+PASS clipper
+PASS phase
+PASS tiles
+PASS endpoints
+PASS inject
+PASS rates
+PASS clipper
+PASS tiles
+PASS stl
+PASS four additional experiments and supplement tables
+
+check.py --bridge
+PASS Research 362 files, 268 project modules
+PASS version
+PASS build
+PASS audit
+PASS fresh
+PASS paranoid
+PASS 13 named declarations and both fresh replays
+
+check.py --unified
+PASS Research 1f21615719a3 362 files, 268 modules
+PASS build 105.594 s
+PASS audit 2.286 s
+PASS reference 1.313 s
+PASS rounding 2.24 s
+PASS specialized 1.529 s
+PASS certificates 2.603 s
+PASS words 1.348 s
+PASS fresh 100.619 s
+PASS paranoid 115.4 s
+PASS Research 887 axiom reports, total 222.842 s
+
+check.py --critical
+PASS 48 programs, 900 modes, 6146 guards, 1872 rows. roof-3/7 differ on 1/39 rows.
+PASS 64 ordered comparisons: {'=': 8, 'D': 24, 'P': 8, 'B': 24}
+PASS five pins: 32768 masks, 180 full, 20 distinct-pair reports
+PASS three-pin representative test; raw union would connect 0 and 1 at 2.
+PASS L-grid 1089 points, 9 targets, 705 starts and 31725 motion comparisons

@@ -1,0 +1,164 @@
+{
+ "4": {
+  "spectrum": "[0,2)",
+  "events": [
+   {
+    "radius": "0",
+    "answers": [
+     1,
+     1
+    ],
+    "components": [
+     1,
+     1
+    ]
+   },
+   {
+    "radius": "2",
+    "answers": [
+     0,
+     0,
+     1
+    ],
+    "components": [
+     4,
+     3,
+     1
+    ]
+   },
+   {
+    "radius": "4",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     0,
+     0,
+     4
+    ]
+   },
+   {
+    "radius": "6",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "radius": "8",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "radius": "10",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "8": {
+  "spectrum": "[0,2]",
+  "events": [
+   {
+    "radius": "0",
+    "answers": [
+     1,
+     1
+    ],
+    "components": [
+     1,
+     1
+    ]
+   },
+   {
+    "radius": "2",
+    "answers": [
+     0,
+     1,
+     1
+    ],
+    "components": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "radius": "4",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     3,
+     1,
+     1
+    ]
+   },
+   {
+    "radius": "6",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "radius": "8",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "radius": "10",
+    "answers": [
+     0,
+     0,
+     0
+    ],
+    "components": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

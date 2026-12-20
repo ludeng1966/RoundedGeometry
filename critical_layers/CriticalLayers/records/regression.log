@@ -1,0 +1,7 @@
+PASS exact ranks, physical programs, A-R1 to A-R4, side conditions and mutants
+  390 track/radius/program combinations checked
+  780 track/radius/program combinations checked
+  1170 track/radius/program combinations checked
+  1560 track/radius/program combinations checked
+PASS exact product cells, chamber contacts, all station pairs and all components
+PASS {"blocks": 669384, "centre_cells": 328004983364, "contacts": 5003730, "empty_anchor": 192, "expanded_blocks": 1530502, "expanded_corners": 15674334, "expanded_runs": 1050, "folded_products": 4136664, "higher_codimension_contacts": 3150078, "horizontal_cells": 447856904, "motion_checks": 125280, "safe_cells": 4170119562, "track_runs": 1872, "truth_patterns": 5321024}

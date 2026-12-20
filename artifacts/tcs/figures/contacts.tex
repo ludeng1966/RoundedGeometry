@@ -1,0 +1,32 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.77cm,y=.77cm,font=\footnotesize]
+\foreach \u/\i/\labeltext in {0/0/One owner,5/1/Split ownership,10/2/Shared facet}{
+\begin{scope}[shift={(\u,0)}]
+  \fill[foam] (0,0) rectangle (1.6,1.6);
+  \draw[ink!40] (0,0) rectangle (1.6,1.6);
+  \node at (.8,.8) {$U$};
+  \ifnum\i=2
+    \fill[peach] (1.6,0) rectangle (3.2,1.6);
+    \draw[ink!40] (1.6,0) rectangle (3.2,1.6);
+    \node at (2.4,.8) {$V$};
+    \draw[pine,very thick] (1.6,0)--(1.6,1.6);
+    \draw[ink,<->,thick] (1.04,.79)--(2.11,.79);
+  \else
+    \fill[peach] (1.6,1.6) rectangle (3.2,3.2);
+    \draw[ink!40] (1.6,1.6) rectangle (3.2,3.2);
+    \node at (2.4,2.4) {$V$};
+    \draw[pine,very thick] (0,1.6)--(1.6,1.6);
+    \ifnum\i=0
+      \draw[pine,very thick] (1.6,0)--(1.6,1.6);
+      \fill[pine] (1.6,1.6) circle(2.7pt);
+    \else
+      \draw[rust,very thick] (1.6,1.6)--(1.6,3.2);
+      \filldraw[draw=ink,fill=white] (1.6,1.6) circle(2.7pt);
+    \fi
+  \fi
+  \node at (1.6,-.46) {\labeltext};
+\end{scope}}
+\end{tikzpicture}
+\caption{Two-dimensional cross-sections across shared rounding walls, with thick segments marking wall ownership (even ranks). Left: $U$ owns both walls and hence the corner, creating a diagonal contact on the original track alone. Middle: split wall ownership leaves the corner outside both $U$ and $V$, disconnecting them on both tracks. Right: overlap along a shared open facet connects $U$ and $V$ on both tracks.}\label{fig:contacts}
+\end{figure}

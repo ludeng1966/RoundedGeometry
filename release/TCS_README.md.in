@@ -1,4 +1,4 @@
-# Counting connected components of rounded arithmetic guards
+# Counting Components of Rounded Addition Guards in Three Dimensions
 
 This standalone artifact uses `import RoundedGuards`. It contains the reduction, real geometry, word generation and evaluation proofs, the native adapter, regression inputs and verification record. All dependencies on the common geometry library are included locally. No sibling project is needed.
 

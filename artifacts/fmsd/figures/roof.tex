@@ -1,0 +1,34 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=ink]
+\foreach \xc/\tit in {0/{Below $5/2$},4.18/{At $5/2$},8.36/{Just above $5/2$}}{
+ \node at (\xc,1.06) {\tit};
+}
+\foreach \yy/\id in {0/3,-1.46/7}{
+ \begin{scope}[shift={(0,\yy)}]
+ \node[anchor=east] at (-1.91,0) {\texttt{roof-\id}};
+ \draw[draw=pine,fill=foam,rounded corners=6pt] (-1.72,-.335) rectangle (1.72,.335);
+ \draw[draw=pine,fill=foam,rounded corners=6pt] (2.46,-.335) rectangle (4.68,.335);
+ \draw[draw=rust,fill=peach,rounded corners=6pt] (4.82,-.335) rectangle (5.91,.335);
+ \foreach \j in {0,...,5}{
+   \draw[ink!70,rounded corners=3pt] (6.72+.56*\j,-.315) rectangle ++(.47,.63);
+   \foreach \cx in {0,4.18,8.36}{
+    \pgfmathtruncatemacro{\lab}{(\id==7 && \cx==4.18 && (\j==3 || \j==4)) ? 7-\j : \j}
+    \pgfmathtruncatemacro{\pin}{(\lab==0 || \lab==4) ? 1 : 0}
+    \ifnum\pin=1
+     \node[circle,inner sep=0pt,minimum size=11.7pt,fill=ink,text=white] at (\cx-1.4+.56*\j,0) {\lab};
+    \else
+     \node at (\cx-1.4+.56*\j,0) {\lab};
+    \fi
+   }
+ }
+ \ifnum\id=3
+ \node[rust] at (4.18,-.68) {Pins apart};
+ \else
+ \node[pine] at (4.18,-.68) {Pins together};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{A pair that component counts cannot distinguish. Each outline encloses the station labels in one component for a closed disturbance cube. The dark disks mark the same two pins throughout. Only the middle column has been reordered to group the labels. Section~\ref{sec:loss} constructs both programs.}\label{fig:roof}
+\end{figure}

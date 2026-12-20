@@ -1,0 +1,19 @@
+n=5  Bell=52  off_bits=6  full_bits=11
+reports
+.,.,.,.,.
+.,1-,1-,1-,0+
+.,1-,3-,2+,0+
+.,1-,2+,2+,0+
+.,0+,0+,0+,0+
+heights
+0,0,0,0,0
+0,1,1,1,0
+0,1,3,2,0
+0,1,2,2,0
+0,0,0,0,0
+labels=[0, 1, 2, 2, 1]
+off=44  bits=101100
+full=1432  bits=10110011000
+local_off=13  messages=20  bits=01101
+local_full=131  messages=180  bits=10000011
+PASS round trip

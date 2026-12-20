@@ -1,0 +1,31 @@
+% The event columns and full-trace total are generated from the native records.
+\begin{figure}[htbp]
+\centering
+\input{supplement/phases}
+\begin{tikzpicture}[x=.153cm,y=1cm,font=\small]
+  \node[anchor=east,text=ink] at (-6,2.53) {\bfseries Top edge (px)};
+  \node[anchor=east,font=\footnotesize] at (-6,2.03) {cursor at 129};
+  \node[anchor=west,font=\footnotesize,text=ink] at (66,1.82) {Frame $t$};
+  \foreach \x in \missphases{
+    \fill[peach!61] (\x-0.85,-.24) rectangle (\x+0.85,3.02);}
+  \foreach \h/\z in {1.88/128,2.15/129,2.96/132}{
+    \node[left,font=\footnotesize,inner sep=2pt] at (-.45,\h) {$\z$};}
+  \draw[ink!55,thin] (-.5,3.02)--(-.5,1.76)--(63.5,1.76);
+  \draw[ink,densely dashed,line width=.6pt] (-.5,2.15)--(63.5,2.15);
+  \foreach \x in \hitphases{\fill[pine] (\x,1.88) circle(1.28pt);}
+  \foreach \x in {0,8,16,24,32,40,48,56,63}{
+    \draw[ink!70] (\x,1.76)--(\x,1.67) node[below,font=\footnotesize,inner sep=1.5pt] {$\x$};}
+  \foreach \h/\txt in {1.03/{Alarm $[127,129]$},.51/{Alarm $[127,132]$},-.01/{Miss, either guard}}{
+    \node[anchor=east] at (-2.7,\h) {\txt};
+    \draw[ink!37,thin] (-.5,\h)--(63.5,\h);}
+  \node[text=ink,font=\footnotesize] at (71,1.39) {All frames};
+  \foreach \h/\v in {1.03/\misscount,.51/0,-.01/\misscount}
+    \node at (71,\h) {$\v$};
+  \foreach \x in \missphases{
+    \draw[rust,fill=white,line width=.9pt] (\x,2.96) circle (2.25pt);
+    \node[above,font=\footnotesize,text=rust] at (\x,3.01) {$\x$};
+    \fill[ink] (\x-.52,.95) rectangle (\x+.52,1.11);
+    \draw[rust,line width=1.05pt] (\x-.52,-.09)--(\x+.52,.07) (\x+.52,-.09)--(\x-.52,.07);}
+\end{tikzpicture}
+\caption{One period of the global-coordinate Dear ImGui trace. The four open circles mark frames in which the top edge passes the cursor. Squares denote guard alarms and crosses denote missed hovers. The right column counts events over all 6,592 frames for each guard.}\label{fig:hover}
+\end{figure}

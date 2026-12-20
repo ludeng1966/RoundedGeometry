@@ -1,0 +1,9 @@
+python -B evidence/stability.py
+Half-width 0 15 3 15 79
+Half-width 4 15 6 15 1223
+Half-width 8 15 9 15 3307
+Half-width 12 15 12 15 5407
+Total 60 30 60 10016
+At the two regular radii: one component each, pin (-1,-1) lost
+At the collision 3 -> 1 components, equal images: True
+PASS component maps via common refinements and collision control

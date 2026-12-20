@@ -1,0 +1,5437 @@
+[
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      15.234,
+      15.234,
+      15.625
+    ],
+    "full_ns": [
+      180.469,
+      180.469,
+      204.297
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      63501600,
+      12501600,
+      12415300,
+      12101300,
+      12003400
+    ],
+    "case": "gui1",
+    "eps": "0",
+    "pin": "p",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_p_0.smt2",
+    "process_with_batch_ns": 124034400,
+    "z3_process_ns": 34371000,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      16.797,
+      17.188,
+      17.188
+    ],
+    "full_ns": [
+      200.391,
+      200.391,
+      200.781
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      16419400,
+      12820000,
+      12468200,
+      12906300,
+      13147900
+    ],
+    "case": "gui1",
+    "eps": "0",
+    "pin": "q",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_q_0.smt2",
+    "process_with_batch_ns": 19096100,
+    "z3_process_ns": 35387900,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      16.406,
+      16.797,
+      16.797
+    ],
+    "full_ns": [
+      219.922,
+      220.703,
+      236.719
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      14744500,
+      13372400,
+      13939600,
+      14003200,
+      16345500
+    ],
+    "case": "gui1",
+    "eps": "0",
+    "pin": "mid",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_mid_0.smt2",
+    "process_with_batch_ns": 17829000,
+    "z3_process_ns": 33599700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      225.391,
+      225.781,
+      260.156
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      19202200,
+      14187400,
+      14150700,
+      14953300,
+      14475300
+    ],
+    "case": "gui1",
+    "eps": "1/8",
+    "pin": "p",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_p_1_8.smt2",
+    "process_with_batch_ns": 19495100,
+    "z3_process_ns": 33440000,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.531,
+      19.531
+    ],
+    "full_ns": [
+      237.891,
+      238.281,
+      238.672
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      20204300,
+      14756500,
+      14422300,
+      14909800,
+      14909300
+    ],
+    "case": "gui1",
+    "eps": "1/8",
+    "pin": "q",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_q_1_8.smt2",
+    "process_with_batch_ns": 20866600,
+    "z3_process_ns": 36451900,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.922,
+      20.312,
+      20.312
+    ],
+    "full_ns": [
+      251.562,
+      251.953,
+      282.422
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      19225300,
+      15708700,
+      15568600,
+      15270700,
+      15528000
+    ],
+    "case": "gui1",
+    "eps": "1/8",
+    "pin": "mid",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_mid_1_8.smt2",
+    "process_with_batch_ns": 20002200,
+    "z3_process_ns": 33465100,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.531,
+      19.922,
+      19.922
+    ],
+    "full_ns": [
+      255.078,
+      255.859,
+      292.188
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      17130700,
+      15071700,
+      14723400,
+      14651900,
+      15501600
+    ],
+    "case": "gui1",
+    "eps": "2",
+    "pin": "p",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_p_2.smt2",
+    "process_with_batch_ns": 18911700,
+    "z3_process_ns": 33925700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.75,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      255.469,
+      255.469,
+      256.641
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      19600000,
+      14694600,
+      14025700,
+      13944500,
+      14699100
+    ],
+    "case": "gui1",
+    "eps": "2",
+    "pin": "q",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_q_2.smt2",
+    "process_with_batch_ns": 19979800,
+    "z3_process_ns": 32030600,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      253.516,
+      253.906,
+      263.672
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      17188400,
+      14867100,
+      15046400,
+      16609000,
+      15432100
+    ],
+    "case": "gui1",
+    "eps": "2",
+    "pin": "mid",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_mid_2.smt2",
+    "process_with_batch_ns": 19623700,
+    "z3_process_ns": 36849400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      225.781,
+      225.781,
+      251.172
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      19139500,
+      14898400,
+      14248900,
+      13749600,
+      13397700
+    ],
+    "case": "gui4",
+    "eps": "1/8",
+    "pin": "p",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_p_1_8.smt2",
+    "process_with_batch_ns": 17831100,
+    "z3_process_ns": 35118400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.75
+    ],
+    "full_ns": [
+      225.391,
+      225.781,
+      248.828
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      20217900,
+      14290300,
+      13846600,
+      13299000,
+      14143700
+    ],
+    "case": "gui4",
+    "eps": "1/8",
+    "pin": "q",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_q_1_8.smt2",
+    "process_with_batch_ns": 17980500,
+    "z3_process_ns": 33037400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.578,
+      17.969,
+      17.969
+    ],
+    "full_ns": [
+      235.156,
+      235.547,
+      260.547
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      16711700,
+      50683400,
+      13519900,
+      13320800,
+      13878100
+    ],
+    "case": "gui4",
+    "eps": "1/8",
+    "pin": "mid",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_mid_1_8.smt2",
+    "process_with_batch_ns": 17743900,
+    "z3_process_ns": 35863000,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      225.781,
+      226.172,
+      250.781
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      18033100,
+      14513400,
+      14152800,
+      14531100,
+      15275400
+    ],
+    "case": "gui4",
+    "eps": "3/2",
+    "pin": "p",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_p_3_2.smt2",
+    "process_with_batch_ns": 21580900,
+    "z3_process_ns": 34407300,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.141,
+      19.531
+    ],
+    "full_ns": [
+      236.719,
+      237.109,
+      264.453
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      17453200,
+      15726300,
+      14549100,
+      14796900,
+      15562900
+    ],
+    "case": "gui4",
+    "eps": "3/2",
+    "pin": "q",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_q_3_2.smt2",
+    "process_with_batch_ns": 20828000,
+    "z3_process_ns": 31723100,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      248.828,
+      249.219,
+      266.016
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      18631600,
+      14127100,
+      14227400,
+      14004200,
+      13843000
+    ],
+    "case": "gui4",
+    "eps": "3/2",
+    "pin": "mid",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_mid_3_2.smt2",
+    "process_with_batch_ns": 19125400,
+    "z3_process_ns": 31341200,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      238.281,
+      239.062,
+      242.188
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      17073200,
+      13575400,
+      13790300,
+      14343800,
+      14053800
+    ],
+    "case": "gui4",
+    "eps": "2",
+    "pin": "p",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_p_2.smt2",
+    "process_with_batch_ns": 19744600,
+    "z3_process_ns": 33547600,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      238.672,
+      246.094,
+      278.906
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      15449500,
+      14458300,
+      14451500,
+      14041200,
+      13714400
+    ],
+    "case": "gui4",
+    "eps": "2",
+    "pin": "q",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_q_2.smt2",
+    "process_with_batch_ns": 17656500,
+    "z3_process_ns": 33285900,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      253.516,
+      253.906,
+      257.422
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      18813700,
+      14230500,
+      13353400,
+      13239100,
+      13571300
+    ],
+    "case": "gui4",
+    "eps": "2",
+    "pin": "mid",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_mid_2.smt2",
+    "process_with_batch_ns": 17868800,
+    "z3_process_ns": 33394700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      314.062,
+      314.844,
+      315.625
+    ],
+    "box": [
+      [
+        -1153433600,
+        -1153433600
+      ],
+      [
+        1153437696,
+        1153437696
+      ],
+      [
+        1153445888,
+        1153445888
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      15658800,
+      13408100,
+      13777100,
+      13904500,
+      13485800
+    ],
+    "case": "box1536_tight",
+    "eps": "1/65536",
+    "pin": "p",
+    "stmt": "review_inputs/box1536_tight.stmt",
+    "smt": "box1536_tight_p_1_65536.smt2",
+    "process_with_batch_ns": 17094000,
+    "z3_process_ns": 40655600,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.75
+    ],
+    "full_ns": [
+      329.297,
+      330.078,
+      340.625
+    ],
+    "box": [
+      [
+        -1153433632,
+        -1153433632
+      ],
+      [
+        1153437728,
+        1153437728
+      ],
+      [
+        1153445920,
+        1153445920
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      39073400,
+      13001500,
+      12935200,
+      12776900,
+      13114900
+    ],
+    "case": "box1536_tight",
+    "eps": "1/65536",
+    "pin": "q",
+    "stmt": "review_inputs/box1536_tight.stmt",
+    "smt": "box1536_tight_q_1_65536.smt2",
+    "process_with_batch_ns": 19091800,
+    "z3_process_ns": 39668000,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      343.75,
+      344.141,
+      344.531
+    ],
+    "box": [
+      [
+        -1153433616,
+        -1153433616
+      ],
+      [
+        1153437712,
+        1153437712
+      ],
+      [
+        1153445904,
+        1153445904
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      17387100,
+      13569400,
+      14204400,
+      14300800,
+      14203500
+    ],
+    "case": "box1536_tight",
+    "eps": "1/65536",
+    "pin": "mid",
+    "stmt": "review_inputs/box1536_tight.stmt",
+    "smt": "box1536_tight_mid_1_65536.smt2",
+    "process_with_batch_ns": 17049800,
+    "z3_process_ns": 42649700,
+    "z3": "unsat"
+  },
+  {
+    "status": "BAD",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.531,
+      19.531,
+      19.922
+    ],
+    "full_ns": [
+      324.609,
+      325.391,
+      325.781
+    ],
+    "box": [
+      [
+        -1195376640,
+        -1195376640
+      ],
+      [
+        1195376768,
+        1195376768
+      ],
+      [
+        1195377024,
+        1195377024
+      ]
+    ],
+    "witness": [
+      -1195376640,
+      1195376768,
+      1195377024
+    ],
+    "centre_arg": "p",
+    "cli_ns": [
+      15799700,
+      14033600,
+      15504000,
+      14690400,
+      13832100
+    ],
+    "case": "box49152_tight",
+    "eps": "0",
+    "pin": "p",
+    "stmt": "review_inputs/box49152_tight.stmt",
+    "smt": "box49152_tight_p_0.smt2",
+    "process_with_batch_ns": 18210400,
+    "z3_process_ns": 49190000,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.141,
+      19.141
+    ],
+    "full_ns": [
+      317.188,
+      317.188,
+      340.625
+    ],
+    "box": [
+      [
+        -1195376642,
+        -1195376642
+      ],
+      [
+        1195376770,
+        1195376770
+      ],
+      [
+        1195377026,
+        1195377026
+      ]
+    ],
+    "witness": [
+      -1195376642,
+      1195376770,
+      1195377026
+    ],
+    "centre_arg": "q",
+    "cli_ns": [
+      15681300,
+      14027600,
+      14612400,
+      14022000,
+      14638600
+    ],
+    "case": "box49152_tight",
+    "eps": "0",
+    "pin": "q",
+    "stmt": "review_inputs/box49152_tight.stmt",
+    "smt": "box49152_tight_q_0.smt2",
+    "process_with_batch_ns": 19638500,
+    "z3_process_ns": 49789000,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.922,
+      20.312,
+      20.312
+    ],
+    "full_ns": [
+      356.25,
+      356.641,
+      357.422
+    ],
+    "box": [
+      [
+        -1195376641,
+        -1195376641
+      ],
+      [
+        1195376769,
+        1195376769
+      ],
+      [
+        1195377025,
+        1195377025
+      ]
+    ],
+    "witness": [
+      -1195376641,
+      1195376769,
+      1195377025
+    ],
+    "centre_arg": "mid",
+    "cli_ns": [
+      16588800,
+      16701400,
+      14530500,
+      15057500,
+      14679900
+    ],
+    "case": "box49152_tight",
+    "eps": "0",
+    "pin": "mid",
+    "stmt": "review_inputs/box49152_tight.stmt",
+    "smt": "box49152_tight_mid_0.smt2",
+    "process_with_batch_ns": 18100800,
+    "z3_process_ns": 50854800,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      20.312,
+      20.312,
+      20.703
+    ],
+    "full_ns": [
+      342.188,
+      342.578,
+      365.234
+    ],
+    "box": [
+      [
+        -1203765248,
+        -1203765248
+      ],
+      [
+        1203765312,
+        1203765312
+      ],
+      [
+        1203765440,
+        1203765440
+      ]
+    ],
+    "witness": [
+      -1203765248,
+      1203765312,
+      1203765440
+    ],
+    "centre_arg": "p",
+    "cli_ns": [
+      17384400,
+      14489000,
+      14495200,
+      14354800,
+      14216500
+    ],
+    "case": "box98304_tight",
+    "eps": "0",
+    "pin": "p",
+    "stmt": "review_inputs/box98304_tight.stmt",
+    "smt": "box98304_tight_p_0.smt2",
+    "process_with_batch_ns": 17496800,
+    "z3_process_ns": 51770000,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.922,
+      20.312,
+      20.312
+    ],
+    "full_ns": [
+      333.203,
+      333.594,
+      342.969
+    ],
+    "box": [
+      [
+        -1203765250,
+        -1203765250
+      ],
+      [
+        1203765314,
+        1203765314
+      ],
+      [
+        1203765442,
+        1203765442
+      ]
+    ],
+    "witness": [
+      -1203765250,
+      1203765314,
+      1203765442
+    ],
+    "centre_arg": "q",
+    "cli_ns": [
+      18442700,
+      14400500,
+      13888900,
+      14115400,
+      14417700
+    ],
+    "case": "box98304_tight",
+    "eps": "0",
+    "pin": "q",
+    "stmt": "review_inputs/box98304_tight.stmt",
+    "smt": "box98304_tight_q_0.smt2",
+    "process_with_batch_ns": 18998400,
+    "z3_process_ns": 45462900,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.531,
+      19.531
+    ],
+    "full_ns": [
+      348.047,
+      348.047,
+      348.828
+    ],
+    "box": [
+      [
+        -1203765249,
+        -1203765249
+      ],
+      [
+        1203765313,
+        1203765313
+      ],
+      [
+        1203765441,
+        1203765441
+      ]
+    ],
+    "witness": [
+      -1203765249,
+      1203765313,
+      1203765441
+    ],
+    "centre_arg": "mid",
+    "cli_ns": [
+      20592400,
+      14557900,
+      15133300,
+      14763500,
+      14428800
+    ],
+    "case": "box98304_tight",
+    "eps": "0",
+    "pin": "mid",
+    "stmt": "review_inputs/box98304_tight.stmt",
+    "smt": "box98304_tight_mid_0.smt2",
+    "process_with_batch_ns": 21928600,
+    "z3_process_ns": 43692900,
+    "z3": "sat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.75,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      332.031,
+      332.812,
+      359.375
+    ],
+    "box": [
+      [
+        -1136656384,
+        -1136656384
+      ],
+      [
+        1136672768,
+        1136672768
+      ],
+      [
+        1136705536,
+        1136705536
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      15854500,
+      14898300,
+      13810900,
+      13933600,
+      14080600
+    ],
+    "case": "box384_tight",
+    "eps": "1/131072",
+    "pin": "p",
+    "stmt": "review_inputs/box384_tight.stmt",
+    "smt": "box384_tight_p_1_131072.smt2",
+    "process_with_batch_ns": 18369300,
+    "z3_process_ns": 43417300,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.75
+    ],
+    "full_ns": [
+      324.609,
+      325.391,
+      325.781
+    ],
+    "box": [
+      [
+        -1136664576,
+        -1136664576
+      ],
+      [
+        1136680960,
+        1136680960
+      ],
+      [
+        1136713728,
+        1136713728
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      16424900,
+      13866600,
+      14453100,
+      13703800,
+      14074200
+    ],
+    "case": "box384_tight",
+    "eps": "1/131072",
+    "pin": "q",
+    "stmt": "review_inputs/box384_tight.stmt",
+    "smt": "box384_tight_q_1_131072.smt2",
+    "process_with_batch_ns": 17148300,
+    "z3_process_ns": 45674400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.75,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      335.156,
+      335.938,
+      336.719
+    ],
+    "box": [
+      [
+        -1136660480,
+        -1136660480
+      ],
+      [
+        1136676864,
+        1136676864
+      ],
+      [
+        1136709632,
+        1136709632
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      15772500,
+      13688700,
+      13561600,
+      14132800,
+      14615100
+    ],
+    "case": "box384_tight",
+    "eps": "1/131072",
+    "pin": "mid",
+    "stmt": "review_inputs/box384_tight.stmt",
+    "smt": "box384_tight_mid_1_131072.smt2",
+    "process_with_batch_ns": 17203100,
+    "z3_process_ns": 42241500,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      17.969,
+      17.969
+    ],
+    "full_ns": [
+      316.797,
+      317.188,
+      354.297
+    ],
+    "box": [
+      [
+        -1153433600,
+        -1153433600
+      ],
+      [
+        1153437696,
+        1153437696
+      ],
+      [
+        1153445888,
+        1153445888
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      19691600,
+      13534200,
+      13631400,
+      13694200,
+      13621700
+    ],
+    "case": "box1536_slop",
+    "eps": "1/32768",
+    "pin": "p",
+    "stmt": "review_inputs/box1536_slop.stmt",
+    "smt": "box1536_slop_p_1_32768.smt2",
+    "process_with_batch_ns": 35175700,
+    "z3_process_ns": 45613600,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      325.391,
+      326.172,
+      366.016
+    ],
+    "box": [
+      [
+        -1153435648,
+        -1153435648
+      ],
+      [
+        1153439744,
+        1153439744
+      ],
+      [
+        1153447936,
+        1153447936
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      15420100,
+      13218500,
+      14145800,
+      14201500,
+      14470300
+    ],
+    "case": "box1536_slop",
+    "eps": "1/32768",
+    "pin": "q",
+    "stmt": "review_inputs/box1536_slop.stmt",
+    "smt": "box1536_slop_q_1_32768.smt2",
+    "process_with_batch_ns": 16949300,
+    "z3_process_ns": 45063100,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.75,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      361.719,
+      364.062,
+      387.109
+    ],
+    "box": [
+      [
+        -1153434624,
+        -1153434624
+      ],
+      [
+        1153438720,
+        1153438720
+      ],
+      [
+        1153446912,
+        1153446912
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      17864900,
+      13983000,
+      14026100,
+      13927800,
+      14709800
+    ],
+    "case": "box1536_slop",
+    "eps": "1/32768",
+    "pin": "mid",
+    "stmt": "review_inputs/box1536_slop.stmt",
+    "smt": "box1536_slop_mid_1_32768.smt2",
+    "process_with_batch_ns": 17355900,
+    "z3_process_ns": 46005200,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.531,
+      19.531,
+      19.922
+    ],
+    "full_ns": [
+      354.688,
+      355.469,
+      355.469
+    ],
+    "box": [
+      [
+        -1195376640,
+        -1195376640
+      ],
+      [
+        1195376768,
+        1195376768
+      ],
+      [
+        1195377024,
+        1195377024
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      17077900,
+      15344000,
+      15243200,
+      14299600,
+      14554200
+    ],
+    "case": "box49152_slop",
+    "eps": "1/1024",
+    "pin": "p",
+    "stmt": "review_inputs/box49152_slop.stmt",
+    "smt": "box49152_slop_p_1_1024.smt2",
+    "process_with_batch_ns": 17648900,
+    "z3_process_ns": 62171700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.531,
+      19.922,
+      19.922
+    ],
+    "full_ns": [
+      368.359,
+      369.141,
+      369.922
+    ],
+    "box": [
+      [
+        -1195376704,
+        -1195376704
+      ],
+      [
+        1195376832,
+        1195376832
+      ],
+      [
+        1195377088,
+        1195377088
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      18532200,
+      15469400,
+      14641100,
+      15300500,
+      16460400
+    ],
+    "case": "box49152_slop",
+    "eps": "1/1024",
+    "pin": "q",
+    "stmt": "review_inputs/box49152_slop.stmt",
+    "smt": "box49152_slop_q_1_1024.smt2",
+    "process_with_batch_ns": 22203700,
+    "z3_process_ns": 49564200,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.922,
+      19.922,
+      20.312
+    ],
+    "full_ns": [
+      380.078,
+      381.25,
+      412.109
+    ],
+    "box": [
+      [
+        -1195376672,
+        -1195376672
+      ],
+      [
+        1195376800,
+        1195376800
+      ],
+      [
+        1195377056,
+        1195377056
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      19608900,
+      15334800,
+      15258800,
+      14841600,
+      15308100
+    ],
+    "case": "box49152_slop",
+    "eps": "1/1024",
+    "pin": "mid",
+    "stmt": "review_inputs/box49152_slop.stmt",
+    "smt": "box49152_slop_mid_1_1024.smt2",
+    "process_with_batch_ns": 20650700,
+    "z3_process_ns": 47631700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.531,
+      19.531,
+      19.531
+    ],
+    "full_ns": [
+      353.125,
+      353.516,
+      354.297
+    ],
+    "box": [
+      [
+        -1203765248,
+        -1203765248
+      ],
+      [
+        1203765312,
+        1203765312
+      ],
+      [
+        1203765440,
+        1203765440
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      19127000,
+      15711900,
+      15378800,
+      15587600,
+      14255700
+    ],
+    "case": "box98304_slop",
+    "eps": "1/1024",
+    "pin": "p",
+    "stmt": "review_inputs/box98304_slop.stmt",
+    "smt": "box98304_slop_p_1_1024.smt2",
+    "process_with_batch_ns": 18764600,
+    "z3_process_ns": 43795900,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.141,
+      19.531
+    ],
+    "full_ns": [
+      358.984,
+      359.766,
+      360.156
+    ],
+    "box": [
+      [
+        -1203765280,
+        -1203765280
+      ],
+      [
+        1203765344,
+        1203765344
+      ],
+      [
+        1203765472,
+        1203765472
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      16771100,
+      14087200,
+      13631200,
+      14224200,
+      13978200
+    ],
+    "case": "box98304_slop",
+    "eps": "1/1024",
+    "pin": "q",
+    "stmt": "review_inputs/box98304_slop.stmt",
+    "smt": "box98304_slop_q_1_1024.smt2",
+    "process_with_batch_ns": 20199400,
+    "z3_process_ns": 44455700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.75,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      354.297,
+      355.469,
+      360.938
+    ],
+    "box": [
+      [
+        -1203765264,
+        -1203765264
+      ],
+      [
+        1203765328,
+        1203765328
+      ],
+      [
+        1203765456,
+        1203765456
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      16868900,
+      13081900,
+      13298500,
+      13485400,
+      13468100
+    ],
+    "case": "box98304_slop",
+    "eps": "1/1024",
+    "pin": "mid",
+    "stmt": "review_inputs/box98304_slop.stmt",
+    "smt": "box98304_slop_mid_1_1024.smt2",
+    "process_with_batch_ns": 18731000,
+    "z3_process_ns": 42800500,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.75,
+      18.75,
+      18.75
+    ],
+    "full_ns": [
+      328.125,
+      328.125,
+      328.516
+    ],
+    "box": [
+      [
+        -1203765248,
+        -1203765248
+      ],
+      [
+        1203765312,
+        1203765312
+      ],
+      [
+        1203765440,
+        1203765440
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      18387800,
+      51452900,
+      12474200,
+      12514200,
+      12518900
+    ],
+    "case": "box98304_aligned",
+    "eps": "1/1024",
+    "pin": "p",
+    "stmt": "review_inputs/box98304_aligned.stmt",
+    "smt": "box98304_aligned_p_1_1024.smt2",
+    "process_with_batch_ns": 17824200,
+    "z3_process_ns": 42085100,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      16.797,
+      17.188,
+      17.188
+    ],
+    "full_ns": [
+      321.094,
+      321.484,
+      323.438
+    ],
+    "box": [
+      [
+        -1203765280,
+        -1203765280
+      ],
+      [
+        1203765344,
+        1203765344
+      ],
+      [
+        1203765472,
+        1203765472
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      14374400,
+      13713500,
+      13486600,
+      13731700,
+      13618300
+    ],
+    "case": "box98304_aligned",
+    "eps": "1/1024",
+    "pin": "q",
+    "stmt": "review_inputs/box98304_aligned.stmt",
+    "smt": "box98304_aligned_q_1_1024.smt2",
+    "process_with_batch_ns": 15670400,
+    "z3_process_ns": 41536400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      17.969,
+      18.359
+    ],
+    "full_ns": [
+      346.094,
+      346.484,
+      348.438
+    ],
+    "box": [
+      [
+        -1203765264,
+        -1203765264
+      ],
+      [
+        1203765328,
+        1203765328
+      ],
+      [
+        1203765456,
+        1203765456
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      18883500,
+      13102200,
+      13069700,
+      13112700,
+      12805700
+    ],
+    "case": "box98304_aligned",
+    "eps": "1/1024",
+    "pin": "mid",
+    "stmt": "review_inputs/box98304_aligned.stmt",
+    "smt": "box98304_aligned_mid_1_1024.smt2",
+    "process_with_batch_ns": 18861900,
+    "z3_process_ns": 42519400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 17,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      42.188,
+      42.188,
+      42.578
+    ],
+    "full_ns": [
+      2982.422,
+      2992.188,
+      3003.125
+    ],
+    "box": [
+      [
+        -1226540160,
+        -1226540160
+      ],
+      [
+        1226538501,
+        1226538501
+      ],
+      [
+        1226535350,
+        1226535350
+      ],
+      [
+        1226529387,
+        1226529387
+      ],
+      [
+        1226528451,
+        1226528451
+      ],
+      [
+        1226527341,
+        1226527341
+      ],
+      [
+        1226524760,
+        1226524761
+      ],
+      [
+        1226524860,
+        1226524860
+      ],
+      [
+        1226522295,
+        1226522295
+      ],
+      [
+        1226522066,
+        1226522067
+      ],
+      [
+        1226520187,
+        1226520187
+      ],
+      [
+        1226520834,
+        1226520835
+      ],
+      [
+        1226519644,
+        1226519645
+      ],
+      [
+        1226518945,
+        1226518945
+      ],
+      [
+        1226518407,
+        1226518407
+      ],
+      [
+        1226520039,
+        1226520039
+      ],
+      [
+        1226520339,
+        1226520339
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      15604800,
+      13676400,
+      13801500,
+      13670700,
+      13958300
+    ],
+    "case": "voxel_16pts",
+    "eps": "7/800",
+    "pin": "p",
+    "stmt": "review_inputs/voxel_16pts.stmt",
+    "smt": "voxel_16pts_p_7_800.smt2",
+    "process_with_batch_ns": 25165000,
+    "z3_process_ns": 430752600,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 17,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      45.312,
+      45.312,
+      45.312
+    ],
+    "full_ns": [
+      3123.438,
+      3179.297,
+      3207.031
+    ],
+    "box": [
+      [
+        -1226540192,
+        -1226540192
+      ],
+      [
+        1226538533,
+        1226538533
+      ],
+      [
+        1226535382,
+        1226535382
+      ],
+      [
+        1226529419,
+        1226529419
+      ],
+      [
+        1226528483,
+        1226528483
+      ],
+      [
+        1226527373,
+        1226527373
+      ],
+      [
+        1226524792,
+        1226524793
+      ],
+      [
+        1226524892,
+        1226524892
+      ],
+      [
+        1226522327,
+        1226522327
+      ],
+      [
+        1226522098,
+        1226522099
+      ],
+      [
+        1226520219,
+        1226520219
+      ],
+      [
+        1226520866,
+        1226520867
+      ],
+      [
+        1226519676,
+        1226519677
+      ],
+      [
+        1226518977,
+        1226518977
+      ],
+      [
+        1226518439,
+        1226518439
+      ],
+      [
+        1226520071,
+        1226520071
+      ],
+      [
+        1226520371,
+        1226520371
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      20137900,
+      14720900,
+      14347600,
+      14030200,
+      14206700
+    ],
+    "case": "voxel_16pts",
+    "eps": "7/800",
+    "pin": "q",
+    "stmt": "review_inputs/voxel_16pts.stmt",
+    "smt": "voxel_16pts_q_7_800.smt2",
+    "process_with_batch_ns": 26332100,
+    "z3_process_ns": 431357200,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 17,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      45.703,
+      45.703,
+      45.703
+    ],
+    "full_ns": [
+      3347.656,
+      3363.672,
+      3402.344
+    ],
+    "box": [
+      [
+        -1226540176,
+        -1226540176
+      ],
+      [
+        1226538517,
+        1226538517
+      ],
+      [
+        1226535366,
+        1226535366
+      ],
+      [
+        1226529403,
+        1226529403
+      ],
+      [
+        1226528467,
+        1226528467
+      ],
+      [
+        1226527357,
+        1226527357
+      ],
+      [
+        1226524776,
+        1226524777
+      ],
+      [
+        1226524876,
+        1226524876
+      ],
+      [
+        1226522311,
+        1226522311
+      ],
+      [
+        1226522082,
+        1226522083
+      ],
+      [
+        1226520203,
+        1226520203
+      ],
+      [
+        1226520850,
+        1226520851
+      ],
+      [
+        1226519660,
+        1226519661
+      ],
+      [
+        1226518961,
+        1226518961
+      ],
+      [
+        1226518423,
+        1226518423
+      ],
+      [
+        1226520055,
+        1226520055
+      ],
+      [
+        1226520355,
+        1226520355
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      16758900,
+      13772400,
+      13983000,
+      14901400,
+      13716100
+    ],
+    "case": "voxel_16pts",
+    "eps": "7/800",
+    "pin": "mid",
+    "stmt": "review_inputs/voxel_16pts.stmt",
+    "smt": "voxel_16pts_mid_7_800.smt2",
+    "process_with_batch_ns": 26377600,
+    "z3_process_ns": 465691300,
+    "z3": "unsat"
+  },
+  {
+    "status": "BAD",
+    "dim": 17,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      60.547,
+      60.547,
+      60.938
+    ],
+    "full_ns": [
+      1728.125,
+      1732.031,
+      1743.359
+    ],
+    "box": [
+      [
+        -1226540160,
+        -1226540160
+      ],
+      [
+        1226538501,
+        1226538501
+      ],
+      [
+        1226535350,
+        1226535350
+      ],
+      [
+        1226529387,
+        1226529388
+      ],
+      [
+        1226528451,
+        1226528452
+      ],
+      [
+        1226527340,
+        1226527341
+      ],
+      [
+        1226524760,
+        1226524761
+      ],
+      [
+        1226524860,
+        1226524860
+      ],
+      [
+        1226522295,
+        1226522295
+      ],
+      [
+        1226522066,
+        1226522067
+      ],
+      [
+        1226520187,
+        1226520187
+      ],
+      [
+        1226520834,
+        1226520835
+      ],
+      [
+        1226519644,
+        1226519645
+      ],
+      [
+        1226518945,
+        1226518945
+      ],
+      [
+        1226518407,
+        1226518407
+      ],
+      [
+        1226520039,
+        1226520039
+      ],
+      [
+        1226520339,
+        1226520339
+      ]
+    ],
+    "witness": [
+      -1226540160,
+      1226538501,
+      1226535350,
+      1226529388,
+      1226528452,
+      1226527341,
+      1226524761,
+      1226524860,
+      1226522295,
+      1226522067,
+      1226520187,
+      1226520835,
+      1226519645,
+      1226518945,
+      1226518407,
+      1226520039,
+      1226520339
+    ],
+    "centre_arg": "p",
+    "cli_ns": [
+      20087500,
+      14120700,
+      14777200,
+      14672800,
+      14140800
+    ],
+    "case": "voxel_16pts",
+    "eps": "9395241/1073741824",
+    "pin": "p",
+    "stmt": "review_inputs/voxel_16pts.stmt",
+    "smt": "voxel_16pts_p_9395241_1073741824.smt2",
+    "process_with_batch_ns": 24475500,
+    "z3_process_ns": 416600100,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 17,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      58.984,
+      59.375,
+      59.375
+    ],
+    "full_ns": [
+      1694.922,
+      1700.0,
+      1725.0
+    ],
+    "box": [
+      [
+        -1226540192,
+        -1226540192
+      ],
+      [
+        1226538533,
+        1226538533
+      ],
+      [
+        1226535382,
+        1226535382
+      ],
+      [
+        1226529419,
+        1226529420
+      ],
+      [
+        1226528483,
+        1226528484
+      ],
+      [
+        1226527372,
+        1226527373
+      ],
+      [
+        1226524792,
+        1226524793
+      ],
+      [
+        1226524892,
+        1226524892
+      ],
+      [
+        1226522327,
+        1226522327
+      ],
+      [
+        1226522098,
+        1226522099
+      ],
+      [
+        1226520219,
+        1226520219
+      ],
+      [
+        1226520866,
+        1226520867
+      ],
+      [
+        1226519676,
+        1226519677
+      ],
+      [
+        1226518977,
+        1226518977
+      ],
+      [
+        1226518439,
+        1226518439
+      ],
+      [
+        1226520071,
+        1226520071
+      ],
+      [
+        1226520371,
+        1226520371
+      ]
+    ],
+    "witness": [
+      -1226540192,
+      1226538533,
+      1226535382,
+      1226529420,
+      1226528484,
+      1226527373,
+      1226524793,
+      1226524892,
+      1226522327,
+      1226522099,
+      1226520219,
+      1226520867,
+      1226519677,
+      1226518977,
+      1226518439,
+      1226520071,
+      1226520371
+    ],
+    "centre_arg": "q",
+    "cli_ns": [
+      15989600,
+      13615900,
+      14485800,
+      14986300,
+      15366400
+    ],
+    "case": "voxel_16pts",
+    "eps": "9395241/1073741824",
+    "pin": "q",
+    "stmt": "review_inputs/voxel_16pts.stmt",
+    "smt": "voxel_16pts_q_9395241_1073741824.smt2",
+    "process_with_batch_ns": 21940700,
+    "z3_process_ns": 159073200,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 17,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      61.719,
+      62.109,
+      62.109
+    ],
+    "full_ns": [
+      1964.062,
+      1967.188,
+      1974.219
+    ],
+    "box": [
+      [
+        -1226540176,
+        -1226540176
+      ],
+      [
+        1226538517,
+        1226538517
+      ],
+      [
+        1226535366,
+        1226535366
+      ],
+      [
+        1226529403,
+        1226529404
+      ],
+      [
+        1226528467,
+        1226528468
+      ],
+      [
+        1226527356,
+        1226527357
+      ],
+      [
+        1226524776,
+        1226524777
+      ],
+      [
+        1226524876,
+        1226524876
+      ],
+      [
+        1226522311,
+        1226522311
+      ],
+      [
+        1226522082,
+        1226522083
+      ],
+      [
+        1226520203,
+        1226520203
+      ],
+      [
+        1226520850,
+        1226520851
+      ],
+      [
+        1226519660,
+        1226519661
+      ],
+      [
+        1226518961,
+        1226518961
+      ],
+      [
+        1226518423,
+        1226518423
+      ],
+      [
+        1226520055,
+        1226520055
+      ],
+      [
+        1226520355,
+        1226520355
+      ]
+    ],
+    "witness": [
+      -1226540176,
+      1226538517,
+      1226535366,
+      1226529404,
+      1226528468,
+      1226527357,
+      1226524777,
+      1226524876,
+      1226522311,
+      1226522083,
+      1226520203,
+      1226520851,
+      1226519661,
+      1226518961,
+      1226518423,
+      1226520055,
+      1226520355
+    ],
+    "centre_arg": "mid",
+    "cli_ns": [
+      16578600,
+      13767700,
+      13799100,
+      14338700,
+      14065600
+    ],
+    "case": "voxel_16pts",
+    "eps": "9395241/1073741824",
+    "pin": "mid",
+    "stmt": "review_inputs/voxel_16pts.stmt",
+    "smt": "voxel_16pts_mid_9395241_1073741824.smt2",
+    "process_with_batch_ns": 23736800,
+    "z3_process_ns": 176620600,
+    "z3": "sat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      17.969,
+      18.359
+    ],
+    "full_ns": [
+      237.891,
+      238.281,
+      238.672
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      18536200,
+      13306300,
+      13792700,
+      13654400,
+      13674100
+    ],
+    "case": "corridor_43m_tol4",
+    "eps": "2",
+    "pin": "p",
+    "stmt": "review_inputs/corridor_43m_tol4.stmt",
+    "smt": "corridor_43m_tol4_p_2.smt2",
+    "process_with_batch_ns": 17602100,
+    "z3_process_ns": 44103900,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.75
+    ],
+    "full_ns": [
+      231.25,
+      231.641,
+      232.422
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      15149100,
+      13254400,
+      13574500,
+      13616100,
+      13377000
+    ],
+    "case": "corridor_43m_tol4",
+    "eps": "2",
+    "pin": "q",
+    "stmt": "review_inputs/corridor_43m_tol4.stmt",
+    "smt": "corridor_43m_tol4_q_2.smt2",
+    "process_with_batch_ns": 18221900,
+    "z3_process_ns": 43872100,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      17.969,
+      17.969
+    ],
+    "full_ns": [
+      247.266,
+      247.656,
+      256.641
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      15378400,
+      13791300,
+      13740100,
+      13411100,
+      13945200
+    ],
+    "case": "corridor_43m_tol4",
+    "eps": "2",
+    "pin": "mid",
+    "stmt": "review_inputs/corridor_43m_tol4.stmt",
+    "smt": "corridor_43m_tol4_mid_2.smt2",
+    "process_with_batch_ns": 17715100,
+    "z3_process_ns": 43070200,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 2,
+    "nodes": 3,
+    "splits": 1,
+    "pruned": 2,
+    "depth": 1,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      44.531,
+      44.531,
+      44.922
+    ],
+    "full_ns": [
+      244.922,
+      245.312,
+      265.234
+    ],
+    "box": [
+      [
+        -1258291202,
+        -1258291202
+      ],
+      [
+        1258291204,
+        1258291205
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      15556100,
+      13219300,
+      13528300,
+      14405100,
+      13702900
+    ],
+    "case": "seam_union_2word_2d",
+    "eps": "1/4",
+    "pin": "p",
+    "stmt": "review_inputs/seam_union_2word_2d.stmt",
+    "smt": "seam_union_2word_2d_p_1_4.smt2",
+    "process_with_batch_ns": 44824800,
+    "z3_process_ns": 44181900,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 2,
+    "nodes": 3,
+    "splits": 1,
+    "pruned": 2,
+    "depth": 1,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      45.703,
+      45.703,
+      46.094
+    ],
+    "full_ns": [
+      256.25,
+      257.812,
+      284.375
+    ],
+    "box": [
+      [
+        -1258291198,
+        -1258291198
+      ],
+      [
+        1258291201,
+        1258291202
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      15715500,
+      15134500,
+      14167500,
+      13753700,
+      15617300
+    ],
+    "case": "seam_union_2word_2d",
+    "eps": "1/4",
+    "pin": "q",
+    "stmt": "review_inputs/seam_union_2word_2d.stmt",
+    "smt": "seam_union_2word_2d_q_1_4.smt2",
+    "process_with_batch_ns": 17914400,
+    "z3_process_ns": 47085300,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 2,
+    "nodes": 3,
+    "splits": 1,
+    "pruned": 2,
+    "depth": 1,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      46.484,
+      46.875,
+      46.875
+    ],
+    "full_ns": [
+      271.094,
+      271.875,
+      317.188
+    ],
+    "box": [
+      [
+        -1258291201,
+        -1258291200
+      ],
+      [
+        1258291203,
+        1258291203
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      16096900,
+      13892700,
+      13988900,
+      13750100,
+      13652100
+    ],
+    "case": "seam_union_2word_2d",
+    "eps": "1/4",
+    "pin": "mid",
+    "stmt": "review_inputs/seam_union_2word_2d.stmt",
+    "smt": "seam_union_2word_2d_mid_1_4.smt2",
+    "process_with_batch_ns": 19642400,
+    "z3_process_ns": 48798500,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 4,
+    "nodes": 7,
+    "splits": 3,
+    "pruned": 4,
+    "depth": 2,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      137.5,
+      137.891,
+      138.281
+    ],
+    "full_ns": [
+      449.219,
+      450.391,
+      455.859
+    ],
+    "box": [
+      [
+        -1258291201,
+        -1258291201
+      ],
+      [
+        1258291203,
+        1258291204
+      ],
+      [
+        1258291203,
+        1258291204
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      17399200,
+      15612000,
+      14509100,
+      14085400,
+      14669300
+    ],
+    "case": "quadrant_4word_seam_3d",
+    "eps": "1/4",
+    "pin": "p",
+    "stmt": "review_inputs/quadrant_4word_seam_3d.stmt",
+    "smt": "quadrant_4word_seam_3d_p_1_4.smt2",
+    "process_with_batch_ns": 20751300,
+    "z3_process_ns": 61935800,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 4,
+    "nodes": 7,
+    "splits": 3,
+    "pruned": 4,
+    "depth": 2,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      144.141,
+      144.531,
+      144.531
+    ],
+    "full_ns": [
+      460.156,
+      460.938,
+      464.844
+    ],
+    "box": [
+      [
+        -1258291200,
+        -1258291200
+      ],
+      [
+        1258291202,
+        1258291203
+      ],
+      [
+        1258291202,
+        1258291203
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      17344800,
+      14930500,
+      15126200,
+      15167300,
+      16088100
+    ],
+    "case": "quadrant_4word_seam_3d",
+    "eps": "1/4",
+    "pin": "q",
+    "stmt": "review_inputs/quadrant_4word_seam_3d.stmt",
+    "smt": "quadrant_4word_seam_3d_q_1_4.smt2",
+    "process_with_batch_ns": 18443500,
+    "z3_process_ns": 58816700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 3,
+    "words": 4,
+    "nodes": 3,
+    "splits": 1,
+    "pruned": 2,
+    "depth": 1,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      84.375,
+      84.766,
+      84.766
+    ],
+    "full_ns": [
+      422.266,
+      423.438,
+      423.828
+    ],
+    "box": [
+      [
+        -1258291201,
+        -1258291200
+      ],
+      [
+        1258291203,
+        1258291203
+      ],
+      [
+        1258291203,
+        1258291203
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      18902200,
+      15805000,
+      15913700,
+      17667700,
+      18097000
+    ],
+    "case": "quadrant_4word_seam_3d",
+    "eps": "1/4",
+    "pin": "mid",
+    "stmt": "review_inputs/quadrant_4word_seam_3d.stmt",
+    "smt": "quadrant_4word_seam_3d_mid_1_4.smt2",
+    "process_with_batch_ns": 22989700,
+    "z3_process_ns": 56031600,
+    "z3": "unsat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      23.828,
+      23.828,
+      23.828
+    ],
+    "full_ns": [
+      282.422,
+      282.422,
+      317.188
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679841
+      ]
+    ],
+    "witness": [
+      -1276679808,
+      1276679841
+    ],
+    "centre_arg": "p",
+    "cli_ns": [
+      22697400,
+      21334000,
+      22459400,
+      22335100,
+      20545500
+    ],
+    "case": "seam0",
+    "eps": "3/4",
+    "pin": "p",
+    "stmt": "review_inputs/seam0.stmt",
+    "smt": "seam0_p_3_4.smt2",
+    "process_with_batch_ns": 24074900,
+    "z3_process_ns": 44699600,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      26.562,
+      26.562,
+      26.953
+    ],
+    "full_ns": [
+      318.359,
+      319.531,
+      356.641
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679841
+      ]
+    ],
+    "witness": [
+      -1276679808,
+      1276679841
+    ],
+    "centre_arg": "q",
+    "cli_ns": [
+      22290400,
+      17804500,
+      18858500,
+      18100200,
+      17247100
+    ],
+    "case": "seam0",
+    "eps": "3/4",
+    "pin": "q",
+    "stmt": "review_inputs/seam0.stmt",
+    "smt": "seam0_q_3_4.smt2",
+    "process_with_batch_ns": 24533100,
+    "z3_process_ns": 43667400,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      24.219,
+      24.219,
+      24.219
+    ],
+    "full_ns": [
+      290.234,
+      290.625,
+      291.016
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679841
+      ]
+    ],
+    "witness": [
+      -1276679808,
+      1276679840
+    ],
+    "centre_arg": "p",
+    "cli_ns": [
+      19787600,
+      18720600,
+      18461700,
+      17809200,
+      17466700
+    ],
+    "case": "seam1",
+    "eps": "3/4",
+    "pin": "p",
+    "stmt": "review_inputs/seam1.stmt",
+    "smt": "seam1_p_3_4.smt2",
+    "process_with_batch_ns": 23597000,
+    "z3_process_ns": 39819700,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      26.172,
+      26.562,
+      26.562
+    ],
+    "full_ns": [
+      319.141,
+      364.453,
+      380.859
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679841
+      ]
+    ],
+    "witness": [
+      -1276679808,
+      1276679840
+    ],
+    "centre_arg": "q",
+    "cli_ns": [
+      29555800,
+      23964700,
+      20698200,
+      18787200,
+      18505700
+    ],
+    "case": "seam1",
+    "eps": "3/4",
+    "pin": "q",
+    "stmt": "review_inputs/seam1.stmt",
+    "smt": "seam1_q_3_4.smt2",
+    "process_with_batch_ns": 27698500,
+    "z3_process_ns": 37748300,
+    "z3": "sat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 2,
+    "nodes": 3,
+    "splits": 1,
+    "pruned": 2,
+    "depth": 1,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      55.859,
+      56.25,
+      56.25
+    ],
+    "full_ns": [
+      316.797,
+      317.969,
+      318.75
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679841
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      18166000,
+      15918800,
+      16084800,
+      16289800,
+      16883500
+    ],
+    "case": "seam2",
+    "eps": "3/4",
+    "pin": "p",
+    "stmt": "review_inputs/seam2.stmt",
+    "smt": "seam2_p_3_4.smt2",
+    "process_with_batch_ns": 33707200,
+    "z3_process_ns": 41566000,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 2,
+    "nodes": 3,
+    "splits": 1,
+    "pruned": 2,
+    "depth": 1,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      53.125,
+      53.516,
+      53.906
+    ],
+    "full_ns": [
+      298.828,
+      299.219,
+      323.047
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679841
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      20659000,
+      16210100,
+      16305000,
+      16154700,
+      16402900
+    ],
+    "case": "seam2",
+    "eps": "3/4",
+    "pin": "q",
+    "stmt": "review_inputs/seam2.stmt",
+    "smt": "seam2_q_3_4.smt2",
+    "process_with_batch_ns": 22067100,
+    "z3_process_ns": 68180900,
+    "z3": "unsat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      22.266,
+      22.266,
+      22.266
+    ],
+    "full_ns": [
+      260.938,
+      261.328,
+      261.719
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679841,
+        1276679842
+      ]
+    ],
+    "witness": [
+      -1276679808,
+      1276679842
+    ],
+    "centre_arg": "p",
+    "cli_ns": [
+      19424900,
+      15419200,
+      15377500,
+      14712900,
+      14634100
+    ],
+    "case": "odd3",
+    "eps": "3/2",
+    "pin": "p",
+    "stmt": "review_inputs/odd3.stmt",
+    "smt": "odd3_p_3_2.smt2",
+    "process_with_batch_ns": 24569400,
+    "z3_process_ns": 48283000,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      20.312,
+      20.312,
+      20.703
+    ],
+    "full_ns": [
+      243.359,
+      243.75,
+      261.328
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679841,
+        1276679842
+      ]
+    ],
+    "witness": [
+      -1276679808,
+      1276679842
+    ],
+    "centre_arg": "q",
+    "cli_ns": [
+      15795200,
+      14357900,
+      14137200,
+      14084900,
+      14476500
+    ],
+    "case": "odd3",
+    "eps": "3/2",
+    "pin": "q",
+    "stmt": "review_inputs/odd3.stmt",
+    "smt": "odd3_q_3_2.smt2",
+    "process_with_batch_ns": 16558300,
+    "z3_process_ns": 51487500,
+    "z3": "sat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.141,
+      19.141
+    ],
+    "full_ns": [
+      234.766,
+      235.156,
+      235.547
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679840
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      17913200,
+      14868000,
+      14754200,
+      14752800,
+      14916600
+    ],
+    "case": "even",
+    "eps": "3/2",
+    "pin": "p",
+    "stmt": "review_inputs/even.stmt",
+    "smt": "even_p_3_2.smt2",
+    "process_with_batch_ns": 18474100,
+    "z3_process_ns": 50645000,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.531,
+      19.531,
+      19.531
+    ],
+    "full_ns": [
+      240.234,
+      241.016,
+      241.797
+    ],
+    "box": [
+      [
+        -1276679808,
+        -1276679808
+      ],
+      [
+        1276679840,
+        1276679840
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      16067800,
+      14271700,
+      14314600,
+      14586100,
+      14390000
+    ],
+    "case": "even",
+    "eps": "3/2",
+    "pin": "q",
+    "stmt": "review_inputs/even.stmt",
+    "smt": "even_q_3_2.smt2",
+    "process_with_batch_ns": 17368200,
+    "z3_process_ns": 46406600,
+    "z3": "unsat"
+  },
+  {
+    "status": "BAD",
+    "dim": 16,
+    "words": 15,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      358.594,
+      358.984,
+      358.984
+    ],
+    "full_ns": [
+      2166.797,
+      2180.469,
+      2204.688
+    ],
+    "box": [
+      [
+        1068498944,
+        1068498945
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ]
+    ],
+    "witness": [
+      1068498945,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943,
+      -1068498943
+    ],
+    "centre_arg": "mid",
+    "cli_ns": [
+      15530600,
+      14346900,
+      13893000,
+      13951000,
+      14262400
+    ],
+    "case": "bench_d16_m16_hole",
+    "eps": "1/16777216",
+    "pin": "mid",
+    "stmt": "review_inputs/bench_d16_m16_hole.stmt",
+    "smt": "bench_d16_m16_hole_mid_1_16777216.smt2",
+    "process_with_batch_ns": 23442900,
+    "z3_process_ns": 674515000,
+    "z3": "sat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 32,
+    "words": 8,
+    "nodes": 17,
+    "splits": 8,
+    "pruned": 9,
+    "depth": 4,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      2817.578,
+      2821.094,
+      2837.109
+    ],
+    "full_ns": [
+      6493.75,
+      6508.594,
+      6540.234
+    ],
+    "box": [
+      [
+        1068498944,
+        1068498945
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      15480100,
+      13669100,
+      13501800,
+      13749600,
+      13920200
+    ],
+    "case": "bench_d32_m8_mix",
+    "eps": "1/16777216",
+    "pin": "mid",
+    "stmt": "review_inputs/bench_d32_m8_mix.stmt",
+    "smt": "bench_d32_m8_mix_mid_1_16777216.smt2",
+    "process_with_batch_ns": 42335700,
+    "z3_process_ns": 1352451700,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 32,
+    "words": 8,
+    "nodes": 17,
+    "splits": 8,
+    "pruned": 9,
+    "depth": 4,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      2971.875,
+      2992.188,
+      3001.562
+    ],
+    "full_ns": [
+      6519.922,
+      6661.719,
+      6677.734
+    ],
+    "box": [
+      [
+        1068498944,
+        1068498945
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      15427300,
+      13973800,
+      13661600,
+      13795800,
+      15750500
+    ],
+    "case": "bench_d32_m8_oct",
+    "eps": "1/16777216",
+    "pin": "mid",
+    "stmt": "review_inputs/bench_d32_m8_oct.stmt",
+    "smt": "bench_d32_m8_oct_mid_1_16777216.smt2",
+    "process_with_batch_ns": 42945000,
+    "z3_process_ns": 1259818300,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 17,
+    "words": 16,
+    "nodes": 33,
+    "splits": 16,
+    "pruned": 17,
+    "depth": 5,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      3548.047,
+      3561.719,
+      3573.047
+    ],
+    "full_ns": [
+      5482.422,
+      5493.75,
+      5505.078
+    ],
+    "box": [
+      [
+        1068498944,
+        1068498945
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ],
+      [
+        -1068498944,
+        -1068498943
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      15185200,
+      13816600,
+      13840600,
+      14009400,
+      13854200
+    ],
+    "case": "extra17",
+    "eps": "1/16777216",
+    "pin": "mid",
+    "stmt": "review_inputs/extra17.stmt",
+    "smt": "extra17_mid_1_16777216.smt2",
+    "process_with_batch_ns": 46194000,
+    "z3_process_ns": 682510000,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 32,
+    "words": 32,
+    "nodes": 63,
+    "splits": 31,
+    "pruned": 32,
+    "depth": 31,
+    "outside": -1,
+    "sign": 0,
+    "batch": 64,
+    "core_ns": [
+      36537.5,
+      36689.062,
+      36982.812
+    ],
+    "full_ns": [
+      40492.188,
+      40585.938,
+      41053.125
+    ],
+    "box": [
+      [
+        -1258291208,
+        -1258291208
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      17737900,
+      14131500,
+      13817500,
+      13627200,
+      13345900
+    ],
+    "case": "prefix32_cover",
+    "eps": "1/4",
+    "pin": "mid",
+    "stmt": "review_inputs/prefix32_cover.stmt",
+    "smt": "prefix32_cover_mid_1_4.smt2",
+    "process_with_batch_ns": 129635100,
+    "z3_process_ns": 981623600,
+    "z3": "unsat"
+  },
+  {
+    "status": "BAD",
+    "dim": 32,
+    "words": 31,
+    "nodes": 46,
+    "splits": 30,
+    "pruned": 15,
+    "depth": 30,
+    "outside": -1,
+    "sign": 0,
+    "batch": 64,
+    "core_ns": [
+      33325.0,
+      33454.688,
+      33739.062
+    ],
+    "full_ns": [
+      36642.188,
+      37042.188,
+      37190.625
+    ],
+    "box": [
+      [
+        -1258291208,
+        -1258291208
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ],
+      [
+        1258291208,
+        1258291209
+      ]
+    ],
+    "witness": [
+      -1258291208,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208,
+      1258291209,
+      1258291208
+    ],
+    "centre_arg": "mid",
+    "cli_ns": [
+      17807600,
+      14165000,
+      14685900,
+      14274800,
+      14826200
+    ],
+    "case": "prefix32_hole",
+    "eps": "1/4",
+    "pin": "mid",
+    "stmt": "review_inputs/prefix32_hole.stmt",
+    "smt": "prefix32_hole_mid_1_4.smt2",
+    "process_with_batch_ns": 83306600,
+    "z3_process_ns": 879952700,
+    "z3": "sat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      17.969,
+      18.359
+    ],
+    "full_ns": [
+      243.75,
+      244.922,
+      258.984
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      15752900,
+      14875500,
+      14731300,
+      14549000,
+      14336100
+    ],
+    "case": "pair_open",
+    "eps": "2",
+    "pin": "p",
+    "stmt": "review_inputs/pair_open.stmt",
+    "smt": "pair_open_p_2.smt2",
+    "process_with_batch_ns": 17204800,
+    "z3_process_ns": 31007400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      243.75,
+      244.531,
+      278.516
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      15170300,
+      14411900,
+      14669700,
+      14872600,
+      14533500
+    ],
+    "case": "pair_open",
+    "eps": "2",
+    "pin": "q",
+    "stmt": "review_inputs/pair_open.stmt",
+    "smt": "pair_open_q_2.smt2",
+    "process_with_batch_ns": 20566500,
+    "z3_process_ns": 33753800,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.75,
+      18.75,
+      19.141
+    ],
+    "full_ns": [
+      260.547,
+      260.938,
+      286.328
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      17140900,
+      14164200,
+      51504700,
+      13655100,
+      13612900
+    ],
+    "case": "pair_open",
+    "eps": "2",
+    "pin": "mid",
+    "stmt": "review_inputs/pair_open.stmt",
+    "smt": "pair_open_mid_2.smt2",
+    "process_with_batch_ns": 16913200,
+    "z3_process_ns": 35204400,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.188,
+      17.188,
+      17.188
+    ],
+    "full_ns": [
+      272.656,
+      273.047,
+      273.047
+    ],
+    "box": [
+      [
+        -1277562058,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562090
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      14522900,
+      13290400,
+      13296200,
+      13077000,
+      13151800
+    ],
+    "case": "pair_max",
+    "eps": "2",
+    "pin": "p",
+    "stmt": "review_inputs/pair_max.stmt",
+    "smt": "pair_max_p_2.smt2",
+    "process_with_batch_ns": 18704800,
+    "z3_process_ns": 33364200,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      17.969,
+      17.969
+    ],
+    "full_ns": [
+      237.891,
+      238.281,
+      239.062
+    ],
+    "box": [
+      [
+        -1277562062,
+        -1277562062
+      ],
+      [
+        1277562094,
+        1277562094
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "q",
+    "cli_ns": [
+      15054800,
+      13674000,
+      13832000,
+      13968800,
+      13817800
+    ],
+    "case": "pair_max",
+    "eps": "2",
+    "pin": "q",
+    "stmt": "review_inputs/pair_max.stmt",
+    "smt": "pair_max_q_2.smt2",
+    "process_with_batch_ns": 15814700,
+    "z3_process_ns": 92779900,
+    "z3": "unsat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      17.969,
+      17.969,
+      17.969
+    ],
+    "full_ns": [
+      247.656,
+      248.438,
+      268.75
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562060
+      ],
+      [
+        1277562092,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "mid",
+    "cli_ns": [
+      15263800,
+      14420500,
+      13802000,
+      13842800,
+      14049800
+    ],
+    "case": "pair_max",
+    "eps": "2",
+    "pin": "mid",
+    "stmt": "review_inputs/pair_max.stmt",
+    "smt": "pair_max_mid_2.smt2",
+    "process_with_batch_ns": 15694400,
+    "z3_process_ns": 33442900,
+    "z3": "unsat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.141,
+      19.531
+    ],
+    "full_ns": [
+      222.266,
+      223.047,
+      245.703
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562059
+      ],
+      [
+        1277562091,
+        1277562092
+      ]
+    ],
+    "witness": [
+      -1277562060,
+      1277562091
+    ],
+    "centre_arg": "hex:c184c19970000000,4184c19d70000000",
+    "cli_ns": [
+      15331900,
+      13474400,
+      13335500,
+      13521300,
+      13542800
+    ],
+    "case": "gui1",
+    "eps": "2",
+    "pin": "probe",
+    "stmt": "review_inputs/gui1.stmt",
+    "smt": "gui1_probe_2.smt2",
+    "process_with_batch_ns": 17691700,
+    "z3_process_ns": 34802300,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.531,
+      19.531
+    ],
+    "full_ns": [
+      230.078,
+      231.25,
+      261.719
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562092
+      ]
+    ],
+    "witness": [
+      -1277562060,
+      1277562090
+    ],
+    "centre_arg": "hex:c184c19960000000,4184c19d60000000",
+    "cli_ns": [
+      15125500,
+      13194300,
+      14173600,
+      14658600,
+      13527200
+    ],
+    "case": "gui4",
+    "eps": "2",
+    "pin": "probe",
+    "stmt": "review_inputs/gui4.stmt",
+    "smt": "gui4_probe_2.smt2",
+    "process_with_batch_ns": 17339400,
+    "z3_process_ns": 34545500,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.141,
+      19.141,
+      19.531
+    ],
+    "full_ns": [
+      231.641,
+      232.422,
+      251.172
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562092
+      ]
+    ],
+    "witness": [
+      -1277562060,
+      1277562090
+    ],
+    "centre_arg": "hex:c184c19960000000,4184c19d60000000",
+    "cli_ns": [
+      17258200,
+      13664100,
+      13368800,
+      13559600,
+      13802800
+    ],
+    "case": "corridor_43m_tol4",
+    "eps": "2",
+    "pin": "probe",
+    "stmt": "review_inputs/corridor_43m_tol4.stmt",
+    "smt": "corridor_43m_tol4_probe_2.smt2",
+    "process_with_batch_ns": 17191900,
+    "z3_process_ns": 32143600,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 3,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      22.266,
+      22.266,
+      22.656
+    ],
+    "full_ns": [
+      334.766,
+      335.156,
+      335.547
+    ],
+    "box": [
+      [
+        -1153433602,
+        -1153433601
+      ],
+      [
+        1153437697,
+        1153437698
+      ],
+      [
+        1153445889,
+        1153445890
+      ]
+    ],
+    "witness": [
+      -1153433602,
+      1153437697,
+      1153445889
+    ],
+    "centre_arg": "hex:c098000030000000,4098020030000000,4098060030000000",
+    "cli_ns": [
+      18217200,
+      15039300,
+      14006600,
+      14037300,
+      14018300
+    ],
+    "case": "box1536_tight",
+    "eps": "1/65536",
+    "pin": "probe",
+    "stmt": "review_inputs/box1536_tight.stmt",
+    "smt": "box1536_tight_probe_1_65536.smt2",
+    "process_with_batch_ns": 21043400,
+    "z3_process_ns": 40046700,
+    "z3": "sat"
+  },
+  {
+    "status": "BAD",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      19.531,
+      19.531,
+      19.531
+    ],
+    "full_ns": [
+      236.719,
+      237.5,
+      238.281
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562092
+      ]
+    ],
+    "witness": [
+      -1277562060,
+      1277562090
+    ],
+    "centre_arg": "hex:c184c19960000000,4184c19d60000000",
+    "cli_ns": [
+      15226200,
+      13810200,
+      13675000,
+      13897500,
+      14727800
+    ],
+    "case": "pair_open",
+    "eps": "2",
+    "pin": "probe",
+    "stmt": "review_inputs/pair_open.stmt",
+    "smt": "pair_open_probe_2.smt2",
+    "process_with_batch_ns": 16901100,
+    "z3_process_ns": 33371100,
+    "z3": "sat"
+  },
+  {
+    "status": "SAFE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 1,
+    "splits": 0,
+    "pruned": 1,
+    "depth": 0,
+    "outside": -1,
+    "sign": 0,
+    "batch": 256,
+    "core_ns": [
+      18.359,
+      18.359,
+      18.359
+    ],
+    "full_ns": [
+      233.203,
+      233.984,
+      251.172
+    ],
+    "box": [
+      [
+        -1277562060,
+        -1277562058
+      ],
+      [
+        1277562090,
+        1277562092
+      ]
+    ],
+    "witness": [],
+    "centre_arg": "hex:c184c19960000000,4184c19d60000000",
+    "cli_ns": [
+      17036000,
+      14027700,
+      14087400,
+      14561400,
+      13861800
+    ],
+    "case": "pair_max",
+    "eps": "2",
+    "pin": "probe",
+    "stmt": "review_inputs/pair_max.stmt",
+    "smt": "pair_max_probe_2.smt2",
+    "process_with_batch_ns": 20323000,
+    "z3_process_ns": 32678200,
+    "z3": "unsat"
+  },
+  {
+    "status": "OUTSIDE",
+    "dim": 2,
+    "words": 1,
+    "nodes": 0,
+    "splits": 0,
+    "pruned": 0,
+    "depth": 0,
+    "outside": 0,
+    "sign": 1,
+    "batch": 256,
+    "core_ns": [
+      1.953,
+      1.953,
+      1.953
+    ],
+    "full_ns": [
+      48.047,
+      48.047,
+      48.438
+    ],
+    "box": [],
+    "witness": [],
+    "centre_arg": "p",
+    "cli_ns": [
+      18703000,
+      13765800,
+      14518400,
+      14082600,
+      14278300
+    ],
+    "case": "clip_exit",
+    "eps": "5",
+    "pin": "p",
+    "stmt": "review_inputs/clip_exit.stmt",
+    "smt": "clip_exit_p_5.smt2",
+    "process_with_batch_ns": 16728300,
+    "z3_process_ns": 21860300,
+    "z3": "sat"
+  }
+]

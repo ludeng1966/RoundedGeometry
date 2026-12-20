@@ -1,0 +1,1 @@
+PASS fixed profiles {'matrices': 769, 'candidates': 81839, 'valid': 110, 'full': 2598, 'off': 465, 'invalid': 659} {'heights': 14, 'spaces': 91, 'geometric_runs': 546, 'centre_cells': 770690, 'safe_cells': 39320, 'face_contacts': 129379, 'corners': 54797, 'geometric_queries': 2184}

@@ -1,0 +1,22 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\foreach \x/\tit/\inc in {0/{Open optimum}/0,6.65/{Attained optimum}/1}{
+ \begin{scope}[shift={(\x,0)}]
+ \node[font=\small\bfseries,text=ink] at (2.25,2.01) {\tit};
+ \draw[ink!50,densely dashed] (4.08,0)--(4.08,1.72);
+ \foreach \y/\i/\c in {1.35/0/pine,.70/1/rust}{
+  \node[anchor=east,text=ink] at (-.12,\y) {$T_{\i}$};
+  \draw[ink!40] (0,\y)--(4.91,\y);
+  \draw[\c,line width=1.6pt] (0,\y)--(4.08,\y);
+  \fill[\c] (0,\y) circle (2.2pt);
+  \draw[\c,fill=white,line width=.95pt] (4.08,\y) circle (2.2pt);
+ }
+ \ifnum\inc=1\fill[pine] (4.08,1.35) circle(2.5pt);\fi
+ \draw[ink,->] (-.08,.12)--(5.03,.12) node[right] {$r$};
+ \node[below] at (0,.13) {$0$};
+ \node[below] at (4.08,.13) {$\rad$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Two queries from one answer at a positive optimum. The segments mark radii for which the pins communicate. Only the filled right endpoint of the original track distinguishes the two answers. At $\rad=0$ an attained answer leaves a single point on the original track.}\label{fig:answers}
+\end{figure}

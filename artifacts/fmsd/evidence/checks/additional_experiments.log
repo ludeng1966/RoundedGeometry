@@ -1,0 +1,81 @@
+python -B check.py --experiments --decode
+Running python -X utf8 -B -u evidence/stability.py
+Half-width 0 15 3 15 79
+Half-width 4 15 6 15 1223
+Half-width 8 15 9 15 3307
+Half-width 12 15 12 15 5407
+Total 60 30 60 10016
+At the two regular radii: one component each, pin (-1,-1) lost
+At the collision 3 -> 1 components, equal images: True
+PASS component maps via common refinements and collision control
+Running python -X utf8 -B -u evidence/process_records.py
+Shared endpoint solver & 4 & 60.065 & 0.509 & $117.99\times$ \\
+Specialized endpoint solver & 4 & 18.691 & 0.522 & $35.80\times$ \\
+Margin certificates & 19 & 115.100 & 0.969 & $118.76\times$ \\
+Word generation & 2 & 0.397 & 0.179 & $2.21\times$ \\
+Rounding comparisons & 12 & 1.393 & 0.884 & $1.58\times$ \\
+PASS 246 archived calls, 5 paired suites, identical test files and matching 2.3 transcripts
+Running lake build
+ℹ [150/367] Replayed RN32Proof.RigidFiber
+info: RN32Proof/RigidFiber.lean:184:0: 'RigidFiber.safe_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RN32Proof/RigidFiber.lean:185:0: 'RigidFiber.witness_sound' depends on axioms: [propext]
+info: RN32Proof/RigidFiber.lean:213:0: 'RigidFiber.continuous_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (367 jobs).
+Running python -X utf8 -B -u evidence/extra/endpoints.py
+0 [93090, 4146, 90, 135] 21209 {'[0,0]': 4146, 'empty': 93090, '[0,1]': 132, '[0,2]': 3, '[0,1)': 88, '[0,2)': 2}
+4 [74670, 8426, 9583, 4782] 21209 {'[0,0]': 8426, 'empty': 74670, '[0,1]': 4158, '[0,1)': 5454, '[0,2]': 588, '[0,2)': 3985, '[0,3]': 36, '[0,3)': 140, '[0,4)': 4}
+8 [42515, 19701, 8921, 26324] 21209 {'[0,0]': 19701, 'empty': 42515, '[0,1]': 12905, '[0,1)': 3619, '[0,2]': 7725, '[0,2)': 2611, '[0,3]': 3969, '[0,3)': 1715, '[0,4]': 1635, '[0,4)': 931, '[0,5]': 88, '[0,6]': 2, '[0,5)': 44, '[0,6)': 1}
+12 [20825, 22351, 18350, 35935] 21209 {'[0,0]': 22351, 'empty': 20825, '[0,1]': 15363, '[0,1)': 5769, '[0,2]': 9959, '[0,2)': 4473, '[0,3]': 5947, '[0,3)': 3321, '[0,4]': 3135, '[0,4)': 2313, '[0,5]': 1331, '[0,5)': 1449, '[0,6]': 182, '[0,6)': 953, '[0,7]': 18, '[0,7)': 70, '[0,8)': 2}
+PASS endpoints
+Running python -X utf8 -B -u evidence/marked_counts.py
+Half-width 4 (before, after) [(6, 5), (3, 2), (1, 1)]
+Half-width 8 (before, after) [(3, 2), (1, 1), (1, 1)]
+PASS 389844 spectra, 8186724 positive-radius triples
+000 307192
+100 67176
+110 36944
+111 7775412
+Running python -X utf8 -B -u evidence/extra/inject.py
+cases 313 Counter({'depth': 129, 'drop': 129, 'rank': 13, 'claim': 12, 'rename': 9, 'side': 9, 'control': 6, 'endpoint': 6})
+Counter({('depth', 1): 129, ('drop', 1): 129, ('rank', 1): 13, ('claim', 1): 12, ('rename', 0): 9, ('side', 1): 9, ('control', 0): 6, ('endpoint', 1): 6})
+Counter({'REJECT quotient': 270, 'REJECT certificate': 28, 'ACCEPT': 15})
+PASS inject
+Running python -X utf8 -B -u evidence/extra/phase.py
+PASS predictions
+PASS clipper
+{'0': {'frames': 32768, 'miss': 2048, 'alarm': 2048, 'diff_miss': 0, 'diff_alarm': 0, 'diff_y': 0}, '4096': {'frames': 32768, 'miss': 0, 'alarm': 0, 'diff_miss': 0, 'diff_alarm': 0, 'diff_y': 0}}
+1 0 4 4 0
+1 16 4 4 0
+2 0 4 4 0
+2 16 4 4 0
+4 0 4 4 0
+4 16 4 4 0
+5 0 4 4 0
+5 16 4 4 0
+8 0 8 8 0
+8 16 8 8 0
+16 0 16 16 0
+16 16 16 16 0
+32 0 0 0 0
+32 16 32 32 0
+64 0 0 0 0
+64 16 64 64 0
+PASS phase
+Running python -X utf8 -B -u evidence/extra/tiles.py --decode
+PDAL 1065 [[812, 812, 0], [492, 492, 0], [260, 260, 0], [142, 142, 0], [70, 70, 0], [322, 322, 129]]
+IA_FullState 34923 [[34601, 34601, 0], [33739, 33739, 0], [30580, 30580, 0], [26049, 26049, 0], [21723, 21723, 0], [34295, 34295, 3920]]
+LA_CoastalLouisiana_1_2020 7012 [[6872, 6872, 0], [6507, 6507, 0], [6072, 6072, 0], [4366, 4366, 0], [3914, 3914, 0], [6743, 6741, 749]]
+MN_CentralMissRiver_6_B22 6394 [[6337, 6337, 0], [6189, 6189, 0], [5627, 5627, 0], [4791, 4791, 0], [3980, 3980, 0], [6274, 6274, 738]]
+MN_GoodhueCo_1_2020 8559 [[8495, 8495, 0], [8307, 8307, 0], [7475, 7475, 0], [6431, 6431, 0], [5332, 5332, 0], [8394, 8394, 190]]
+WA_DNR_3DEP_Processing_1_2019 17612 [[17439, 17439, 0], [17005, 17005, 0], [15340, 15340, 0], [13111, 13111, 0], [10970, 10970, 0], [17271, 17271, 2008]]
+Residue failure counts [0, 0, 0, 0, 0, 254, 0, 0, 0, 0, 0, 254]
+STL [{'early': False, 'zero_area': 9488, 'distinct': 561, 'sha256': 'c021bc0af849c19d284f1fa97f6eaa6a8733fa365db50c3df1df1033717c855d'}, {'early': True, 'zero_area': 0, 'distinct': 10200, 'sha256': '6b2d0102ec1fd01ae7d1756416e4bf67f4b1bec4a7a172744345811ed9def0d9'}]
+PASS tiles
+Running python -X utf8 -B -u evidence/extra/derived.py
+PASS endpoints
+PASS inject
+PASS rates
+PASS clipper
+PASS tiles
+PASS stl
+PASS four additional experiments and supplement tables

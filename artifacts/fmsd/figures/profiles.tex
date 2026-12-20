@@ -1,0 +1,42 @@
+% The ordered vertices are in (diagonal coordinate, radius) units.
+% Vertex marks override the adjacent line styles at a tie.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.38cm,y=.45cm,font=\small,
+    attained/.style={draw=pine,line width=1.15pt,line join=round},
+    excluded/.style={draw=rust,line width=1.1pt,dash pattern=on 3.2pt off 1.7pt,line join=round}]
+\foreach \dx/\a/\lo/\hi in {0/1/124/132,20/2/120/136}{
+ \begin{scope}[shift={(\dx,0)}]
+  \node[text=ink] at (8,6.96) {\bfseries Guard $[\lo,\hi]$};
+  \ifnum\a=1
+   \def\profile{(0,2)--(2,4)--(4,2)--(6,4)--(8,2)--(10,4)--(12,2)--(14,4)--(16,2)}
+   \def\solidpart{(0,2)--(2,4) (6,4)--(8,2)--(10,4) (14,4)--(16,2)}
+   \def\openpart{(2,4)--(4,2)--(6,4) (10,4)--(12,2)--(14,4)}
+   \def\closedpoints{0/2,8/2,16/2}
+   \def\openpoints{2/4,4/2,6/4,10/4,12/2,14/4}
+  \else
+   \def\profile{(0,2)--(4,6)--(6,4)--(8,6)--(10,4)--(12,6)--(16,2)}
+   \def\solidpart{(0,2)--(4,6)--(6,4) (10,4)--(12,6)--(16,2)}
+   \def\openpart{(6,4)--(8,6)--(10,4)}
+   \def\closedpoints{0/2,4/6,6/4,10/4,12/6,16/2}
+   \def\openpoints{8/6}
+  \fi
+  \fill[foam] (0,0)--\profile--(16,0)--cycle;
+  \foreach \x in {4,8,12,16}{\draw[ink!18,very thin] (\x,0)--(\x,6);}
+  \foreach \y in {4,6}{\draw[ink!18,very thin] (0,\y)--(16,\y);}
+  \draw[ink!80,thin] (0,6.25)--(0,0)--(16.3,0);
+  \foreach \x in {0,4,8,12,16}{
+   \draw[ink,thin] (\x,0)--(\x,-.13) node[below,font=\footnotesize] {$\x$};}
+  \foreach \y in {0,2,4,6}{
+   \draw[ink,thin] (0,\y)--(-.15,\y) node[left,font=\footnotesize] {$\y$};}
+  \node[text=ink] at (-.67,6.88) {$r$};
+  \node[text=ink] at (16.94,-.45) {$t$};
+  \draw[ink,line width=.85pt] (0,2)--(16,2);
+  \draw[attained] \solidpart;
+  \draw[excluded] \openpart;
+  \foreach \x/\y in \closedpoints{\fill[pine] (\x,\y) circle (2.35pt);}
+  \foreach \x/\y in \openpoints{\draw[rust,fill=white,line width=1pt] (\x,\y) circle (2.25pt);}
+ \end{scope}}
+\end{tikzpicture}
+\caption{Clearance along the diagonal $(t,t)$ in Figure~\ref{fig:pair}. All radii below the profile are feasible. Solid segments and filled dots include equality. Dashed segments and hollow dots exclude it. Dots take precedence at vertices. At $r=2$ the narrow guard fails at $t=4,12$ and the wide guard holds throughout.}\label{fig:profiles}
+\end{figure}

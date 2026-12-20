@@ -1,6 +1,6 @@
-/.lake/
+.lake/
 /build/
-/rerun/
+rerun/
 __pycache__/
 *.py[cod]
 *.olean

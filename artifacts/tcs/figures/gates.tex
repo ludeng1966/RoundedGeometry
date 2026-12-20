@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1.02cm,font=\small]
+\begin{scope}
+  \node[text=ink] at (2.3,3.58) {\bfseries Existential level};
+  \draw[ink,thick] (0,1.5)--(.7,1.5)--(.7,2.46)--(1.45,2.46)
+                          (.7,1.5)--(.7,.54)--(1.45,.54)
+                          (3.12,.54)--(3.9,.54)--(3.9,2.46)--(3.12,2.46)
+                          (3.9,1.5)--(4.62,1.5);
+  \foreach \y/\v in {2.46/1,.54/0}{
+   \draw[pine,fill=foam,rounded corners=2pt] (1.45,\y-.36) rectangle (3.12,\y+.36);
+   \node at (2.28,\y) {child $\v$};}
+  \foreach \x/\name in {0/low,4.62/high}{\fill[ink] (\x,1.5) circle(2.65pt);\node[below] at (\x,1.4) {\name};}
+  \node[font=\footnotesize] at (2.3,-.22) {either child connects the ends};
+\end{scope}
+\begin{scope}[xshift=6.4cm]
+  \node[text=ink] at (2.72,3.58) {\bfseries Universal level};
+  \draw[ink,thick] (0,1.5)--(.43,1.5) (2.07,1.5)--(3.34,1.5) (4.98,1.5)--(5.41,1.5);
+  \foreach \x/\v in {.43/1,3.34/0}{
+    \draw[pine,fill=foam,rounded corners=2pt] (\x,1.14) rectangle (\x+1.64,1.86);
+    \node at (\x+.82,1.5) {child $\v$};}
+  \foreach \x/\name in {0/low,2.705/middle,5.41/high}{\fill[ink] (\x,1.5) circle(2.65pt);\node[below] at (\x,.93) {\name};}
+  \node[font=\footnotesize] at (2.71,-.22) {both passages are required};
+\end{scope}
+\end{tikzpicture}
+\caption{Series-parallel terminal wiring induced by Table~\ref{tab:gates}. Each shaded box represents the pair of odd child blocks carrying the indicated value of $x_j$, transmitting a path between its two incident wires if and only if its residual subformula is true.}\label{fig:gates}
+\end{figure}

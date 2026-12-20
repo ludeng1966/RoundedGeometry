@@ -1,0 +1,26 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.104cm,y=1cm,font=\small]
+  \node[anchor=west,text=ink] at (-1,3.62) {\bfseries Free motion\quad\mdseries perturbation radius in mm};
+  \draw[black!55,->] (0,2.98)--(102,2.98);
+  \draw[pine,line width=2pt] (0,2.98)--(70,2.98);
+  \fill[pine] (0,2.98) circle(2.5pt);
+  \filldraw[pine,fill=white,line width=1.2pt] (70,2.98) circle(3pt);
+  \foreach \x/\k in {0/0,40/5,70/8.75,96/12}{\node[below] at (\x,2.90) {$\k$};}
+  \node[above,text=pine,font=\footnotesize] at (33,3.0) {one three-leg path};
+  \node[anchor=west,text=ink] at (-1,1.92) {\bfseries Rigid motion\quad\mdseries displacement in ticks, one period};
+  \fill[foam] (0,.94) rectangle (100,1.40);
+  \fill[peach] (7,.94) rectangle (25,1.4);
+  \fill[peach] (57,.94) rectangle (75,1.4);
+  \draw[ink!40] (0,1.17)--(100,1.17);
+  \foreach \x in {0,50,100}{\draw[pine,thick] (\x,.94)--(\x,1.40);}
+  \foreach \x/\y in {7/25,57/75}{\draw[rust,very thick] (\x,1.17)--(\y,1.17);}
+  \foreach \x in {7,25}{\fill[rust] (\x,1.17) circle(2.5pt);}
+  \foreach \x in {57,75}{\filldraw[draw=rust,fill=white,line width=1pt] (\x,1.17) circle(2.5pt);}
+  \foreach \x in {0,7,25,50,57,75,100}{\node[below,font=\footnotesize] at (\x,.91) {$\x$};}
+  \node[below,text=rust,font=\footnotesize] at (16,.50) {failure};
+  \node[below,text=rust,font=\footnotesize] at (66,.50) {failure};
+  \node[below,text=pine,font=\footnotesize] at (87,.50) {safe};
+\end{tikzpicture}
+\caption{Different independent variables for the decimal cloud. The upper line shows the admissible radii. The lower strip shows one of sixteen displacement periods of the prescribed path. One tick is $1/800$\,m. Filled endpoints belong to the indicated interval, hollow endpoints are excluded. The green marks at 0, 50 and 100 are safe sample locations.}\label{fig:motion}
+\end{figure}

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "RoundedGeometry: Unified Lean 4 Formalization and Reproducibility Suite for Critical Clearance Topology and Rounded Addition Guards"
+message: "If you use this formalization or experimental suite, please cite the repository and the companion papers below."
+type: software
+version: "2.3.0"
+date-released: "2026-12-20"
+license: Apache-2.0
+repository-code: "https://github.com/ludeng1966/RoundedGeometry"
+authors:
+  - name: "The RoundedGeometry Authors"
+keywords:
+  - floating-point arithmetic
+  - IEEE 754
+  - connected components
+  - robust reachability
+  - counting complexity
+  - PSPACE
+  - Lean 4
+  - formal verification
+references:
+  - type: article
+    title: "What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs"
+    authors:
+      - name: "The RoundedGeometry Authors"
+    year: 2026
+    notes: "Companion paper (Formal Methods in System Design submission)"
+  - type: article
+    title: "Counting Components of Rounded Addition Guards in Three Dimensions"
+    authors:
+      - name: "The RoundedGeometry Authors"
+    year: 2026
+    notes: "Companion paper (Theoretical Computer Science submission)"

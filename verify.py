@@ -13,7 +13,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
-EXCLUDED = {".git", ".lake", "__pycache__", "rerun"}
+EXCLUDED = {".git", ".lake", "__pycache__", "rerun", "bridge", "critical_layers", "artifacts", "docs"}
 ROLES = {
     "Endpoint": ("Unified.PromiseLanguages", ()),
     "FMSD": ("RN32Proof", ("Main", "MarginMain", "CoupledMain", "ReferenceMain")),

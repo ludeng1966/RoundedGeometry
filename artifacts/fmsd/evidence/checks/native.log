@@ -1,0 +1,98 @@
+python -B check.py --gui --live
+Running python -X utf8 -B -u evidence/stability.py
+Half-width 0 15 3 15 79
+Half-width 4 15 6 15 1223
+Half-width 8 15 9 15 3307
+Half-width 12 15 12 15 5407
+Total 60 30 60 10016
+At the two regular radii: one component each, pin (-1,-1) lost
+At the collision 3 -> 1 components, equal images: True
+PASS component maps via common refinements and collision control
+Running python -X utf8 -B -u evidence/process_records.py
+Shared endpoint solver & 4 & 60.065 & 0.509 & $117.99\times$ \\
+Specialized endpoint solver & 4 & 18.691 & 0.522 & $35.80\times$ \\
+Margin certificates & 19 & 115.100 & 0.969 & $118.76\times$ \\
+Word generation & 2 & 0.397 & 0.179 & $2.21\times$ \\
+Rounding comparisons & 12 & 1.393 & 0.884 & $1.58\times$ \\
+PASS 246 archived calls, 5 paired suites, identical test files and matching 2.3 transcripts
+Running python -X utf8 -B -u evidence/marked_counts.py
+Half-width 4 (before, after) [(6, 5), (3, 2), (1, 1)]
+Half-width 8 (before, after) [(3, 2), (1, 1), (1, 1)]
+PASS 389844 spectra, 8186724 positive-radius triples
+000 307192
+100 67176
+110 36944
+111 7775412
+Running python -X utf8 -B -u evidence/endpoint_pair.py
+guard 124 132 C0 T0 C1 T1 [3, 0, 4, 0]
+guard 120 136 C0 T0 C1 T1 [1, 1, 1, 0]
+Running python -X utf8 -B -u evidence/critical.py
+half-width 4 [0,2) {'radius': '2', 'answers': [0, 0, 1], 'components': [4, 3, 1]}
+half-width 8 [0,2] {'radius': '2', 'answers': [0, 1, 1], 'components': [1, 1, 1]}
+PASS 144 scenes with fixed pins, all four positive-radius patterns
+Running python -X utf8 -B -u evidence/seam.py
+seam_handoff_2d (1, 1, 1, 1) 21 21 5
+seam_handoff_2d_single (1, 1, 1, 1) 21 21 5
+seam_handoff_2d (1, 1, 1, 1) 105 33 9
+seam_handoff_2d_single (2, 0, 2, 0) 105 27 6
+seam_handoff_2d (1, 1, 1, 1) 105 33 9
+seam_handoff_2d_single (2, 0, 2, 0) 105 27 6
+seam_handoff_2d (1, 1, 1, 1) 91 27 7
+seam_handoff_2d_single (2, 0, 2, 0) 91 21 4
+seam_handoff_2d (1, 1, 1, 1) 105 27 7
+seam_handoff_2d_single (2, 0, 2, 0) 105 21 4
+seam_handoff_2d (1, 1, 1, 0) 91 21 5
+seam_handoff_2d_single (2, 0, 1, 0) 91 15 3
+seam_handoff_2d (1, 0, 1, 0) 105 21 5
+seam_handoff_2d_single (1, 0, 1, 0) 105 12 3
+PASS seam, forward and reversed pins, midpoint owners, 14 enumerations
+Running python -X utf8 -B -u evidence/barrier.py
+PASS four complete arms, six centers, one failed midpoint, split tree {'split': 21, 'below': 4, 'unsafe': 13, 'above': 5}
+Running python -X utf8 -B -u evidence/figure_checks.py
+PASS Figure 2: both clearance profiles, their segments and all endpoint flags
+PASS Figure 4: 81 target strata, both projected sets, the pins and four arm tips
+Running python -X utf8 -B -u evidence/handoff.py
+PASS 8-D rational segment covers [66, 19, 50] first higher output 8323069/4
+pieces 21 multi-mode pieces 7 tuples 398400
+Running python -X utf8 -B -u evidence/motion.py
+LAS, selected zero-based record indices [1, 3, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22]
+theta 7 supremum 7/800 good / bad 33 32 bad length 18/25
+theta 234881025/33554432 supremum 9395241/1073741824 good / bad 33 32 bad length 24159191/33554432
+mixed precision 12797501/25000 512.0000610351562 44000001
+mixed precision 536870737/1048576 512.099853515625 44000664
+bench_m32_evenodd 22.52 19239.18 75.85 253.64
+bench_m32_wide 24.05 23261.79 83.53 278.48
+bench_walk_4400 22.33 2057.55 49.48 41.58
+bench_walk_4400_late_neg 22.26 2050.06 47.96 42.75
+bench_rod_amalg_walk 21.55 1191.32 48.39 24.62
+extra17_true_d17_m16 22.08 369.15 39.83 9.27
+bench_d16_m16_hole_lie 21.55 310.26 38.46 8.07
+bench_d16_m16_hole 21.16 313.89 40.68 7.72
+bench_d17_m16 21.65 302.75 46.93 6.45
+bench_d32_m8_oct_walk 20.54 317.22 110.64 2.87
+bench_d32_m8_mix_walk 21.05 271.45 113.97 2.38
+Running python -X utf8 -B -u evidence/partitions.py
+seam_handoff_2d (1, 1, 1, 1) 91 27 7
+seam_handoff_2d_single (2, 0, 2, 0) 91 21 4
+pair_open (3, 0, 4, 0) 169 15 4
+pair_max (1, 1, 1, 0) 169 51 25
+oblique_detour_5d (2, 0, 2, 0) 102487 2067 34
+Running python -X utf8 -B -u evidence/experiments.py
+PASS 60,928 frame records, both page transitions and all four residues
+PASS 5,325 LAS point/width pairs, 32,000 local scaled remainder checks
+PASS 11 workloads, 165 original timings including outliers
+Running python -X utf8 -B -u evidence/gui/replay.py
+PASS native GUI replay: 12 configurations, 60,928 rows match the stored traces
+Running python -X utf8 -B -u evidence/local_checks.py --live
+Z3 version 4.13.4 - 64 bit
+86 records, including one box exit {'unsat': 63, 'sat': 23}
+PASS 103 floating-point tests and one box exit {'unsat': 79, 'sat': 25}
+C++ and live Z3 replay
+Running python -X utf8 -B -u evidence/extra/derived.py
+PASS endpoints
+PASS inject
+PASS rates
+PASS clipper
+PASS tiles
+PASS stl
+PASS all selected checks

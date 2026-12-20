@@ -1,0 +1,557 @@
+{
+  "status": "PASS",
+  "package": "CriticalLayers",
+  "version": "1.0.0",
+  "revision": "7289a479b8ae86e5f3cbfcf71be5d259c2f1a048465b109eaebe7b4370045406",
+  "archive": "CriticalLayers-1.0.0.zip",
+  "archive_bytes": 1296823,
+  "archive_sha256": "3b1d7f7396fd759e4bb41c10b58e60330c3993fe334ecd8b0314d655d12e06e5",
+  "archive_crc_all_passed": true,
+  "archive_files": 545,
+  "extracted_files_equal_to_delivery": true,
+  "manifest_sha256": "e3ec3efd0049ce6b218026c561e19fb32498f5b00b166d2c336224dce3e3e7de",
+  "command": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "prepack_record": "CriticalLayers/records/results.json",
+  "prepack_seconds": 404.281,
+  "recheck_from_clean_archive": true,
+  "run": {
+    "status": "PASS",
+    "revision": "7289a479b8ae86e5f3cbfcf71be5d259c2f1a048465b109eaebe7b4370045406",
+    "baseline": "1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c",
+    "lean": "Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "start_utc": "2026-12-20T03:13:44.087460+00:00",
+    "end_utc": "2026-12-20T03:20:15.782200+00:00",
+    "clean_build": true,
+    "proofs_only": false,
+    "serial": false,
+    "library_modules": 110,
+    "environment": {
+      "constants": 3622,
+      "non_internal": 1899,
+      "by_kind": {
+        "ctor": 28,
+        "def": 571,
+        "inductive": 28,
+        "rec": 28,
+        "theorem": 1244
+      },
+      "named_source": 1222,
+      "handwritten_theorems": 782,
+      "internal": 1723,
+      "allowed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "readback": {
+      "printed": 196,
+      "reports": 29,
+      "ordered_checks": 24
+    },
+    "regression": {
+      "status": "PASS",
+      "programs": 48,
+      "words": 900,
+      "gates": 6146,
+      "pins": 166,
+      "assignments": 278,
+      "track_runs": 1872,
+      "centre_cells": 328004983364,
+      "safe_cells": 4170119562,
+      "horizontal_cells": 447856904,
+      "truth_patterns": 5321024,
+      "blocks": 669384,
+      "contacts": 5003730,
+      "higher_codimension_contacts": 3150078,
+      "expanded_runs": 1050,
+      "motion_checks": 125280,
+      "faults": [
+        "B-R3",
+        "B-R5a",
+        "B-R5b",
+        "B-R7a",
+        "B-R7b"
+      ],
+      "folded_products": 4136664,
+      "complete_chains": 474,
+      "matrices": 8235,
+      "off_diagonal_reads": 257979,
+      "codec": {
+        "demo": {
+          "full": 1432,
+          "local_full": 131,
+          "local_off": 13,
+          "n": 5,
+          "off": 44
+        },
+        "entry_checks": 513546,
+        "full_tables": 14946,
+        "large_count": {
+          "Bell": 47585391276764833658790768841387207826363669686825611466616334637559114497892442622672724044217756306953557882560751,
+          "full_bits": 485,
+          "n": 100,
+          "off_bits": 385
+        },
+        "nested": {
+          "full": 23,
+          "local_full": 2,
+          "local_off": 1,
+          "n": 3,
+          "off": 2
+        },
+        "numbering": [
+          {
+            "Bell": 1,
+            "full_bits": 1,
+            "full_cases": 2,
+            "n": 1,
+            "off_bits": 0
+          },
+          {
+            "Bell": 2,
+            "full_bits": 3,
+            "full_cases": 8,
+            "n": 2,
+            "off_bits": 1
+          },
+          {
+            "Bell": 5,
+            "full_bits": 6,
+            "full_cases": 40,
+            "n": 3,
+            "off_bits": 3
+          },
+          {
+            "Bell": 15,
+            "full_bits": 8,
+            "full_cases": 240,
+            "n": 4,
+            "off_bits": 4
+          },
+          {
+            "Bell": 52,
+            "full_bits": 11,
+            "full_cases": 1664,
+            "n": 5,
+            "off_bits": 6
+          },
+          {
+            "Bell": 203,
+            "full_bits": 14,
+            "full_cases": 12992,
+            "n": 6,
+            "off_bits": 8
+          }
+        ],
+        "off_entry_checks": 7344,
+        "ordinals": 278,
+        "rejected": [
+          "bad_zero",
+          "division_by_zero",
+          "non_square",
+          "asymmetric",
+          "nontransitive",
+          "out_of_range",
+          "noncanonical",
+          "height_inspect",
+          "height_decode",
+          "local_range",
+          "local_off_range"
+        ],
+        "status": "PASS",
+        "stress": {
+          "entries": 256,
+          "full": 422917772869631,
+          "n": 16,
+          "off": 6453213086
+        }
+      },
+      "profiles": {
+        "counts": {
+          "candidates": 81839,
+          "full": 2598,
+          "invalid": 659,
+          "matrices": 769,
+          "off": 465,
+          "valid": 110
+        },
+        "geometry": {
+          "centre_cells": 770690,
+          "corners": 54797,
+          "face_contacts": 129379,
+          "geometric_queries": 2184,
+          "geometric_runs": 546,
+          "heights": 14,
+          "safe_cells": 39320,
+          "spaces": 91
+        },
+        "radii": [
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2",
+          "5/2"
+        ],
+        "roof": [
+          {
+            "active_0": false,
+            "active_1": false,
+            "joined": false,
+            "local": 7,
+            "mask": 0,
+            "name": "roof-0",
+            "universal": 4
+          },
+          {
+            "active_0": true,
+            "active_1": false,
+            "joined": false,
+            "local": 6,
+            "mask": 1,
+            "name": "roof-1",
+            "universal": 5
+          },
+          {
+            "active_0": false,
+            "active_1": true,
+            "joined": false,
+            "local": 3,
+            "mask": 8,
+            "name": "roof-2",
+            "universal": 6
+          },
+          {
+            "active_0": true,
+            "active_1": true,
+            "joined": false,
+            "local": 2,
+            "mask": 9,
+            "name": "roof-3",
+            "universal": 7
+          },
+          {
+            "active_0": false,
+            "active_1": false,
+            "joined": true,
+            "local": 5,
+            "mask": 6,
+            "name": "roof-4",
+            "universal": 0
+          },
+          {
+            "active_0": true,
+            "active_1": false,
+            "joined": true,
+            "local": 4,
+            "mask": 7,
+            "name": "roof-5",
+            "universal": 1
+          },
+          {
+            "active_0": false,
+            "active_1": true,
+            "joined": true,
+            "local": 1,
+            "mask": 14,
+            "name": "roof-6",
+            "universal": 2
+          },
+          {
+            "active_0": true,
+            "active_1": true,
+            "joined": true,
+            "local": 0,
+            "mask": 15,
+            "name": "roof-7",
+            "universal": 3
+          }
+        ],
+        "samples": {
+          "demo": {
+            "full": 180,
+            "full_bits": 8,
+            "n": 5,
+            "off": 20,
+            "off_bits": 5
+          },
+          "nested": {
+            "full": 32,
+            "full_bits": 5,
+            "n": 3,
+            "off": 4,
+            "off_bits": 2
+          },
+          "roof": {
+            "full": 8,
+            "full_bits": 3,
+            "n": 2,
+            "off": 2,
+            "off_bits": 1
+          },
+          "separate": {
+            "full": 128,
+            "full_bits": 7,
+            "n": 4,
+            "off": 8,
+            "off_bits": 3
+          },
+          "ties": {
+            "full": 52,
+            "full_bits": 6,
+            "n": 4,
+            "off": 15,
+            "off_bits": 4
+          }
+        },
+        "status": "PASS"
+      },
+      "orthants": {
+        "address_actions": 5253,
+        "addresses": 115,
+        "centre_cells": 76802487,
+        "contacts": 3475668,
+        "corners": 2734140,
+        "grid_actions": 89,
+        "grids": 13,
+        "safe_cells": 194832,
+        "tables": 100
+      }
+    },
+    "checks": [
+      {
+        "step": "build",
+        "seconds": 97.606,
+        "exit_code": 0,
+        "log": "build.log",
+        "argv": [
+          "lake",
+          "build",
+          "CriticalLayers"
+        ]
+      },
+      {
+        "step": "fresh",
+        "seconds": 83.557,
+        "exit_code": 0,
+        "log": "fresh.log",
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "--fresh",
+          "CriticalLayers"
+        ]
+      },
+      {
+        "step": "paranoid",
+        "seconds": 98.88,
+        "exit_code": 0,
+        "log": "paranoid.log",
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker-paranoid",
+          "-v",
+          "--fresh",
+          "CriticalLayers"
+        ]
+      },
+      {
+        "step": "inventory",
+        "seconds": 1.93,
+        "exit_code": 0,
+        "log": "inventory.log",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "tests/Inventory.lean"
+        ]
+      },
+      {
+        "step": "audit",
+        "seconds": 1.268,
+        "exit_code": 0,
+        "log": "audit.log",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ]
+      },
+      {
+        "step": "review",
+        "seconds": 3.781,
+        "exit_code": 0,
+        "log": "review.log",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "Review.lean"
+        ]
+      },
+      {
+        "step": "review_object",
+        "seconds": 3.772,
+        "exit_code": 0,
+        "log": "review_object.log",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/Review.olean",
+          "Review.lean"
+        ]
+      },
+      {
+        "step": "fixtures",
+        "seconds": 2.441,
+        "exit_code": 0,
+        "log": "fixtures.tsv",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "--run",
+          "tests/Emit.lean"
+        ]
+      },
+      {
+        "step": "regression",
+        "seconds": 100.736,
+        "exit_code": 0,
+        "log": "regression.log",
+        "argv": [
+          "python",
+          "-B",
+          "tests/check.py",
+          "rerun/fixtures.tsv",
+          "rerun/tests"
+        ]
+      },
+      {
+        "step": "codec",
+        "seconds": 62.841,
+        "exit_code": 0,
+        "log": "codec.log",
+        "argv": [
+          "python",
+          "-B",
+          "tests/codec.py",
+          "rerun/tests"
+        ]
+      },
+      {
+        "step": "profiles",
+        "seconds": 6.21,
+        "exit_code": 0,
+        "log": "profiles.log",
+        "argv": [
+          "python",
+          "-B",
+          "tests/profile_cases.py",
+          "rerun/tests"
+        ]
+      },
+      {
+        "step": "orthants",
+        "seconds": 9.115,
+        "exit_code": 0,
+        "log": "orthants.log",
+        "argv": [
+          "python",
+          "-B",
+          "tests/orthants.py",
+          "rerun/tests"
+        ]
+      },
+      {
+        "step": "review_fresh",
+        "seconds": 84.205,
+        "exit_code": 0,
+        "log": "review_fresh.log",
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "--fresh",
+          "Review"
+        ]
+      },
+      {
+        "step": "review_paranoid",
+        "seconds": 99.742,
+        "exit_code": 0,
+        "log": "review_paranoid.log",
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker-paranoid",
+          "-v",
+          "--fresh",
+          "Review"
+        ]
+      }
+    ],
+    "seconds": 391.695
+  },
+  "equal_regression_file_sha256": {
+    "fixtures.tsv": "82b25803f72a6a9b2506c6a79b4473d39c0c56a2206d2700aff80bc4ad78a39f",
+    "tests/adaptive.json": "c32f7d13326b54511a13165c7141b12bbb80e49243bb35ffa4ba0b511690a740",
+    "tests/addresses.tsv": "876d2549bdc622caf2ced7985eb79c03d259e484afe1e489888f308d1d7f2e2a",
+    "tests/codec.json": "32d48435a594fe3bdf1f90f01474a97f8c512b39d1280e84d24d9e77ffe15777",
+    "tests/counterexamples.json": "8ef86ec2622bbe79a82e8b4cbe8a4669086207612bee7c91ed5a660bc426b650",
+    "tests/demo.txt": "d25a029a860f9f6044c976931abdc51c8cf6d2acb48ea49183bba4c7e7044397",
+    "tests/events.txt": "a1c31ee4c7435c16c342bb65eb3373b9b04d8f3cc31851ac564eb91840774a84",
+    "tests/fixed.tsv": "308843f873b6d6293edf1052e57dc801e4297b3a237a11cba8c0c0196be37a2e",
+    "tests/grid.jsonl": "70f0b7cefa996334f0013e12e202c1655b3c741d399e9e3f2b63ffaf373ee278",
+    "tests/hierarchy.json": "afc303a7b95bc3fbd5690bb8984f52bc5fd8c587f12199765a12cf27a11aadbe",
+    "tests/orthants.json": "f29701385c8c09482cabd536974686c1e5ee46371799c2f0bbb588806c3a6a8e",
+    "tests/ranks.tsv": "e0b1cc9f454dbb73c7d06d55f771d07e563c933d2c77d901797ff260f99e9691",
+    "tests/scalar.json": "ce271552dd637cd3074ee704c28323859071b3c706ca3a8b9e8da1211c45ec66",
+    "tests/summary.json": "61d9fe93155331d365470b22a52df56738a39d4f3b707ba23c7e8abff2d0a2a7"
+  },
+  "exact_log_bytes_match": {
+    "audit.log": true,
+    "review.log": true,
+    "review_object.log": true,
+    "inventory.log": true
+  },
+  "inventory_order_independent_match": true,
+  "independent_component_proof_modules": [
+    "ClearanceField",
+    "Independent",
+    "OneSided",
+    "TargetMotion"
+  ],
+  "comparison_with_original_baseline": {
+    "files": 363,
+    "revision": "1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c",
+    "reference_copy_is_identical": true
+  },
+  "corrupted_log_negative_controls_rejected": [
+    "missing audit",
+    "duplicate audit",
+    "new dependency",
+    "missing module",
+    "missing declaration",
+    "wrong source lines",
+    "wrong replay marker",
+    "missing common count",
+    "missing height width"
+  ],
+  "recorded_utc": "2026-12-20T03:20:31.964130+00:00"
+}

@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "complete_chains": 1,
+      "matrices": 1,
+      "n": 1,
+      "off_diagonal_reads": 0,
+      "peak_messages": 1,
+      "with_flags": 2
+    },
+    {
+      "complete_chains": 1,
+      "matrices": 2,
+      "n": 2,
+      "off_diagonal_reads": 2,
+      "peak_messages": 2,
+      "with_flags": 8
+    },
+    {
+      "complete_chains": 4,
+      "matrices": 17,
+      "n": 3,
+      "off_diagonal_reads": 87,
+      "peak_messages": 5,
+      "with_flags": 40
+    },
+    {
+      "complete_chains": 32,
+      "matrices": 283,
+      "n": 4,
+      "off_diagonal_reads": 4170,
+      "peak_messages": 15,
+      "with_flags": 240
+    },
+    {
+      "complete_chains": 436,
+      "matrices": 7932,
+      "n": 5,
+      "off_diagonal_reads": 253720,
+      "peak_messages": 52,
+      "with_flags": 1664
+    }
+  ],
+  "incorrect_merging": {
+    "chain": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "expected": false,
+    "message": [
+      0,
+      1,
+      0
+    ],
+    "n": 3,
+    "naive": true,
+    "naive_message": [
+      0,
+      0,
+      0
+    ],
+    "pair": [
+      0,
+      1
+    ],
+    "selected": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "strong": [
+      0,
+      1,
+      2
+    ],
+    "weak": [
+      0,
+      0,
+      1
+    ]
+  }
+}

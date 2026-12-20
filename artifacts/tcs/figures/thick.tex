@@ -1,0 +1,67 @@
+% Coordinates are in units of epsilon. The left panel is a planar section.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  hd/.style={font=\small\bfseries,text=ink},
+  wall/.style={ink,densely dashed,line width=.65pt}]
+\begin{scope}[x=.52cm,y=.52cm]
+  \node[hd] at (6,7.23) {(a) Crossing a shared facet};
+  \fill[foam] (0,0) rectangle (6,6);
+  \fill[foam!52] (6,0) rectangle (12,6);
+  \draw[ink!80,line width=.6pt] (0,0) rectangle (12,6);
+  \draw[wall] (6,0)--(6,.64) (6,1.68)--(6,6);
+  \draw[rust,fill=peach,line width=.8pt] (5,2) rectangle (7,4);
+  \draw[wall] (6,2)--(6,4);
+  \draw[pine,line width=1.4pt] (3,3)--(9,3);
+  \foreach \x/\t in {3/v_1,9/v_2}{
+    \fill[ink] (\x,3) circle(2.4pt) node[above=3pt] {$\t$};}
+  \draw[rust,fill=white,line width=.95pt] (6,3) circle(2.25pt);
+  \draw[rust,thin] (5,1.65)--(7,1.65) (5,1.49)--(5,1.81) (7,1.49)--(7,1.81);
+  \node[text=rust,below,inner sep=1.4pt] at (6,1.65) {$2\eps$};
+  \node at (3,5.04) {$J_1$};
+  \node at (9,5.04) {$J_2$};
+  \foreach \x in {0,6,12}{
+    \draw[ink,thin] (\x,0)--(\x,-.17) node[below,font=\footnotesize] {$\x\eps$};}
+\end{scope}
+\begin{scope}[xshift=5.14cm,x=.72cm,y=.52cm]
+  \node[hd] at (8.5,7.23) {(b) Moving to the midpoint};
+  \fill[foam] (4.6,0) rectangle (6,6);
+  \fill[foam!52] (6,0) rectangle (12,6);
+  \draw[ink!70,thin] (4.6,0)--(12,0)--(12,6)--(4.6,6);
+  \draw[wall] (6,0)--(6,6);
+  \node[font=\footnotesize] at (5.3,5.47) {$J_1$};
+  \node[font=\footnotesize] at (9,5.47) {$J_2$};
+  \foreach \y/\x/\t in {4.28/6.5/u,2.76/7.5/u',1.24/9/v_2}{
+    \draw[ink!26,thin] (4.6,\y)--(12,\y);
+    \draw[pine,line width=1.35pt] (\x-1,\y)--(\x+1,\y);
+    \draw[pine,line width=.8pt] (\x-1,\y-.19)--(\x-1,\y+.19)
+                 (\x+1,\y-.19)--(\x+1,\y+.19);
+    \fill[ink] (\x,\y) circle(2.25pt) node[above=1.1pt] {$\t$};}
+  \foreach \x in {6,9,12}{
+    \draw[ink,thin] (\x,0)--(\x,-.17) node[below,font=\footnotesize] {$\x\eps$};}
+\end{scope}
+\end{tikzpicture}
+\par\medskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[ink!28] (0,2.64)--(12.55,2.64);
+ \node[font=\small\bfseries,text=ink] at (6.275,2.28) {(c) Equality at width $2\eps$};
+ \begin{scope}[shift={(.2,0)}]
+  \draw[ink,fill=foam,line width=.8pt] (0,0) rectangle (1.82,1.82);
+  \draw[rust,line width=1.1pt] (0,0) rectangle (1.82,1.82);
+  \draw[ink!65] (0,.91)--(1.82,.91) (.91,0)--(.91,1.82);
+  \fill[ink] (.91,.91) circle (2.7pt);
+  \node[anchor=west,text=ink] at (2.04,1.42) {Closed product};
+  \node[anchor=west] at (2.04,.91) {$E_0(\eps)=\{0\}$};
+  \node[anchor=west,text=pine] at (2.04,.4) {One component};
+ \end{scope}
+ \begin{scope}[shift={(6.5,0)}]
+  \fill[peach!65] (0,0) rectangle (1.82,1.82);
+  \draw[rust,densely dashed,line width=1.15pt] (0,0) rectangle (1.82,1.82);
+  \draw[rust,line width=1pt] (.78,.78)--(1.04,1.04) (.78,1.04)--(1.04,.78);
+  \node[anchor=west,text=ink] at (2.04,1.42) {Ambient interior};
+  \node[anchor=west] at (2.04,.91) {$E_1(\eps)=\varnothing$};
+  \node[anchor=west,text=rust] at (2.04,.4) {No component};
+ \end{scope}
+\end{tikzpicture}
+\caption{Geometry of the sharp $2\varepsilon$ width bound in Theorem~\ref{lem:thick}. (a) When cell widths exceed $2\varepsilon$, a cube of side $2\varepsilon$ sliding between adjacent cell centers crosses only their shared wall and stays inside an open sub-box of $S$. (b) Retracting a survivor $u$ (at $6.5\varepsilon$) toward its cell center $v_2$ (at $9\varepsilon$) sheds the left rank $J_1$ without entering any new rank. (c) At exact width $2\varepsilon$, the closed cube fits at the single point $0 \in E_0(\varepsilon)$ but admits no interior placement ($E_1(\varepsilon) = \varnothing$).}\label{fig:thick}
+\end{figure}

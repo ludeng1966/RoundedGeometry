@@ -1,0 +1,49 @@
+% The two scales show exact images of E_0(29). The arrow tracks one arm.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  band/.style={pine,line width=2.5pt,line cap=butt},
+  guide/.style={ink!60,densely dotted,thin},
+  track/.style={ink,line width=.95pt,->,>=stealth,shorten >=2pt},
+  tick/.style={below=2pt,font=\footnotesize}]
+\begin{scope}[yshift=2.08cm]
+  \node[anchor=west,text=ink] at (-8.43,.54) {\bfseries Single channel};
+  \node[anchor=west] at (-8.43,-.05) {$d_j-e$};
+  \begin{scope}[x=.15cm]
+   \draw[band] (-34,0)--(34,0);
+   \foreach \x in {-34,34}{
+    \fill[pine] (\x,0) circle (2.55pt) node[tick,text=black] {$\x$};}
+   \draw[ink!80] (0,-.09)--(0,.09);
+   \node[tick] at (0,0) {$0$};
+   \foreach \x in {-32,32}{
+    \draw[guide] (\x,0)--(\x,.58);
+    \fill[ink] (\x,.58) circle (1.95pt);}
+   \draw[track] (-32,.58)--(32,.58);
+   \node[above] at (-32,.58) {$p$};
+   \node[above] at (32,.58) {$a_j,\,q$};
+  \end{scope}
+\end{scope}
+\begin{scope}[yshift=0cm]
+  \node[anchor=west,text=ink] at (-8.43,.54) {\bfseries Joint projection};
+  \node[anchor=west] at (-8.43,-.05) {$b=e+4\sum_i d_i$};
+  \begin{scope}[x={5.1cm/529}]
+   \draw[ink!35,thin] (-529,0)--(529,0);
+   \draw[band] (-529,0)--(-215,0) (215,0)--(529,0);
+   \foreach \x in {-529,-215,529}{
+    \fill[pine] (\x,0) circle (2.55pt) node[tick,text=black] {$\x$};}
+   \draw[pine,fill=white,line width=1pt] (215,0) circle (2.55pt);
+   \node[tick] at (215,0) {$215$};
+   \foreach \x in {-512,-256,512}{
+    \draw[guide] (\x,0)--(\x,.58);
+    \fill[ink] (\x,.58) circle (1.95pt);}
+   \draw[track] (-512,.58)--(-256,.58);
+   \node[above] at (-512,.58) {$p$};
+   \node[above] at (-256,.58) {$a_j$};
+   \node[above] at (512,.58) {$q$};
+   \draw[rust,densely dashed,line width=1pt] (0,-.07)--(0,.87);
+   \node[tick,text=rust] at (0,0) {$b=0$};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Two projections of $E_0(29)$ in five dimensions. Thick segments give the exact images. The same arm $p\to a_j$ spans the pin values above but stays on one side of the separating plane below. The hollow endpoint at $215$ is excluded.}\label{fig:barrier}
+\end{figure}

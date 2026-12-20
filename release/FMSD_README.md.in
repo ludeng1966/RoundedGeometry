@@ -1,4 +1,4 @@
-# Certified connectivity and robustness of rounded relative coordinates
+# What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs
 
 This standalone artifact uses `import RN32Proof`. It contains the proof modules needed by this paper, its four console adapters, the regression inputs and the verification record. The common geometry files and the finite-coordinate cache are included locally. No sibling project is needed.
 

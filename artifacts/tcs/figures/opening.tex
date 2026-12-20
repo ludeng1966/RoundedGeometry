@@ -1,0 +1,30 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=.88cm,font=\small]
+\node[text=ink] at (0,4.93) {Edges};
+\node[text=ink] at (5.6,4.93) {A};
+\node[text=ink] at (6.7,4.93) {B};
+\node[text=ink] at (9.08,4.93) {Middle vertex};
+\draw[black!30] (-.6,4.51)--(10.55,4.51);
+\draw[pine,line width=2pt] (1.3,.8)--(1.3,4.13);
+\draw[pine,line width=2pt] (4.4,.8)--(4.4,4.13);
+\foreach \y/\s/\a/\b in {4/11/13/12,3/10/1/2,2/01/1/2,1/00/1/0}{
+  \node at (0,\y) {\texttt{\s}};
+  \node at (5.6,\y) {$\a$}; \node at (6.7,\y) {$\b$};
+  \foreach \x in {1.3,4.4}{\fill[pine] (\x,\y) circle (2.8pt);}
+  \ifnum\y>2\draw[ink,thick] (1.3,\y)--(2.85,\y);\fi
+  \ifodd\y\else\draw[ink,thick] (2.85,\y)--(4.4,\y);\fi
+  \ifnum\y=1
+    \fill[rust] (2.85,\y) circle (2.6pt);
+    \draw[rust] (2.85,\y) circle(6pt);
+    \node[text=rust] at (9.08,\y) {isolated};
+  \else
+    \fill[ink] (2.85,\y) circle (2.6pt);
+    \node at (9.08,\y) {attached};
+  \fi
+}
+\node[below,text=pine] at (1.3,.74) {entry};
+\node[below,text=pine] at (4.4,.74) {exit};
+\end{tikzpicture}
+\caption{Path types and their multiplicities across the sixteen truth-assignment copies in instances A and B. Horizontal segments indicate surviving edges, and the two vertical bars weld all left endpoints into an entry terminal and all right endpoints into an exit terminal. Only instance A produces the doubly cut \texttt{00} path, which strands its middle vertex; omitting both terminals, or retaining only the entry bar, collapses the difference between A and B.}\label{fig:opening}
+\end{figure}

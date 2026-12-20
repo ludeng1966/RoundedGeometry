@@ -1,0 +1,490 @@
+{
+  "status": "PASS",
+  "revision": "7289a479b8ae86e5f3cbfcf71be5d259c2f1a048465b109eaebe7b4370045406",
+  "baseline": "1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c",
+  "lean": "Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "start_utc": "2026-12-20T03:06:14.351707+00:00",
+  "end_utc": "2026-12-20T03:12:58.632082+00:00",
+  "clean_build": true,
+  "proofs_only": false,
+  "serial": false,
+  "library_modules": 110,
+  "environment": {
+    "constants": 3622,
+    "non_internal": 1899,
+    "by_kind": {
+      "ctor": 28,
+      "def": 571,
+      "inductive": 28,
+      "rec": 28,
+      "theorem": 1244
+    },
+    "named_source": 1222,
+    "handwritten_theorems": 782,
+    "internal": 1723,
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "readback": {
+    "printed": 196,
+    "reports": 29,
+    "ordered_checks": 24
+  },
+  "regression": {
+    "status": "PASS",
+    "programs": 48,
+    "words": 900,
+    "gates": 6146,
+    "pins": 166,
+    "assignments": 278,
+    "track_runs": 1872,
+    "centre_cells": 328004983364,
+    "safe_cells": 4170119562,
+    "horizontal_cells": 447856904,
+    "truth_patterns": 5321024,
+    "blocks": 669384,
+    "contacts": 5003730,
+    "higher_codimension_contacts": 3150078,
+    "expanded_runs": 1050,
+    "motion_checks": 125280,
+    "faults": [
+      "B-R3",
+      "B-R5a",
+      "B-R5b",
+      "B-R7a",
+      "B-R7b"
+    ],
+    "folded_products": 4136664,
+    "complete_chains": 474,
+    "matrices": 8235,
+    "off_diagonal_reads": 257979,
+    "codec": {
+      "demo": {
+        "full": 1432,
+        "local_full": 131,
+        "local_off": 13,
+        "n": 5,
+        "off": 44
+      },
+      "entry_checks": 513546,
+      "full_tables": 14946,
+      "large_count": {
+        "Bell": 47585391276764833658790768841387207826363669686825611466616334637559114497892442622672724044217756306953557882560751,
+        "full_bits": 485,
+        "n": 100,
+        "off_bits": 385
+      },
+      "nested": {
+        "full": 23,
+        "local_full": 2,
+        "local_off": 1,
+        "n": 3,
+        "off": 2
+      },
+      "numbering": [
+        {
+          "Bell": 1,
+          "full_bits": 1,
+          "full_cases": 2,
+          "n": 1,
+          "off_bits": 0
+        },
+        {
+          "Bell": 2,
+          "full_bits": 3,
+          "full_cases": 8,
+          "n": 2,
+          "off_bits": 1
+        },
+        {
+          "Bell": 5,
+          "full_bits": 6,
+          "full_cases": 40,
+          "n": 3,
+          "off_bits": 3
+        },
+        {
+          "Bell": 15,
+          "full_bits": 8,
+          "full_cases": 240,
+          "n": 4,
+          "off_bits": 4
+        },
+        {
+          "Bell": 52,
+          "full_bits": 11,
+          "full_cases": 1664,
+          "n": 5,
+          "off_bits": 6
+        },
+        {
+          "Bell": 203,
+          "full_bits": 14,
+          "full_cases": 12992,
+          "n": 6,
+          "off_bits": 8
+        }
+      ],
+      "off_entry_checks": 7344,
+      "ordinals": 278,
+      "rejected": [
+        "bad_zero",
+        "division_by_zero",
+        "non_square",
+        "asymmetric",
+        "nontransitive",
+        "out_of_range",
+        "noncanonical",
+        "height_inspect",
+        "height_decode",
+        "local_range",
+        "local_off_range"
+      ],
+      "status": "PASS",
+      "stress": {
+        "entries": 256,
+        "full": 422917772869631,
+        "n": 16,
+        "off": 6453213086
+      }
+    },
+    "profiles": {
+      "counts": {
+        "candidates": 81839,
+        "full": 2598,
+        "invalid": 659,
+        "matrices": 769,
+        "off": 465,
+        "valid": 110
+      },
+      "geometry": {
+        "centre_cells": 770690,
+        "corners": 54797,
+        "face_contacts": 129379,
+        "geometric_queries": 2184,
+        "geometric_runs": 546,
+        "heights": 14,
+        "safe_cells": 39320,
+        "spaces": 91
+      },
+      "radii": [
+        "0",
+        "1/2",
+        "1",
+        "3/2",
+        "2",
+        "5/2"
+      ],
+      "roof": [
+        {
+          "active_0": false,
+          "active_1": false,
+          "joined": false,
+          "local": 7,
+          "mask": 0,
+          "name": "roof-0",
+          "universal": 4
+        },
+        {
+          "active_0": true,
+          "active_1": false,
+          "joined": false,
+          "local": 6,
+          "mask": 1,
+          "name": "roof-1",
+          "universal": 5
+        },
+        {
+          "active_0": false,
+          "active_1": true,
+          "joined": false,
+          "local": 3,
+          "mask": 8,
+          "name": "roof-2",
+          "universal": 6
+        },
+        {
+          "active_0": true,
+          "active_1": true,
+          "joined": false,
+          "local": 2,
+          "mask": 9,
+          "name": "roof-3",
+          "universal": 7
+        },
+        {
+          "active_0": false,
+          "active_1": false,
+          "joined": true,
+          "local": 5,
+          "mask": 6,
+          "name": "roof-4",
+          "universal": 0
+        },
+        {
+          "active_0": true,
+          "active_1": false,
+          "joined": true,
+          "local": 4,
+          "mask": 7,
+          "name": "roof-5",
+          "universal": 1
+        },
+        {
+          "active_0": false,
+          "active_1": true,
+          "joined": true,
+          "local": 1,
+          "mask": 14,
+          "name": "roof-6",
+          "universal": 2
+        },
+        {
+          "active_0": true,
+          "active_1": true,
+          "joined": true,
+          "local": 0,
+          "mask": 15,
+          "name": "roof-7",
+          "universal": 3
+        }
+      ],
+      "samples": {
+        "demo": {
+          "full": 180,
+          "full_bits": 8,
+          "n": 5,
+          "off": 20,
+          "off_bits": 5
+        },
+        "nested": {
+          "full": 32,
+          "full_bits": 5,
+          "n": 3,
+          "off": 4,
+          "off_bits": 2
+        },
+        "roof": {
+          "full": 8,
+          "full_bits": 3,
+          "n": 2,
+          "off": 2,
+          "off_bits": 1
+        },
+        "separate": {
+          "full": 128,
+          "full_bits": 7,
+          "n": 4,
+          "off": 8,
+          "off_bits": 3
+        },
+        "ties": {
+          "full": 52,
+          "full_bits": 6,
+          "n": 4,
+          "off": 15,
+          "off_bits": 4
+        }
+      },
+      "status": "PASS"
+    },
+    "orthants": {
+      "address_actions": 5253,
+      "addresses": 115,
+      "centre_cells": 76802487,
+      "contacts": 3475668,
+      "corners": 2734140,
+      "grid_actions": 89,
+      "grids": 13,
+      "safe_cells": 194832,
+      "tables": 100
+    }
+  },
+  "checks": [
+    {
+      "step": "build",
+      "seconds": 105.914,
+      "exit_code": 0,
+      "log": "build.log",
+      "argv": [
+        "lake",
+        "build",
+        "CriticalLayers"
+      ]
+    },
+    {
+      "step": "fresh",
+      "seconds": 88.439,
+      "exit_code": 0,
+      "log": "fresh.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "--fresh",
+        "CriticalLayers"
+      ]
+    },
+    {
+      "step": "paranoid",
+      "seconds": 104.43,
+      "exit_code": 0,
+      "log": "paranoid.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "-v",
+        "--fresh",
+        "CriticalLayers"
+      ]
+    },
+    {
+      "step": "inventory",
+      "seconds": 1.94,
+      "exit_code": 0,
+      "log": "inventory.log",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "tests/Inventory.lean"
+      ]
+    },
+    {
+      "step": "audit",
+      "seconds": 1.315,
+      "exit_code": 0,
+      "log": "audit.log",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ]
+    },
+    {
+      "step": "review",
+      "seconds": 3.74,
+      "exit_code": 0,
+      "log": "review.log",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Review.lean"
+      ]
+    },
+    {
+      "step": "review_object",
+      "seconds": 3.786,
+      "exit_code": 0,
+      "log": "review_object.log",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/Review.olean",
+        "Review.lean"
+      ]
+    },
+    {
+      "step": "fixtures",
+      "seconds": 2.489,
+      "exit_code": 0,
+      "log": "fixtures.tsv",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tests/Emit.lean"
+      ]
+    },
+    {
+      "step": "regression",
+      "seconds": 105.414,
+      "exit_code": 0,
+      "log": "regression.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/check.py",
+        "rerun/fixtures.tsv",
+        "rerun/tests"
+      ]
+    },
+    {
+      "step": "codec",
+      "seconds": 62.528,
+      "exit_code": 0,
+      "log": "codec.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/codec.py",
+        "rerun/tests"
+      ]
+    },
+    {
+      "step": "profiles",
+      "seconds": 6.202,
+      "exit_code": 0,
+      "log": "profiles.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/profile_cases.py",
+        "rerun/tests"
+      ]
+    },
+    {
+      "step": "orthants",
+      "seconds": 9.089,
+      "exit_code": 0,
+      "log": "orthants.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/orthants.py",
+        "rerun/tests"
+      ]
+    },
+    {
+      "step": "review_fresh",
+      "seconds": 84.026,
+      "exit_code": 0,
+      "log": "review_fresh.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "--fresh",
+        "Review"
+      ]
+    },
+    {
+      "step": "review_paranoid",
+      "seconds": 99.6,
+      "exit_code": 0,
+      "log": "review_paranoid.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "-v",
+        "--fresh",
+        "Review"
+      ]
+    }
+  ],
+  "seconds": 404.281
+}

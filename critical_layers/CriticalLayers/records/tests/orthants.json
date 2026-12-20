@@ -1,0 +1,250 @@
+{
+  "address_tests": [
+    {
+      "addresses": 32,
+      "name": "nested",
+      "reflections": 1024,
+      "repeated": 0,
+      "tables": 32
+    },
+    {
+      "addresses": 8,
+      "name": "roof",
+      "reflections": 64,
+      "repeated": 0,
+      "tables": 8
+    },
+    {
+      "addresses": 1,
+      "name": "sym-0-0",
+      "reflections": 1,
+      "repeated": 0,
+      "tables": 1
+    },
+    {
+      "addresses": 2,
+      "name": "sym-1-0",
+      "reflections": 4,
+      "repeated": 0,
+      "tables": 2
+    },
+    {
+      "addresses": 8,
+      "name": "sym-2-0",
+      "reflections": 64,
+      "repeated": 3,
+      "tables": 5
+    },
+    {
+      "addresses": 64,
+      "name": "ties",
+      "reflections": 4096,
+      "repeated": 12,
+      "tables": 52
+    }
+  ],
+  "geometry": [
+    {
+      "cells_per_grid": 753571,
+      "checked_isometries": 25,
+      "dimension": 6,
+      "instances": [
+        {
+          "components": 12,
+          "contacts": 174564,
+          "corners": 137196,
+          "pins": [
+            0,
+            0
+          ],
+          "positive_components": 1,
+          "rank": 0,
+          "safe_cells": 9936
+        },
+        {
+          "components": 12,
+          "contacts": 174564,
+          "corners": 137196,
+          "pins": [
+            0,
+            1
+          ],
+          "positive_components": 2,
+          "rank": 1,
+          "safe_cells": 9936
+        },
+        {
+          "components": 12,
+          "contacts": 174564,
+          "corners": 137196,
+          "pins": [
+            0,
+            null
+          ],
+          "positive_components": 2,
+          "rank": 2,
+          "safe_cells": 9936
+        },
+        {
+          "components": 12,
+          "contacts": 174564,
+          "corners": 137196,
+          "pins": [
+            null,
+            1
+          ],
+          "positive_components": 2,
+          "rank": 3,
+          "safe_cells": 9936
+        },
+        {
+          "components": 12,
+          "contacts": 174564,
+          "corners": 137196,
+          "pins": [
+            null,
+            null
+          ],
+          "positive_components": 2,
+          "rank": 4,
+          "safe_cells": 9936
+        }
+      ],
+      "name": "sym-2-0",
+      "r": "0",
+      "shape": [
+        13,
+        13,
+        13,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "cells_per_grid": 9129329,
+      "checked_isometries": 64,
+      "dimension": 6,
+      "instances": [
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            0
+          ],
+          "positive_components": 1,
+          "rank": 0,
+          "safe_cells": 18144
+        },
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            0
+          ],
+          "positive_components": 1,
+          "rank": 1,
+          "safe_cells": 18144
+        },
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            1
+          ],
+          "positive_components": 2,
+          "rank": 2,
+          "safe_cells": 18144
+        },
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            1
+          ],
+          "positive_components": 2,
+          "rank": 3,
+          "safe_cells": 18144
+        },
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            0
+          ],
+          "positive_components": 1,
+          "rank": 4,
+          "safe_cells": 18144
+        },
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            0
+          ],
+          "positive_components": 1,
+          "rank": 5,
+          "safe_cells": 18144
+        },
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            1
+          ],
+          "positive_components": 2,
+          "rank": 6,
+          "safe_cells": 18144
+        },
+        {
+          "components": 12,
+          "contacts": 325356,
+          "corners": 256020,
+          "pins": [
+            0,
+            1
+          ],
+          "positive_components": 2,
+          "rank": 7,
+          "safe_cells": 18144
+        }
+      ],
+      "name": "roof",
+      "r": "5/2",
+      "shape": [
+        19,
+        19,
+        19,
+        11,
+        11,
+        11
+      ]
+    }
+  ],
+  "status": "PASS",
+  "totals": {
+    "address_actions": 5253,
+    "addresses": 115,
+    "centre_cells": 76802487,
+    "contacts": 3475668,
+    "corners": 2734140,
+    "grid_actions": 89,
+    "grids": 13,
+    "safe_cells": 194832,
+    "tables": 100
+  }
+}

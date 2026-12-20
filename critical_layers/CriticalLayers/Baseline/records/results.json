@@ -1,0 +1,122 @@
+{
+  "package": "Research",
+  "revision": "1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c",
+  "lean": "Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "clean_build": true,
+  "project_modules": 268,
+  "public_declarations": 887,
+  "proofs_only": false,
+  "serial": false,
+  "checks": [
+    {
+      "step": "build",
+      "seconds": 265.745,
+      "exit_code": 0,
+      "log": "build.log",
+      "argv": [
+        "lake",
+        "build"
+      ]
+    },
+    {
+      "step": "fresh",
+      "seconds": 281.345,
+      "exit_code": 0,
+      "log": "fresh.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "--fresh",
+        "RoundedGeometry"
+      ]
+    },
+    {
+      "step": "paranoid",
+      "seconds": 362.854,
+      "exit_code": 0,
+      "log": "paranoid.log",
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "-v",
+        "--fresh",
+        "RoundedGeometry"
+      ]
+    },
+    {
+      "step": "audit",
+      "seconds": 3.872,
+      "exit_code": 0,
+      "log": "audit.log",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ]
+    },
+    {
+      "step": "reference",
+      "seconds": 2.523,
+      "exit_code": 0,
+      "log": "reference.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/reference.py"
+      ],
+      "ENDPOINT_EXE": "rounded_reference"
+    },
+    {
+      "step": "rounding",
+      "seconds": 4.082,
+      "exit_code": 0,
+      "log": "rounding.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/rounding.py"
+      ]
+    },
+    {
+      "step": "specialized",
+      "seconds": 3.178,
+      "exit_code": 0,
+      "log": "specialized.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/reference.py"
+      ],
+      "ENDPOINT_EXE": "rn32_reference"
+    },
+    {
+      "step": "certificates",
+      "seconds": 6.476,
+      "exit_code": 0,
+      "log": "certificates.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/replay.py"
+      ]
+    },
+    {
+      "step": "words",
+      "seconds": 2.908,
+      "exit_code": 0,
+      "log": "words.log",
+      "argv": [
+        "python",
+        "-B",
+        "tests/compare_words.py"
+      ]
+    }
+  ],
+  "total_seconds": 633.56
+}

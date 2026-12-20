@@ -1,0 +1,48 @@
+% One summary on a single track. Lines generate equivalence classes.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  live/.style={circle,fill=ink,inner sep=0pt,minimum size=5.0pt},
+  joint/.style={circle,draw=ink,fill=white,line width=.85pt,inner sep=0pt,minimum size=5.1pt},
+  lost/.style={circle,draw=rust,fill=white,line width=.85pt,inner sep=0pt,minimum size=5.1pt},
+  part/.style={pine,line width=1.05pt,line cap=round},
+  vanish/.style={rust,line width=1pt,densely dashed},
+  hd/.style={font=\small\bfseries,text=ink}]
+\foreach \x/\leftname/\rightname/\title in
+ {0/i/j/Left span,5.16/j/k/Right span,10.32/i/k/Joined span}{
+  \begin{scope}[shift={(\x,0)}]
+   \node[hd] at (1.55,3.76) {\title};
+   \foreach \col/\lab in {.30/\leftname,2.80/\rightname}{
+     \draw[ink!21,line width=.45pt] (\col,-.14)--(\col,2.85);
+     \node[above] at (\col,2.87) {$\lab$};}
+   \draw[ink!40,line width=.4pt] (-.08,-.33)--(3.18,-.33);
+  \end{scope}}
+\begin{scope}
+  \draw[part] (.30,2.67)--(2.80,2.67) (.30,1.85)--(2.80,1.85);
+  \draw[vanish] (2.80,.93) .. controls (1.35,.93) and (1.35,.11) .. (2.80,.11);
+  \foreach \h/\a/\b in {2.67/a/u,1.85/b/v}{
+   \node[live,label=left:{$\a$}] at (.30,\h) {};
+   \node[joint,label=right:{$\b$}] at (2.80,\h) {};}
+  \foreach \h/\b in {.93/w,.11/x}{\node[lost,label=right:{$\b$}] at (2.80,\h) {};}
+  \node at (1.55,-.73) {$c_1$ sealed};
+\end{scope}
+\node[text=ink] at (4.13,1.5) {$+$};
+\begin{scope}[xshift=5.16cm]
+  \draw[part] (.30,2.67)--(2.80,2.67) (.30,1.85)--(2.80,2.67);
+  \draw[vanish] (.30,.93) .. controls (1.75,.93) and (1.75,.11) .. (.30,.11);
+  \foreach \h/\a in {2.67/u,1.85/v}{\node[joint,label=left:{$\a$}] at (.30,\h) {};}
+  \foreach \h/\a in {.93/w,.11/x}{\node[lost,label=left:{$\a$}] at (.30,\h) {};}
+  \foreach \h/\b in {2.67/d,.11/e}{\node[live,label=right:{$\b$}] at (2.80,\h) {};}
+  \node at (1.55,-.73) {$c_2$ sealed};
+\end{scope}
+\node[text=ink] at (9.29,1.5) {$\Longrightarrow$};
+\begin{scope}[xshift=10.32cm]
+  \draw[part] (.30,2.67)--(2.80,2.67) (.30,1.85)--(2.80,2.67);
+  \foreach \h/\a in {2.67/a,1.85/b}{\node[live,label=left:{$\a$}] at (.30,\h) {};}
+  \foreach \h/\b in {2.67/d,.11/e}{\node[live,label=right:{$\b$}] at (2.80,\h) {};}
+  \node[text=rust] at (1.55,.96) {$\nu=1$};
+  \node at (1.55,-.73) {$c_1+c_2+1$ sealed};
+\end{scope}
+\end{tikzpicture}
+\caption{Joining two probe-free span summaries across interface slice $j$. Filled and hollow dots denote outer and interface ports; solid and dashed lines indicate intra-span connectivity. Identifying the two copies of slice $j$ before restricting to $\{i, k\}$ merges $a$ and $b$ via $u\text{--}d\text{--}v$ into $\{a,b,d\}$ (leaving $\{e\}$ intact) and collapses the shared loop $\{w,x\}$ into a single newly sealed component ($\nu = 1$).}\label{fig:join}
+\end{figure}

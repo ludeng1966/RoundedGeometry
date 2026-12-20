@@ -1,0 +1,31 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,font=\small]
+\foreach \x/\h/\a/\b in {0/4/124/132,6.25/8/120/136}{
+\begin{scope}[shift={(\x,0)}]
+  \node[text=ink] at (2,4.69) {\bfseries Guard $[\a,\b]$};
+  \draw[black!22,step=1,very thin] (0,0) grid (4,4);
+  \ifnum\h=4
+   \input{figures/cells4}
+   \draw[rust,densely dashed,thick] (1,-.07)--(1,4.12);
+   \node[above,text=rust,font=\footnotesize] at (1,4.10) {$u=4$};
+  \else
+   \input{figures/cells8}
+   \draw[ink,line width=1.15pt] (0,0)--(4,4);
+  \fi
+  \foreach \i/\k in {0/0,1/4,2/8,3/12,4/16}{
+    \node[below,font=\footnotesize] at (\i,-.06) {$\k$};
+    \node[left,font=\footnotesize] at (-.05,\i) {$\k$};}
+  \node at (4.38,-.22) {$u$}; \node at (-.2,4.32) {$v$};
+  \foreach \i in {0,2,4}{\filldraw[draw=ink,fill=white,line width=1.15pt] (\i,\i) circle (2.7pt);}
+  \node[right,inner sep=2pt] at (.39,.16) {$p$};
+  \node[left,inner sep=2pt] at (3.88,4.17) {$q$};
+  \ifnum\h=4
+    \node at (2,-.74) {Three components, $[0,2)$};
+  \else
+    \node at (2,-.74) {One component, $[0,2]$};
+  \fi
+\end{scope}}
+\end{tikzpicture}
+\caption{Admissible centers for a closed perturbation of radius two. Shading denotes open squares. Dark green edges and dots mark included edges and vertices. The three rings mark included test points. The dashed line misses the narrow safe set. The solid diagonal stays inside the wide one. The intervals below the panels give the respective admissible radii.}\label{fig:pair}
+\end{figure}

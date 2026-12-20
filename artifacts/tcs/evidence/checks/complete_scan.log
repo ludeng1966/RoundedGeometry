@@ -1,0 +1,28 @@
+python -B check.py --full   (spectrum check recorded separately)
+Running python -X utf8 -B -u evidence/width_check.py
+PASS six rational clipped cubes, strict and closed tracks
+Running python -X utf8 -B -u evidence/rows.py
+[(1, 2, 3), (1, 2, 4)] [13, 1, 1, 1] [(19, 21, 336, (20, True), (20, True)), (19, 22, 400, (5, True), (5, True)), (19, 23, 464, (2, True), (2, True))]
+[(1, 2, 3), (-1, 2, 4)] [12, 2, 2, 0] [(19, 21, 336, (20, True), (20, True)), (19, 22, 400, (5, True), (5, True)), (19, 23, 464, (1, True), (1, True))]
+PASS 80 seeded inputs, each with 3 original and 3 doubled serial instances and one parallel instance
+Running python -X utf8 -B -u evidence/parity_check.py
+PASS Figure 8: 75 stored triples, 38 false/odd and 37 true/even
+Running python -X utf8 -B -u evidence/diagram_checks.py
+PASS Figure 3: two surviving classes and one newly sealed class
+PASS Figure 9: midpoint segment and three windows, both tie assignments
+PASS two-variable example: same two passing assignments, distinct root decisions
+Running python -X utf8 -B -u evidence/eight.py
+example ['EA', ((1, 2), (-1, -2)), 'EA', False, [(298, False, 42854), (297, True, 43877), (595, False, 86731)]]
+example ['AE', ((1, 2), (-1, -2)), 'EAE', True, [(2372, True, 400230), (2372, True, 408421), (4744, True, 808651)]]
+example ['EAE', ((3, -2), (2, -1), (-3, 1)), 'EAE', False, [(2421, False, 494438), (2420, True, 502629), (4841, False, 997067)]]
+eight-row + bridge + separated union 75 true 37 total boxes 67461490
+control no_filter [(1, True), (1, True)]
+control even [(257, True), (257, True)]
+PASS
+Running python -X utf8 -B -u evidence/extra/derived.py
+PASS flood
+PASS wires
+PASS matched
+PASS gaps
+PASS individual failure modes
+PASS all selected checks

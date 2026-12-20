@@ -1,0 +1,24 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=.84cm,y=.79cm,font=\small,text=ink]
+\foreach \x in {0,2.5,5,6,9}{
+ \draw[dashed,ink!28] (\x,-.2)--(\x,3.54);
+ \node at (\x,3.93) {$\x$};}
+\node[anchor=east] at (-.33,3) {Passage $J^+$};
+\node[anchor=east] at (-.33,2.16) {Passage $J^-$};
+\node[anchor=east] at (-.33,.84) {Room with roof};
+\node[anchor=east] at (-.33,0) {Room without roof};
+\foreach \y/\x in {3/5,2.16/5,.84/9,0/9}{
+ \draw[pine,line width=1.5pt] (0,\y)--(\x,\y);
+ \fill[pine] (0,\y) circle (2.4pt) (\x,\y) circle (2.4pt);}
+\foreach \y in {3,2.16}{
+ \draw[ink,line width=.85pt] (0,\y+.12)--++(0,.17)--++(5,0)--++(0,-.17);
+ \fill[ink] (2.5,\y+.29) circle (2pt);}
+\foreach \y in {.84,0}{
+ \draw[ink,line width=.85pt] (3,\y+.12)--++(0,.17)--++(6,0)--++(0,-.17);
+ \fill[ink] (6,\y+.29) circle (2pt);}
+\draw[draw=rust,fill=white,line width=1.1pt] (0,2.16) circle (2.4pt) (9,0) circle (2.4pt);
+\foreach \y/\txt in {3/{Edge retained},2.16/{Edge lost},.84/{Pin retained},0/{Pin lost}}{\node[anchor=west] at (9.4,\y) {\txt};}
+\end{tikzpicture}
+\caption{Independent choices on opposite faces. Brackets mark the tested closed windows, centered at the dark dots. A radius-$5/2$ window fills the entire passage gate. A radius-3 window centered at the pin reaches the roof. Moving that center down to 5 avoids the roof without leaving the room.}\label{fig:switches}
+\end{figure}

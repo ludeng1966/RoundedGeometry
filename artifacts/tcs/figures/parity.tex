@@ -1,0 +1,42 @@
+% Only the connectivity of the two root stations is shown. An intact
+% branch in the second row stands for any successful existential choice.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    route/.style={pine,line width=1.08pt,line cap=round,rounded corners=2.6pt},
+    header/.style={text=ink,font=\small\bfseries}]
+ \node[header] at (.83,2.44) {Truth};
+ \node[header] at (4.00,2.44) {Original $W$};
+ \node[header] at (8.67,2.44) {Shifted $W^+$};
+ \node[header] at (12.98,2.44) {Disjoint union};
+ \draw[ink!62,line width=.48pt] (0,2.09)--(14.90,2.09);
+ \draw[ink!23,thin] (0,.69)--(14.90,.69);
+ \foreach \y/\truthbit/\n/\m/\parityname in {1.39/0/2/3/odd,0/1/1/2/even}{
+   \begin{scope}[shift={(0,\y)}]
+    \node at (.83,0) {$\tau=\truthbit$};
+    \foreach \x/\filled in {2.51/0,7.18/1}{
+     \begin{scope}[shift={(\x,0)}]
+      \draw[route] (0,.40)--(1.38,.40)--(1.38,.16)
+                   (0,-.40)--(1.38,-.40)--(1.38,-.16);
+      \ifnum\truthbit=0
+        \draw[route] (.73,.40)--(.73,.16) (.73,-.40)--(.73,-.16);
+      \else
+        \draw[route] (.73,.40)--(.73,-.40);
+      \fi
+      \ifnum\filled=1
+        \draw[rust,line width=2pt] (0,-.40)--(0,.40);
+        \node at (2.38,0) {$k+1$};
+      \else
+        \node at (2.38,0) {$k+\n$};
+      \fi
+      \foreach \t in {-.40,.40}{\fill[ink] (0,\t) circle (2.4pt);}
+     \end{scope}}
+    \node[text=ink!80] at (6.29,0) {$+$};
+    \node[text=ink!80] at (10.93,0) {$=$};
+    \node at (12.13,0) {$2k+\m$};
+    \node[anchor=west,text=ink] at (13.18,0) {\bfseries \parityname};
+   \end{scope}}
+ \draw[ink!62,line width=.48pt] (0,-.70)--(14.90,-.70);
+\end{tikzpicture}
+\caption{Converting root-to-root reachability into global component parity (with truth bit $\tau \in \{0, 1\}$). Dots represent the low and high root stations; the added vertical bar in the translated copy $W^+$ fuses two components into one when $\tau = 0$ and creates a cycle within one component when $\tau = 1$, while all $k$ detached internal components appear twice and cancel modulo two.}\label{fig:parity}
+\end{figure}

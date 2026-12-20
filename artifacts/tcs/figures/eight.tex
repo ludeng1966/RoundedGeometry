@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.96cm,y=.49cm,font=\footnotesize]
+  \fill[ink!6] (-.08,-.53) rectangle (1.2,7.45);
+  \fill[ink!6] (6.65,-.53) rectangle (7.96,7.45);
+  \node[above] at (.55,7.65) {far $F$};
+  \node[above] at (7.31,7.65) {near $N_0$};
+  \node[above] at (9.65,7.65) {return $R_0$};
+  \foreach \i in {0,1,2,3,4,5,6,7}{
+     \pgfmathtruncatemacro{\v}{7-\i}
+     \ifnum\i=0
+      \node[anchor=east] at (-2.32,\v) {$r_c$};
+    \else
+      \node[anchor=east] at (-2.32,\v) {$r_c-\i$};
+    \fi
+     \draw[ink,thick] (9.33,\v)--(9.97,\v);
+  }
+  \foreach \y/\x in {7/2.1,3/4.7,1/3.3}{
+    \draw[ink,thick] (0,\y)--(\x,\y) (\x+.48,\y)--(7.85,\y);}
+  \draw[pine,line width=1.7pt] (0,5)--(7.85,5);
+  \foreach \i in {2,4,6}{\draw[ink,thick] (0,\i)--(1.13,\i) (6.7,\i)--(7.85,\i);}
+  \draw[rust,very thick] (0,0)--(1.13,0);
+  \node[right,text=rust] at (1.28,0) {to next clause};
+  \node[left] at (-.18,7) {literal 1};
+  \node[left,text=pine] at (-.18,5) {literal 2};
+  \node[left] at (-.18,3) {literal 3};
+  \node[left] at (-.18,1) {bypass};
+  
+\end{tikzpicture}
+\caption{Schematic of an even, nonfinal clause block $c$ on an active live slice, ordered by horizontal and vertical ranks. Here literal 2 holds while literals 1, 3 and the $\beta_{P/4} = 1$ bypass row are punctured; internal spacers $F$ and $N_0$ weld consecutive rows across shared horizontal facets, and row $r_c - 7$ turns at the far side $F$ (moving to $N_0$ when $c$ is odd). The return stack $R_0$ stays horizontally isolated to the right of the strip except at the entry/exit bridges on rows $r_*$ and $H$.}\label{fig:eight}
+\end{figure}

@@ -1,0 +1,57 @@
+python -B check.py --experiments
+Running python -X utf8 -B -u evidence/process_records.py
+Shared endpoint solver & 4 & 60.065 & 0.509 & $117.99\times$ \\
+Specialized endpoint solver & 4 & 18.691 & 0.522 & $35.80\times$ \\
+Margin certificates & 19 & 115.100 & 0.969 & $118.76\times$ \\
+Word generation & 2 & 0.397 & 0.179 & $2.21\times$ \\
+Rounding comparisons & 12 & 1.393 & 0.884 & $1.58\times$ \\
+PASS 246 archived calls, 5 paired suites, identical test files and matching 2.3 transcripts
+Running python -X utf8 -B -u evidence/width_check.py
+PASS six rational clipped cubes, strict and closed tracks
+Running python -X utf8 -B -u evidence/spectrum_check.py
+1 & 31 & 3 & 1 & $2^{-32}$ & $1$\\
+2 & 34 & 19 & 8 & $2^{-35}$ & $1$\\
+2 & 35 & 4 & 6 & $2^{-36}$ & $1$\\
+3 & 38 & 11 & 23 & $2^{-39}$ & $1$\\
+ Live slices 79232
+PASS midpoint and band tests, 75 normalized inputs
+Running python -X utf8 -B -u evidence/parity_endpoint.py
+EA 35 298 297 595 None
+AE 39 2372 2372 4744 (Fraction(1, 1), True)
+Depth, even, odd
+1 3 1
+2 23 14
+3 11 23
+PASS 75 parity predictions versus Boolean truth and the independently scanned root pair
+Running python -X utf8 -B -u evidence/extra/flood.py
+1 4 16 1360 648 2
+2 64 256 65712 20992 4
+3 64 256 214016 43520 0
+4 2 8 21216 2720 0
+PASS flood
+Running python -X utf8 -B -u evidence/extra/wiring.py
+T2 496 layouts 35562464 boxes
+base 32 0 0 0 0
+filled 32 0 0 0 0
+no_filter 32 10 32 0 0
+even 32 10 32 0 0
+link 32 22 32 0 0
+bypass 32 10 25 0 0
+gap34 32 0 0 0 0
+gap33 32 0 0 0 0
+gap4 32 0 0 0 0
+gap3 32 0 0 0 0
+gap2 32 0 0 0 0
+gap1 32 5 32 27 0
+gap0 32 5 32 27 0
+gap-1 32 5 32 27 0
+gap-2 32 5 32 27 0
+swap 16 0 0 0 0
+PASS wiring
+Running python -X utf8 -B -u evidence/extra/derived.py
+PASS flood
+PASS wires
+PASS matched
+PASS gaps
+PASS individual failure modes
+PASS two additional experiments and supplement tables

@@ -1,0 +1,90 @@
+{
+  "demo": {
+    "full": 1432,
+    "local_full": 131,
+    "local_off": 13,
+    "n": 5,
+    "off": 44
+  },
+  "entry_checks": 513546,
+  "full_tables": 14946,
+  "large_count": {
+    "Bell": 47585391276764833658790768841387207826363669686825611466616334637559114497892442622672724044217756306953557882560751,
+    "full_bits": 485,
+    "n": 100,
+    "off_bits": 385
+  },
+  "nested": {
+    "full": 23,
+    "local_full": 2,
+    "local_off": 1,
+    "n": 3,
+    "off": 2
+  },
+  "numbering": [
+    {
+      "Bell": 1,
+      "full_bits": 1,
+      "full_cases": 2,
+      "n": 1,
+      "off_bits": 0
+    },
+    {
+      "Bell": 2,
+      "full_bits": 3,
+      "full_cases": 8,
+      "n": 2,
+      "off_bits": 1
+    },
+    {
+      "Bell": 5,
+      "full_bits": 6,
+      "full_cases": 40,
+      "n": 3,
+      "off_bits": 3
+    },
+    {
+      "Bell": 15,
+      "full_bits": 8,
+      "full_cases": 240,
+      "n": 4,
+      "off_bits": 4
+    },
+    {
+      "Bell": 52,
+      "full_bits": 11,
+      "full_cases": 1664,
+      "n": 5,
+      "off_bits": 6
+    },
+    {
+      "Bell": 203,
+      "full_bits": 14,
+      "full_cases": 12992,
+      "n": 6,
+      "off_bits": 8
+    }
+  ],
+  "off_entry_checks": 7344,
+  "ordinals": 278,
+  "rejected": [
+    "bad_zero",
+    "division_by_zero",
+    "non_square",
+    "asymmetric",
+    "nontransitive",
+    "out_of_range",
+    "noncanonical",
+    "height_inspect",
+    "height_decode",
+    "local_range",
+    "local_off_range"
+  ],
+  "status": "PASS",
+  "stress": {
+    "entries": 256,
+    "full": 422917772869631,
+    "n": 16,
+    "off": 6453213086
+  }
+}
