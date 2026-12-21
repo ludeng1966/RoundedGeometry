@@ -63,8 +63,7 @@ def main() -> None:
             print('Running lake', ' '.join(args), flush=True)
             result = subprocess.run([lake, *args], cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             text = result.stdout.decode('utf-8', 'replace').replace(str(root), '[temporary project]')
-            (logs / (label + '.log')).write_text(text, encoding='utf-8', newline='
-')
+            (logs / (label + '.log')).write_text(text, encoding='utf-8', newline='\n')
             if result.returncode:
                 print(text[-3200:])
                 sys.exit(result.returncode)
@@ -85,9 +84,7 @@ def main() -> None:
         summary['steps'].extend(map(step, tasks[:3]))
         with ThreadPoolExecutor(max_workers=2) as pool:
             summary['steps'].extend(pool.map(step, tasks[3:]))
-    (logs / 'results.json').write_text(json.dumps(summary, indent=2) + '
-', encoding='utf-8', newline='
-')
+    (logs / 'results.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS', len(names), 'named declarations and both fresh replays')
 
 if __name__ == '__main__':

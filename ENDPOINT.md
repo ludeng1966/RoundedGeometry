@@ -44,4 +44,4 @@ Namespace `Unified.Rails.Endpoint.Classify` relates the promised closed-margin q
 
 ## Formalization Boundary
 
-Continuous geometry theorems use `RN.CompleteD K`, while parsers, encoders, and bounded search compute over exact integers, rationals, and bit lists. Standard `PSPACE`-completeness of named-variable closed QBF, translation to de Bruijn indices, and multitape Turing-machine bit/head accounting for elementary rational arithmetic are established by mathematical proofs in Paper 2 (Lemma 6.8, Theorem 7.5, and Appendix B).
+Continuous geometry theorems use `RN.CompleteD K`, while parsers, encoders, and bounded search compute over exact integers, rationals, and bit lists. Standard `PSPACE`-completeness of named-variable closed QBF, translation to de Bruijn indices, and multitape Turing-machine bit/head accounting for elementary rational arithmetic are established by mathematical proofs in Paper 2 (Lemma 6.7, Theorem 7.5, and Appendix B).

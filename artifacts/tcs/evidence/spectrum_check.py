@@ -48,7 +48,11 @@ def checks():
     out = []
     for d,f in keys:
         yes,no=hist[d,f,True],hist[d,f,False]
-        out.append(f'{d} & {f} & {yes} & {no} & $2^{{-{f+1}}}$ & $1$'+r'\\')
+        out.append(f'{d} & {f} & {yes} & {no} & {yes+no} & $2^{{-{f+1}}}$ & $1$'+r'\\')
+    ntrue=sum(hist[d,f,True] for d,f in keys)
+    nfalse=sum(hist[d,f,False] for d,f in keys)
+    assert (ntrue,nfalse,hist['live'])==(37,38,79232)
+    out.extend([r'\midrule',f'Total & & {ntrue} & {nfalse} & {ntrue+nfalse} & & '+r'\\'])
     rows='\n'.join(out)+'\n'
     print(rows, 'Live slices',hist['live'])
     assert (root/'supplement/spectrum.tex').read_text(encoding='utf8')==rows

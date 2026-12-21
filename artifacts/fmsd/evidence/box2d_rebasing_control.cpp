@@ -55,8 +55,6 @@ int main() {
                 for (int t = 0; t < 10000; ++t) {
                     double x = double(scale) * (t + 1) / 10000.0;
                     int base = int(std::floor(x / stride)) * stride;
-                    if (base >= scale && x == double(scale)) base = scale - stride;
-                    base = int(std::floor(x / stride)) * stride;
                     int id = tree.CreateProxy({{float(x), 0.f}, {float(x), 1.f}}, nullptr);
                     if (base > 0) {
                         tree.ShiftOrigin({float(base), 0.f});

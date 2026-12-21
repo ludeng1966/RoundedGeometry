@@ -1,0 +1,167 @@
+{
+  "waymo_screen": {
+    "mutual50": 84359,
+    "high_distinct50": 44372,
+    "isolated": 2059,
+    "isolated_high": 845,
+    "checked": 305450591,
+    "full_bounds": 463634,
+    "excluded_by_Y": 304986957
+  },
+  "waymo_all": {
+    "n": 2059,
+    "h_m": "1/512",
+    "trial_m": "6782660245/274877906944",
+    "r_m": "6782660245/274877906944",
+    "r_mm": 24.675174227013486,
+    "cut": {
+      "a": [
+        44264,
+        44144
+      ],
+      "b": [
+        61823,
+        61642
+      ],
+      "w": "v",
+      "w_star_m": "18359579/274877906944",
+      "w_star_mm": 0.06679175930912606,
+      "n": -12978533,
+      "t": -13010894,
+      "upper_before_m": "77005855/274877906944",
+      "lower_at_after_m": "196694605/274877906944",
+      "upper_before_mm": 0.2801456685119774,
+      "lower_at_after_mm": 0.7155708044592757,
+      "sum_m": "155209809/274877906944",
+      "sum_mm": 0.5646499957947526
+    },
+    "critical_pin_fails": [],
+    "critical_pin_no_slack": [],
+    "critical_pair": {
+      "source_a": 61823,
+      "source_b": 44264,
+      "rank_gap": -32261,
+      "Dx_m": "3361407935/68719476736",
+      "Dy_m": "6782660245/137438953472"
+    },
+    "trials": [
+      0,
+      0,
+      1
+    ],
+    "obstruction_tracks": [
+      {
+        "mode": "1",
+        "connected": 0,
+        "pins": [
+          1,
+          1
+        ],
+        "projection": "pin_span",
+        "components": 65,
+        "u_strata": 515,
+        "first_unlinked_m": "77005855/274877906944"
+      },
+      {
+        "mode": "0",
+        "connected": 0,
+        "pins": [
+          1,
+          1
+        ],
+        "projection": "pin_span",
+        "components": 33,
+        "u_strata": 515,
+        "first_unlinked_m": "68425115/137438953472"
+      },
+      {
+        "mode": "L",
+        "connected": 1,
+        "pins": [
+          1,
+          1
+        ],
+        "projection": "pin_span",
+        "components": 1,
+        "u_strata": 515,
+        "first_unlinked_m": null
+      }
+    ],
+    "cause": "intersection",
+    "periods": 32,
+    "pieces_per_period": 14,
+    "diagonal_1mm_bad": 58,
+    "diagonal_bound_early_m": 0.09903805344834093,
+    "early_proven": true,
+    "common_safe": true
+  },
+  "waymo_high": {
+    "n": 845,
+    "h_m": "1/512",
+    "trial_m": "13671298821/549755813888",
+    "r_m": "3413379775/137438953472",
+    "r_mm": 24.83560656401096,
+    "cut": null,
+    "critical_pin_fails": [],
+    "critical_pin_no_slack": [
+      37692
+    ],
+    "critical_pair": {
+      "source_a": 24843,
+      "source_b": 24771,
+      "rank_gap": 3731,
+      "Dx_m": "13671298821/274877906944",
+      "Dy_m": "1696567401/34359738368"
+    },
+    "trials": [
+      0,
+      1,
+      1
+    ],
+    "obstruction_tracks": [
+      {
+        "mode": "1",
+        "connected": 0,
+        "pins": [
+          0,
+          0
+        ],
+        "projection": "pin_span",
+        "components": 1,
+        "u_strata": 259,
+        "first_unlinked_m": null
+      },
+      {
+        "mode": "0",
+        "connected": 1,
+        "pins": [
+          1,
+          1
+        ],
+        "projection": "pin_span",
+        "components": 1,
+        "u_strata": 259,
+        "first_unlinked_m": null
+      },
+      {
+        "mode": "L",
+        "connected": 1,
+        "pins": [
+          1,
+          1
+        ],
+        "projection": "pin_span",
+        "components": 1,
+        "u_strata": 259,
+        "first_unlinked_m": null
+      }
+    ],
+    "cause": "pin",
+    "periods": 32,
+    "pieces_per_period": 8,
+    "diagonal_1mm_bad": 84,
+    "diagonal_bound_early_m": 0.09935826451295167,
+    "early_proven": true,
+    "common_safe": true
+  }
+}

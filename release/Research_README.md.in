@@ -1,6 +1,6 @@
 # RoundedGeometry 2.4 — Unified Lean 4 Research Library
 
-This package contains the shared **Lean 4.37.0** formalization underlying *What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs* (FMSD) and *Counting Components of Rounded Addition Guards in Three Dimensions* (TCS), together with the unit-supremum promised reachability extension (`Unified.Rails.Endpoint`), bitwise counting-query reconstruction (`Unified/CountingQueries.lean`), and the cross-paper bridge (`Unified/CrossPaper.lean`). Importing `RoundedGeometry` brings in all **{{MODULES}}** proof modules, accompanied by **7** native CLI adapters and **{{AUDIT}}** zero-custom-axiom declarations audited in [Audit.lean](Audit.lean) (`propext`, `Classical.choice`, `Quot.sound` only).
+This package contains the shared **Lean 4.37.0** formalization underlying *What Clearance Determines for Shared-Reference Rounded Addition Guards* (FMSD) and *Counting Components of Rounded Addition Guards in Three Dimensions* (TCS), together with the unit-supremum promised reachability extension (`Unified.Rails.Endpoint`), bitwise counting-query reconstruction (`Unified/CountingQueries.lean`), and the cross-paper bridge (`Unified/CrossPaper.lean`). Importing `RoundedGeometry` brings in all **{{MODULES}}** proof modules, accompanied by **7** native CLI adapters and **{{AUDIT}}** zero-custom-axiom declarations audited in [Audit.lean](Audit.lean) (`propext`, `Classical.choice`, `Quot.sound` only).
 
 Canonical shared source revision: `{{REVISION}}`.
 

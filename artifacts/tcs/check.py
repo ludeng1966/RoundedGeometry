@@ -15,7 +15,11 @@ cmd.add_argument('--full',action='store_true',help='scan all 75 quantified insta
 cmd.add_argument('--experiments',action='store_true',help='run the independent experimental supplement only')
 cmd.add_argument('--unified',action='store_true',help='run the shared project verification by itself')
 cmd.add_argument('--bridge', action='store_true', help='check the endpoint and count theorems in a new temporary Lean project')
+cmd.add_argument('--upgrade',action='store_true',help='build and replay the R4.9 Lean extension (33 theorems) in a temporary project')
 args=cmd.parse_args()
+if args.upgrade:
+    subprocess.run([sys.executable,'-X','utf8','-B',str(root/'evidence'/'verify_upgrade.py')],cwd=root,check=True)
+    sys.exit(0)
 if args.integrity:
     table=(root/'SHA256SUMS').read_text(encoding='utf8').splitlines()
     for line in table:
@@ -45,6 +49,8 @@ check('process_records')
 check('width_check')
 check('spectrum_check')
 check('parity_endpoint')
+check('canonical')
+check('metric_check')
 check('unit_bypass',*([] if args.full else ['--quick']))
 if args.experiments:
     check('extra/flood')
@@ -56,6 +62,7 @@ if args.experiments:
 check('rows')
 check('parity_check')
 check('diagram_checks')
+check('phase_bench')
 check('eight',*([] if args.full else ['--quick']))
 if args.lean:
     if not shutil.which('lake'):

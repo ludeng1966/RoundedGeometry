@@ -1,0 +1,484 @@
+Unified.Rails.CountingQueries.stream_queries {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (E : K) :
+  ∃ z,
+    ∀ (s : Unified.Rails.Endpoint.Bits.Stream) (σ : Bool) (e : K),
+      0 ≤ e →
+        e ≤ E →
+          (Unified.Rails.CountingQueries.reachable s z σ e ↔ Unified.Rails.Endpoint.Q.AcceptTree s) ∧
+            (∃ n, Unified.Rails.CountingQueries.counted s z σ e n) ∧
+              ∀ (n : Nat),
+                Unified.Rails.CountingQueries.counted s z σ e n →
+                  (Unified.Rails.Endpoint.Q.AcceptTree s ↔ n % 2 = 0) ∧
+                    (¬Unified.Rails.Endpoint.Q.AcceptTree s ↔ n % 2 = 1)
+'Unified.Rails.CountingQueries.stream_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.CountingQueries.bit_reconstruction {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (E : K) :
+  ∃ z,
+    ∀ (σ : Bool) (e : K),
+      0 ≤ e →
+        e ≤ E →
+          ∀ (L : List Unified.Rails.Endpoint.Bits.Stream) (value : Nat),
+            value < 2 ^ L.length →
+              (∀ (i : Nat) (h : i < L.length), Unified.Rails.Endpoint.Q.AcceptTree L[i] ↔ value / 2 ^ i % 2 = 0) →
+                (∃ ns, Unified.Rails.CountingQueries.Responses z σ e L ns) ∧
+                  ∀ (ns : List Nat),
+                    Unified.Rails.CountingQueries.Responses z σ e L ns →
+                      ns.length = L.length ∧ Unified.Rails.CountingQueries.readCounts ns = value
+'Unified.Rails.CountingQueries.bit_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Quotients.count_spec {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {d : Nat} {S : RN.VecD K d → Prop} {V : RN.CutsD Rat d} {f : RN.VecD Rat d → Bool}
+  {u : Rat} {n : Nat} (complete : RN.CompleteD K) (g : RN.OnGrid (RN.embedCutsD V) S) (h : RN.RealizesD f S)
+  (m : Unified.Quotients.Mode) (ne : 0 ≤ u) :
+  Margin.Components (m.track S (RN.ratLineD u)) n ↔ (Unified.Quotients.representatives V f m u).length = n
+'Unified.Quotients.count_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank.ownership (F : Rank.Format) {d : Nat} (hd : 0 < d) (k : Int) :
+  (Rank.cell F d k (Rank.wall F d (k - 1)) ↔ k % 2 = 0) ∧ (Rank.cell F d k (Rank.wall F d k) ↔ k % 2 = 0)
+'Rank.ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank.union (F : Rank.Format) {d : Nat} (hd : 0 < d) (a b x : Int) (h : a ≤ b) :
+  (∃ k, a ≤ k ∧ k ≤ b ∧ Rank.cell F d k x) ↔ Rank.span F d a b x
+'Rank.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank.metric (F : Rank.Format) {d : Nat} (hd : 0 < d) (x k : Int) (l : -↑(Rank.K F) ≤ k) (r : k ≤ ↑(Rank.K F)) :
+  Rank.nearest F d x k ↔ Rank.cell F d k x
+'Rank.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.count_equiv {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {d : Nat} {S : RN.VecD K d → Prop} {W : RN.CutsD K d} {n : Nat} (complete : RN.CompleteD K)
+  (grid : RN.OnGrid W S) : RN.ComponentsD S n ↔ Margin.Components S n
+'Unified.count_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Margin.Products.reach_iff {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {d : Nat} {x y : RN.VecD K d} {e : K} {σ : Bool} {X : Type} {A : X → Prop}
+  {E : X → X → Prop} {p q : X} {C : Margin.Products X K d} (complete : RN.CompleteD K) (g : C.Regular A)
+  (edges : C.Facets A E) (old : C.Chains A E) (he : 0 ≤ e) (h : C.Thick A e) (a : A p) (b : A q) (v : C.Member p x)
+  (w : C.Member q y) (sx : Margin.Erode (C.Region A) σ e x) (sy : Margin.Erode (C.Region A) σ e y) :
+  (RN.SameComponentD (Margin.Erode (C.Region A) σ e) x y ↔ Wiring.Walk E A p q) ∧
+    (RN.ArcD (Margin.Erode (C.Region A) σ e) x y ↔ Wiring.Walk E A p q)
+'Margin.Products.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.grid_chains {f : Wiring.Rows.Spec} {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] {δ : K} {ws : List Wiring.Rows.Word} (d : 0 < δ)
+  (h : Wiring.Rows.Faithful f ws) : (Wiring.Rows.cells f δ).Chains (Wiring.Rows.Allowed f ws) Wiring.Facet
+'Wiring.Rows.grid_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Summary.Graph.partition {X : Type} (G : Wiring.Summary.Graph X) {i j k : Int} (a : i ≤ j) (b : j ≤ k) {x y : X}
+  (u : G.ports i k x) (v : G.ports i k y) :
+  Wiring.Summary.merge G.edge (G.span i j) (G.span j k) (G.ports i j) (G.ports j k) x y ↔
+    Wiring.Walk G.edge (G.span i k) x y
+'Wiring.Summary.Graph.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Summary.Graph.joined {X : Type} (G : Wiring.Summary.Graph X) {i j k : Int} (a : i ≤ j) (b : j ≤ k) {n m d : Nat}
+  (p : G.SealedCount i j n) (q : G.SealedCount j k m) (t : G.New i j k d) : G.SealedCount i k (n + m + d)
+'Wiring.Summary.Graph.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Summary.Graph.associative {X : Type} (G : Wiring.Summary.Graph X) {i j k l : Int} (a : i ≤ j) (b : j ≤ k)
+  (c : k ≤ l) {n m r d u v w : Nat} (p : G.SealedCount i j n) (q : G.SealedCount j k m) (s : G.SealedCount k l r)
+  (left : G.New i j k d) (right : G.New j k l u) (lastL : G.New i k l v) (lastR : G.New i j l w) :
+  n + m + d + r + v = n + (m + r + u) + w ∧
+    ∀ (x y : X),
+      G.ports i l x →
+        G.ports i l y →
+          (Wiring.Summary.merge G.edge (G.span i k) (G.span k l) (G.ports i k) (G.ports k l) x y ↔
+            Wiring.Summary.merge G.edge (G.span i j) (G.span j l) (G.ports i j) (G.ports j l) x y)
+'Wiring.Summary.Graph.associative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Summary.Graph.count_root {X : Type} (G : Wiring.Summary.Graph X) {i j : Int} (a : i ≤ j) {n m : Nat}
+  (p : G.SealedCount i j n) (q : Wiring.Count (G.ports i j) (Wiring.Walk G.edge (G.span i j)) m) :
+  Wiring.Count (G.span i j) (Wiring.Walk G.edge (G.span i j)) (n + m)
+'Wiring.Summary.Graph.count_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Phase.period (w h y u : Int) (p : 0 < h) :
+  Wiring.Phase.cut w h (y + 2 * u * h) = Wiring.Phase.cut w h y - 2 * u ∧
+    Wiring.Phase.cut w h (y + 2 * u * h) % 2 = Wiring.Phase.cut w h y % 2
+'Wiring.Phase.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Phase.grid_threshold (F : Rank.Format) (n : Nat) (i z y : Int) (target : 2 ^ n ∣ z)
+  (large : 4 * (↑(Rank.B F) * 2 ^ n) ≤ z ∨ z ≤ -4 * (↑(Rank.B F) * 2 ^ n))
+  (drift : -2 * (↑(Rank.B F) * 2 ^ n) ≤ y ∧ y ≤ 2 * (↑(Rank.B F) * 2 ^ n)) (event : Rank.wall F 1 i = y + z) : 2 ^ n ∣ y
+'Wiring.Phase.grid_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Phase.DAG.grid_split {α : Type} {S : List α → Prop} {L : List α} {h : Int} (y : Nat → Int)
+  (inc : ∀ (i j : Nat), i ≤ j → j ≤ L.length → y i ≤ y j) (pos : 0 < h) (small : y L.length - y 0 < 16 * h)
+  (frozen :
+    ∀ (i n : Nat),
+      i + n ≤ L.length →
+        (∀ (d : Int), h ∣ d → (y i < d ↔ y (i + n) < d) ∧ (y i = d ↔ y (i + n) = d)) →
+          S (List.take n (List.drop i L))) :
+  Wiring.Phase.DAG.Short S L
+'Wiring.Phase.DAG.grid_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Phase.DAG.next_period {α : Type} {L : List α} {k d p : Nat} (l : L.length < 2 ^ k) (b : 0 < p)
+  (h : 2 * p ≤ L.length → Wiring.Phase.DAG.Period p L)
+  (cut :
+    ∀ (i n : Nat),
+      i + n ≤ L.length →
+        n < 2 * p → Wiring.Phase.DAG.Short (Wiring.Phase.DAG.Levels k d) (List.take n (List.drop i L))) :
+  Wiring.Phase.DAG.Levels k (d + 1) L
+'Wiring.Phase.DAG.next_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Phase.DAG.compress {α : Type} {k d : Nat} {B : Wiring.Phase.DAG.Blocks α}
+  (a : Wiring.Phase.DAG.SplitAt (Wiring.Phase.DAG.Levels k d) B) :
+  Wiring.Phase.DAG.Fits (Wiring.Phase.DAG.stitch B)
+    (min (2 * (Wiring.Phase.DAG.stitch B).length) (List.length B * (2 * (2 * k + 281) * 70 ^ d + 4)))
+'Wiring.Phase.DAG.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Phase.DAG.logarithmic {α β : Type} {d : Nat} {B : Wiring.Phase.DAG.Blocks α}
+  (a : Wiring.Phase.DAG.SplitAt (Wiring.Phase.DAG.Levels ((Wiring.Phase.DAG.stitch B).length.log2 + 1) d) B)
+  (value : List α → β) (op : β → β → β) (append : ∀ (s t : List α), value (s ++ t) = op (value s) (value t)) :
+  have H := (Wiring.Phase.DAG.stitch B).length;
+  ∃ P,
+    P.trace = Wiring.Phase.DAG.stitch B ∧
+      P.cost ≤ min (2 * H) (List.length B * (2 * (2 * (H.log2 + 1) + 281) * 70 ^ d + 4)) ∧
+        Wiring.Phase.DAG.Plan.run (value []) (fun a => value [a]) op P = value (Wiring.Phase.DAG.stitch B)
+'Wiring.Phase.DAG.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Template.guards_count (f : Wiring.Rows.Spec) : (Wiring.Rows.Template.guards f).length = 2 * f.r
+'Wiring.Rows.Template.guards_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Template.model_size (f : Wiring.Rows.Spec) :
+  Wiring.Rows.Template.high f 0 - Wiring.Rows.Template.low f 0 + 1 = 8 * 2 ^ f.r ∧
+    Wiring.Rows.Template.valZ f (Wiring.Rows.Template.high f 0) =
+      (Wiring.Rows.ticks f + (8 * ↑(Wiring.Rows.N f) - 1)) * Wiring.Rows.unit f
+'Wiring.Rows.Template.model_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Template.tile_union {f : Wiring.Rows.Spec} {M : Int → Prop} {K : Type} [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] {d : K} (hd : 0 < d)
+  (a : ∀ (k : Int), M k → Wiring.Rows.Anch f k) :
+  Wiring.Rows.Template.clipped f d M = (Wiring.Rows.Template.tiles f d).Region (Wiring.Rows.Template.accepted f M)
+'Wiring.Rows.Template.tile_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Template.exposed_iff {f : Wiring.Rows.Spec} {i j : Nat} {M : Int → Prop} {K : Type} [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K] [Lean.Grind.OrderedRing K]
+  (complete : RN.CompleteD K) (a : j < Wiring.Rows.N f) (b : i < f.r) (m : M (Wiring.Rows.liveK j))
+  (near : ∀ (k : Int), M k → Wiring.Next (Wiring.Rows.liveK j) k) (σ : Bool) :
+  Wiring.Rows.Template.exposed K f M σ i ↔ Wiring.Rows.gray j i = false
+'Wiring.Rows.Template.exposed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Template.physical_lower {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (σ : Bool) {C : Type}
+  (f : Wiring.Rows.Spec) (mask : Nat → Int → Prop)
+  (has : ∀ (j : Nat), j < Wiring.Rows.N f → mask j (Wiring.Rows.liveK j))
+  (short : ∀ (j : Nat), j < Wiring.Rows.N f → ∀ (k : Int), mask j k → Wiring.Next (Wiring.Rows.liveK j) k)
+  (library : List C) (useLeaf : Nat → C) (read : C → Nat → Prop)
+  (use : ∀ (j : Nat), j < Wiring.Rows.N f → useLeaf j ∈ library)
+  (view :
+    ∀ (j : Nat),
+      j < Wiring.Rows.N f →
+        ∀ (i : Nat), i < f.r → (read (useLeaf j) i ↔ Wiring.Rows.Template.exposed K f (mask j) σ i)) :
+  2 ^ f.r ≤ library.length
+'Wiring.Rows.Template.physical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.read_cell {f : Wiring.Rows.Spec} {j : Nat} (a : j < Wiring.Rows.N f) (t : Wiring.Rows.Mark)
+  (s : t.bit < f.r) (x : Int) :
+  Wiring.Rows.Hit f (Wiring.Rows.liveK j) x (Wiring.Rows.mark f t) ↔
+    Wiring.Rows.active (Wiring.Rows.gray j) t = true ∧ x = Wiring.Rows.loc f (Wiring.Rows.liveK j) t
+'Wiring.Rows.read_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.apart {f : Wiring.Rows.Spec} {k : Int} (a : Wiring.Rows.Anch f k) {t u : Wiring.Rows.Mark}
+  (ht : t.bit < f.r) (hu : u.bit < f.r) (lt : t.bit < u.bit) : Wiring.Rows.loc f k u + 2 ≤ Wiring.Rows.loc f k t
+'Wiring.Rows.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.gray_perm (r : Nat) : (List.map Wiring.Rows.gray (List.range (2 ^ r))).Perm (Wiring.Rows.cube r)
+'Wiring.Rows.gray_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.segment_exists {f : Wiring.Rows.Spec} {i j c v : Nat} (a : j < Wiring.Rows.N f) (b : c < f.m) (d : i < f.d)
+  (u : v ≤ (Wiring.Rows.holes f j c i).length) :
+  ∃ p, Wiring.Rows.Line f j c i p ∧ Wiring.Rows.before (Wiring.Rows.holes f j c i) p.x = v
+'Wiring.Rows.segment_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.parallel_slice {f : Wiring.Rows.Spec} {w : Nat} (a : Wiring.Rows.Parallel f w) (j : Nat) :
+  Wiring.Rows.remaining f.b (Wiring.Rows.failures f j) + Wiring.Rows.trapped f j =
+    Wiring.Rows.pieces f (Wiring.Rows.gray j)
+'Wiring.Rows.parallel_slice' depends on axioms: [propext, Quot.sound]
+Wiring.Rows.parallel_geometry {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] {f : Wiring.Rows.Spec} {w : Nat} (complete : RN.CompleteD F) (a : Wiring.Rows.Parallel f w)
+  (σ : Bool) :
+  Wiring.Rows.Answer F f σ (Wiring.Rows.total (Wiring.Rows.N f) fun j => Wiring.Rows.pieces f (Wiring.Rows.gray j))
+'Wiring.Rows.parallel_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.width_one {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] {f : Wiring.Rows.Spec} {w : Nat} (complete : RN.CompleteD F) (a : Wiring.Rows.Parallel f w)
+  (h : w ≤ 1) (σ : Bool) : Wiring.Rows.Answer F f σ (Wiring.Rows.easyParallel f)
+'Wiring.Rows.width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.parallel_witnesses {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] {f : Wiring.Rows.Spec} {w : Nat} (complete : RN.CompleteD F) (a : Wiring.Rows.Parallel f w)
+  (σ : Bool) :
+  Wiring.Rows.Answer F f σ
+    (Wiring.Rows.total (2 ^ f.r) fun j => Wiring.Rows.total (2 + f.d * w) fun i => (Wiring.Rows.accepts f j i).toNat)
+'Wiring.Rows.parallel_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Branch.parallel_verifier {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
+  [Lean.Grind.Field F] [Lean.Grind.OrderedRing F] (complete : RN.CompleteD F) {f : Wiring.Rows.Spec} {w : Nat}
+  (h : Wiring.Rows.Parallel f w) (σ : Bool) :
+  Wiring.Rows.Answer F f σ (Wiring.Rows.Branch.ways (Wiring.Rows.Branch.parallel f)) ∧
+    Wiring.Rows.Branch.depth (Wiring.Rows.Branch.parallel f) ≤ f.r + f.d * w + f.d + 2 * w + 2
+'Wiring.Rows.Branch.parallel_verifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.monotone_query {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] (complete : RN.CompleteD F) (A : Wiring.Rows.Mono) (σ : Bool) :
+  Wiring.Rows.Answer F A.rows σ (A.offset + A.K) ∧ ∀ (n : Nat), Wiring.Rows.Answer F A.rows σ n → n - A.offset = A.K
+'Wiring.Rows.monotone_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.flank {f : Wiring.Rows.Spec} {j : Nat} {k z : Int} {t : Bool} (h : Wiring.Next (Wiring.Rows.liveK j) k)
+  (v : Wiring.Rows.foot f t k z) : if t = true then Wiring.Rows.J f ≤ z + ↑j else z + ↑j ≤ 0
+'Wiring.Rows.flank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.tower_path {f : Wiring.Rows.Spec} {t : Bool} {p : Wiring.Site} (h : Wiring.Rows.Tower f t p) :
+  Wiring.Rows.Path f p (Wiring.Rows.probe f t)
+'Wiring.Rows.tower_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.end_path {f : Wiring.Rows.Spec} {j : Nat} {t : Bool} (a : j < Wiring.Rows.N f)
+  (e : Wiring.Rows.enabled f t) :
+  Wiring.Rows.Path f (Wiring.Rows.dot f j (Wiring.Rows.endV f t)) (Wiring.Rows.probe f t)
+'Wiring.Rows.end_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.contact {f : Wiring.Rows.Spec} {p q : Wiring.Site} {u v : Wiring.Rows.Code} (h : Wiring.Touch p q)
+  (l : Wiring.Rows.Paint f p u) (r : Wiring.Rows.Paint f q v) : u = v
+'Wiring.Rows.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.faithful (f : Wiring.Rows.Spec) : Wiring.Rows.Faithful f (Wiring.Rows.words f)
+'Wiring.Rows.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.CNF.mask_offset (A : Wiring.Rows.CNF) : Wiring.Rows.weight A.r A.failed = A.offset
+'Wiring.Rows.CNF.mask_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.CNF.serial_geometry {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
+  [Lean.Grind.Field F] [Lean.Grind.OrderedRing F] (A : Wiring.Rows.CNF) (complete : RN.CompleteD F) (σ : Bool)
+  (b p : Nat) (e : b ≤ 2) (l : A.r + 10 ≤ p) (h : 128 * (6 * A.m) ≤ 2 ^ p) :
+  Wiring.Rows.Answer F (A.serial b e p l h) σ (Wiring.Rows.CNF.num b (2 ^ A.r) A.offset A.K)
+'Wiring.Rows.CNF.serial_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.CNF.serial_probe {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] (A : Wiring.Rows.CNF) (complete : RN.CompleteD F) (σ : Bool) :
+  have f := A.chain 2 ⋯;
+  RN.ArcD (Wiring.Rows.region F f (Wiring.Rows.words f) σ) (Wiring.Rows.point F f false) (Wiring.Rows.point F f true) ↔
+    0 < A.K
+'Wiring.Rows.CNF.serial_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Branch.models_ok (A : Wiring.Rows.CNF) :
+  Wiring.Rows.Branch.ways (Wiring.Rows.Branch.models A) = A.K ∧
+    Wiring.Rows.Branch.depth (Wiring.Rows.Branch.models A) ≤ A.r + 3 * A.m
+'Wiring.Rows.Branch.models_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.CNF.single_query {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] {n : Nat} {σ : Bool} (A : Wiring.Rows.CNF) (complete : RN.CompleteD F)
+  (a : Wiring.Rows.Answer F A.query σ n) : A.recover n = A.K
+'Wiring.Rows.CNF.single_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Circuit.parsimonious {r n : Nat} (N : Wiring.Rows.Circuit.Net r n) (o : Fin n) :
+  (Wiring.Rows.Circuit.formula N o).K = Wiring.Rows.Circuit.accepted N o
+'Wiring.Rows.Circuit.parsimonious' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Circuit.circuit_query {r n : Nat} {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
+  [Lean.Grind.Field F] [Lean.Grind.OrderedRing F] (complete : RN.CompleteD F) (N : Wiring.Rows.Circuit.Net r n)
+  (o : Fin n) (σ : Bool) (k : Nat) (a : Wiring.Rows.Answer F (Wiring.Rows.Circuit.formula N o).query σ k) :
+  (Wiring.Rows.Circuit.formula N o).recover k = Wiring.Rows.Circuit.accepted N o
+'Wiring.Rows.Circuit.circuit_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.CNF.characteristic {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] {n : Nat} {σ : Bool} (A : Wiring.Rows.CNF) (complete : RN.CompleteD F)
+  (a : Wiring.Rows.Answer F (A.chain 2 ⋯) σ n) : 2 + ↑A.offset + ↑A.K - (↑(2 ^ A.r) + ↑n) = ↑(decide (0 < A.K)).toNat
+'Wiring.Rows.CNF.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.spp_barrier {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] (complete : RN.CompleteD F) {X : Type} (σ : Bool) (sharp : (X → Nat) → Prop)
+  (plus : ∀ (u v : X → Nat), sharp u → sharp v → sharp fun x => u x + v x) (L : X → Prop) (R : X → Wiring.Rows.CNF)
+  (reduces : ∀ (x : X), L x ↔ 0 < (R x).K) (sat : sharp fun x => (R x).K) (off : sharp fun x => 2 + (R x).offset)
+  (size : sharp fun x => 2 ^ (R x).r) (counter : X → Nat)
+  (correct : ∀ (x : X), Wiring.Rows.Answer F ((R x).chain 2 ⋯) σ (counter x)) (member : sharp counter) :
+  Wiring.Rows.SmallGap sharp L
+'Wiring.Rows.spp_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Rows.Branch.circuit_gap {F : Type} [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.Field F]
+  [Lean.Grind.OrderedRing F] (complete : RN.CompleteD F) {r n : Nat} (N : Wiring.Rows.Circuit.Net r n) (o : Fin n)
+  (σ : Bool) (counter : Wiring.Rows.Branch.Tree)
+  (correct : Wiring.Rows.Answer F ((Wiring.Rows.Circuit.formula N o).chain 2 ⋯) σ (Wiring.Rows.Branch.ways counter)) :
+  have A := Wiring.Rows.Circuit.formula N o;
+  Wiring.Rows.Branch.ways (Wiring.Rows.Branch.positive A) =
+      Wiring.Rows.Branch.ways (Wiring.Rows.Branch.negative A counter) +
+        (decide (0 < Wiring.Rows.Circuit.accepted N o)).toNat ∧
+    Wiring.Rows.Branch.depth (Wiring.Rows.Branch.positive A) ≤ 10 * n + 6 ∧
+      Wiring.Rows.Branch.depth (Wiring.Rows.Branch.negative A counter) ≤ max n (Wiring.Rows.Branch.depth counter) + 1
+'Wiring.Rows.Branch.circuit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Frame.station_cell {f : Wiring.Formula} {j : Nat} {k : Int} (a : Wiring.Anchor f k) (v : j ≤ f.n) (x : Int) :
+  Wiring.Frame.Hit f k x (Wiring.Frame.stationOut f j) ↔ x = Wiring.Frame.column f k j ∧ Wiring.Supported j k
+'Wiring.Frame.station_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Frame.row_hit {f : Wiring.Formula} {k z r d : Int} (a : Wiring.Anchor f k) (w : Wiring.Frame.Vertical f z)
+  (g : Wiring.Frame.Shift f d) (l : Wiring.bottom f ≤ r) (h : r ≤ Wiring.H f) :
+  Wiring.Frame.Hit f k (Wiring.Frame.zInput f z) (Wiring.Frame.zOut f (r + d)) ↔
+    Wiring.Live k ∧ z - d + Wiring.phase k = r
+'Wiring.Frame.row_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Frame.words_exact {d : Int} (f : Wiring.Formula) (plus : Bool) (g : Wiring.Frame.Shift f d) (p : Wiring.Site) :
+  Wiring.Frame.Allowed f (Wiring.Frame.words f plus d) p ↔ Wiring.Frame.Target f plus (Wiring.translate (-d) p)
+'Wiring.Frame.words_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pillar.odd_filter_iff (i : Nat) (j : Int) :
+  have D := Pillar.scale i;
+  have k := 4 * j + 2;
+  (∀ (a : Int), D / 2 < Pillar.mag (k - a * (2 * D))) ↔ ∃ s, Pillar.inBlock i (2 * s + 1) k
+'Pillar.odd_filter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pillar.odd_child_unique_parent (i : Nat) (s k : Int) (h : Pillar.inBlock i (2 * s + 1) k) :
+  have a := (2 * s + 1 + 4) / 8;
+  2 * s + 1 - 8 * a ∈ [-3, -1, 1, 3] ∧ Pillar.inBlock (i + 1) a k ∧ ∀ (a' : Int), a' ≠ a → ¬Pillar.inBlock (i + 1) a' k
+'Pillar.odd_child_unique_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.idx_unique {j : Nat} {a k : Int} (h : Pillar.inBlock j a k) : Wiring.idx j k = a
+'Wiring.idx_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Decoder.matrix {f : Wiring.Formula} {k : Int} {G : Wiring.Geometry f} (d : Wiring.Decoder G)
+  (a : Wiring.Anchor f k) (l : Wiring.Live k) (active : Wiring.Selected (f.n - 1) k) :
+  Wiring.AllCross (G.lay k) (G.holes k) ↔ Wiring.Matrix f (Wiring.bits k)
+'Wiring.Decoder.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.matrix_chain {f : Wiring.Formula} {L : Wiring.Layout f} {D : Wiring.Stops} {R : Wiring.Post → Wiring.Post → Prop}
+  (h : Wiring.PostPaths L D R) (start : Wiring.Through L D Wiring.Bridge.bottom)
+  (finish : Wiring.Through L D Wiring.Bridge.top) (cross : Wiring.AllCross L D) :
+  R (Wiring.Post.station 0 Wiring.Port.low) (Wiring.Post.station 0 Wiring.Port.high)
+'Wiring.matrix_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.no_shortcuts {f : Wiring.Formula} {G : Wiring.Geometry f} {p q : Wiring.Site} (a : Wiring.Occupied G p)
+  (b : Wiring.Occupied G q) (h : Wiring.Touch p q) : Wiring.Walk Wiring.Facet (Wiring.Occupied G) p q
+'Wiring.no_shortcuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.filled_no_shortcuts {f : Wiring.Formula} {G : Wiring.Geometry f} {p q : Wiring.Site} (a : Wiring.Filled G p)
+  (b : Wiring.Filled G q) (h : Wiring.Touch p q) : Wiring.Walk Wiring.Facet (Wiring.Filled G) p q
+'Wiring.filled_no_shortcuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.union_no_shortcuts {f : Wiring.Formula} {G : Wiring.Geometry f} {p q : Wiring.Site} (a : Wiring.Doubled G p)
+  (b : Wiring.Doubled G q) (h : Wiring.Touch p q) : Wiring.Walk Wiring.Facet (Wiring.Doubled G) p q
+'Wiring.union_no_shortcuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Frame.physical_truth {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {δ e : K} (complete : RN.CompleteD K) (d : 0 < δ) (he : 0 ≤ e) (h : 2 * e < δ)
+  (f : Wiring.Formula) (σ : Bool) :
+  RN.ArcD (Margin.Erode (Wiring.Frame.Physical f δ (Wiring.Frame.words f false 0)) σ e)
+      (Wiring.Frame.probePoint f δ (Wiring.Frame.start f)) (Wiring.Frame.probePoint f δ (Wiring.Frame.stop f)) ↔
+    Wiring.Truth f
+'Wiring.Frame.physical_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.CountingQueries.stream_queries {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (E : K) :
+  ∃ z,
+    ∀ (s : Unified.Rails.Endpoint.Bits.Stream) (σ : Bool) (e : K),
+      0 ≤ e →
+        e ≤ E →
+          (Unified.Rails.CountingQueries.reachable s z σ e ↔ Unified.Rails.Endpoint.Q.AcceptTree s) ∧
+            (∃ n, Unified.Rails.CountingQueries.counted s z σ e n) ∧
+              ∀ (n : Nat),
+                Unified.Rails.CountingQueries.counted s z σ e n →
+                  (Unified.Rails.Endpoint.Q.AcceptTree s ↔ n % 2 = 0) ∧
+                    (¬Unified.Rails.Endpoint.Q.AcceptTree s ↔ n % 2 = 1)
+Wiring.Frame.physical_counts {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {δ : K} (complete : RN.CompleteD K) (d : 0 < δ) (f : Wiring.Formula) :
+  ∃ c b,
+    (Wiring.Truth f ∧ c = b ∨ ¬Wiring.Truth f ∧ c = b + 1) ∧
+      ∀ (σ : Bool) (e : K),
+        0 ≤ e →
+          2 * e < δ →
+            Wiring.Frame.PhysicalCount f δ (Wiring.Frame.words f false 0) σ e c ∧
+              Wiring.Frame.PhysicalCount f δ (Wiring.Frame.words f true 0) σ e b ∧
+                Wiring.Frame.PhysicalCount f δ (Wiring.Frame.parallelCopy f) σ e (c + b)
+'Wiring.Frame.physical_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Frame.physical_difference {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] {f : Wiring.Formula} {δ e : K} {σ : Bool} (complete : RN.CompleteD K)
+  (d : 0 < δ) (he : 0 ≤ e) (h : 2 * e < δ) {c b : Nat}
+  (u : Wiring.Frame.PhysicalCount f δ (Wiring.Frame.words f false 0) σ e c)
+  (v : Wiring.Frame.PhysicalCount f δ (Wiring.Frame.words f true 0) σ e b) :
+  (Wiring.Truth f ↔ c = b) ∧ (¬Wiring.Truth f ↔ c = b + 1)
+'Wiring.Frame.physical_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wiring.Frame.physical_parity {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {f : Wiring.Formula} {δ e : K} {σ : Bool} (complete : RN.CompleteD K) (d : 0 < δ)
+  (he : 0 ≤ e) (h : 2 * e < δ) {n : Nat} (c : Wiring.Frame.PhysicalCount f δ (Wiring.Frame.parallelCopy f) σ e n) :
+  (Wiring.Truth f ↔ n % 2 = 0) ∧ (¬Wiring.Truth f ↔ n % 2 = 1)
+'Wiring.Frame.physical_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Quotients.count_spec {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {d : Nat} {S : RN.VecD K d → Prop} {V : RN.CutsD Rat d} {f : RN.VecD Rat d → Bool}
+  {u : Rat} {n : Nat} (complete : RN.CompleteD K) (g : RN.OnGrid (RN.embedCutsD V) S) (h : RN.RealizesD f S)
+  (m : Unified.Quotients.Mode) (ne : 0 ≤ u) :
+  Margin.Components (m.track S (RN.ratLineD u)) n ↔ (Unified.Quotients.representatives V f m u).length = n
+Unified.Rails.CountingQueries.bit_reconstruction {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (E : K) :
+  ∃ z,
+    ∀ (σ : Bool) (e : K),
+      0 ≤ e →
+        e ≤ E →
+          ∀ (L : List Unified.Rails.Endpoint.Bits.Stream) (value : Nat),
+            value < 2 ^ L.length →
+              (∀ (i : Nat) (h : i < L.length), Unified.Rails.Endpoint.Q.AcceptTree L[i] ↔ value / 2 ^ i % 2 = 0) →
+                (∃ ns, Unified.Rails.CountingQueries.Responses z σ e L ns) ∧
+                  ∀ (ns : List Nat),
+                    Unified.Rails.CountingQueries.Responses z σ e L ns →
+                      ns.length = L.length ∧ Unified.Rails.CountingQueries.readCounts ns = value
+Margin.Products.thick_products {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {d : Nat} {e : K} {X : Type} {A : X → Prop} {E : X → X → Prop} {C : Margin.Products X K d}
+  (complete : RN.CompleteD K) (g : C.Regular A) (edges : C.Facets A E) (old : C.Chains A E) (finite : Wiring.FiniteOn A)
+  (he : 0 ≤ e) (h : C.Thick A e) :
+  ∃ n,
+    Margin.Components (C.Region A) n ∧
+      Margin.Components (Margin.Erode (C.Region A) false e) n ∧ Margin.Components (Margin.Erode (C.Region A) true e) n
+'Margin.Products.thick_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+Margin.Products.probe_decision {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {d : Nat} {x y : RN.VecD K d} {e : K} {X : Type} {A : X → Prop} {E : X → X → Prop}
+  {p q : X} {C : Margin.Products X K d} (complete : RN.CompleteD K) (g : C.Regular A) (edges : C.Facets A E)
+  (old : C.Chains A E) (he : 0 ≤ e) (h : C.Thick A e) (a : A p) (b : A q) (v : C.Room p x e) (w : C.Room q y e)
+  (σ : Bool) : RN.ArcD (Margin.Erode (C.Region A) σ e) x y ↔ RN.ArcD (C.Region A) x y
+'Margin.Products.probe_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Margin.sharp_width {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {e : K} (he : 0 < e) :
+  Margin.Components (Margin.Erode ((Margin.single e).Region Margin.full) false e) 1 ∧
+    Margin.Components (Margin.Erode ((Margin.single e).Region Margin.full) true e) 0
+'Margin.sharp_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.exact_closed {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {f : Wiring.Formula} {t : Nat} {e : K} (complete : RN.CompleteD K) (n : 0 ≤ e) :
+  RN.ArcD (RN.SafeMargin (Wiring.Frame.ShiftedPhysical f K t (Wiring.Frame.words f false 0)) e)
+      (Wiring.Frame.ShiftedProbe f K t (Wiring.Frame.start f)) (Wiring.Frame.ShiftedProbe f K t (Wiring.Frame.stop f)) ↔
+    Wiring.Truth f ∧ e ≤ Unified.Rails.step K f t
+'Unified.Rails.exact_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.exact_strict {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {f : Wiring.Formula} {t : Nat} {e : K} (complete : RN.CompleteD K) (n : 0 ≤ e) :
+  RN.ArcD (RN.SafeMargin (RN.InteriorD (Wiring.Frame.ShiftedPhysical f K t (Wiring.Frame.words f false 0))) e)
+      (Wiring.Frame.ShiftedProbe f K t (Wiring.Frame.start f)) (Wiring.Frame.ShiftedProbe f K t (Wiring.Frame.stop f)) ↔
+    Wiring.Truth f ∧ e < Unified.Rails.step K f t
+'Unified.Rails.exact_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.exact_answer {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (f : Wiring.Formula) (t : Nat) :
+  Unified.Rails.solve f t =
+    if Wiring.evaluate f = true then some (2 ^ t / 2 ^ (Wiring.Frame.prec f + 1), true) else none
+'Unified.Rails.exact_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.broad_counts {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (f : Wiring.Formula) :
+  ∃ c b,
+    (Wiring.Truth f ∧ c = b ∨ ¬Wiring.Truth f ∧ c = b + 1) ∧
+      ∀ (t : Nat) (σ : Bool) (e : K),
+        0 ≤ e →
+          2 * e < Unified.Rails.step K f t →
+            Margin.Components (Margin.Erode (Wiring.Frame.ShiftedPhysical f K t (Wiring.Frame.words f false 0)) σ e) c ∧
+              Margin.Components (Margin.Erode (Wiring.Frame.ShiftedPhysical f K t (Wiring.Frame.words f true 0)) σ e)
+                  b ∧
+                Margin.Components (Margin.Erode (Wiring.Frame.ShiftedPhysical f K t (Wiring.Frame.parallelCopy f)) σ e)
+                  (c + b)
+'Unified.Rails.broad_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.uniform_window {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (E : K) :
+  ∃ z,
+    ∀ (f : Wiring.Formula),
+      Wiring.Frame.prec f + 1 + z ≤ 35 * f.n + 16 * f.m + 175 + z ∧
+        Wiring.Frame.prec f + 1 + z + Wiring.Frame.baseExp f = Wiring.Frame.denomExp f + z ∧
+          ∀ (e : K),
+            0 ≤ e →
+              e ≤ E →
+                Wiring.Frame.Result f (Wiring.Frame.prec f + 1 + z) e ∧
+                  (RN.reportsD (Unified.Rails.solve f (Wiring.Frame.prec f + 1 + z)) e ↔ Wiring.Truth f)
+'Unified.Rails.uniform_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrossPaper.gap_iff {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {d : Nat} {S : RN.VecD K d → Prop} {p q : RN.VecD K d} {W : RN.CutsD K d}
+  {o : Option (Rat × Bool)} {r : K} (complete : RN.CompleteD K) (grid : RN.OnGrid W S) (spec : RN.AnswerSpecD S p q o)
+  (ne : 0 ≤ r) : CrossPaper.Gap S p q r ↔ Unified.Endpoint o r true
+'CrossPaper.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrossPaper.root_gap_iff {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (f : Wiring.Formula) (t : Nat) :
+  CrossPaper.RootGap K f t ↔ Wiring.Truth f
+'CrossPaper.root_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrossPaper.unit_gap {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (f : Wiring.Formula) :
+  have t := Wiring.Frame.prec f + 1;
+  have p := Wiring.Frame.ShiftedProbe f K t (Wiring.Frame.start f);
+  have q := Wiring.Frame.ShiftedProbe f K t (Wiring.Frame.stop f);
+  (RN.ArcD (RN.SafeMargin (CrossPaper.body K f t) 1) p q ↔ Wiring.Truth f) ∧
+    ¬RN.ArcD (RN.SafeMargin (RN.InteriorD (CrossPaper.body K f t)) 1) p q
+'CrossPaper.unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.Endpoint.hardness {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.Field K] [Lean.Grind.OrderedRing K] (complete : RN.CompleteD K) (s : Unified.Rails.Endpoint.Bits.Stream) :
+  (Unified.Rails.Endpoint.Writer.writeTree s).length ≤ Unified.Rails.Endpoint.Q.bound (List.length s) ∧
+    (Unified.Rails.Endpoint.CodeClass K (Unified.Rails.Endpoint.Writer.writeTree s) true ↔
+        Unified.Rails.Endpoint.Q.AcceptTree s) ∧
+      (Unified.Rails.Endpoint.CodeClass K (Unified.Rails.Endpoint.Writer.writeTree s) false ↔
+          ¬Unified.Rails.Endpoint.Q.AcceptTree s) ∧
+        (Unified.Rails.Endpoint.Upper.separate (Unified.Rails.Endpoint.Writer.writeTree s) = true ↔
+            Unified.Rails.Endpoint.Q.AcceptTree s) ∧
+          ∃ I,
+            Unified.Rails.Endpoint.readBits3 (Unified.Rails.Endpoint.Writer.writeTree s) = some I ∧
+              I.Legal ∧
+                Unified.Rails.Endpoint.SupOne I.R ∧
+                  (∀ (r : K), I.R r ↔ 0 ≤ r ∧ (r < 1 ∨ r = 1 ∧ Unified.Rails.Endpoint.Q.AcceptTree s)) ∧
+                    (∀ (b : Bool) (r : K),
+                        0 ≤ r →
+                          (RN.SafeMargin I.body.Region r (RN.embedPointD (if b = true then I.target else I.source)) ↔
+                            r ≤ 1)) ∧
+                      I.body.diagram.solve I.source I.target =
+                        some (1, Unified.Rails.Endpoint.Upper.separate (Unified.Rails.Endpoint.Writer.writeTree s))
+'Unified.Rails.Endpoint.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unified.Rails.Endpoint.upper {K : Type} [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.Field K]
+  [Lean.Grind.OrderedRing K] {s : Unified.Rails.Endpoint.Bits.Stream} {b : Bool} (complete : RN.CompleteD K)
+  (h : Unified.Rails.Endpoint.CodeClass K s b) :
+  Unified.Rails.Endpoint.Upper.separate s = b ∧
+    Unified.Rails.Endpoint.Upper.atTime s (Unified.Rails.Endpoint.Upper.limit (List.length s)) =
+        Unified.Rails.Endpoint.Upper.tape (Unified.Rails.Endpoint.Upper.endState (List.length s) b) ∧
+      (∀ (k : Nat),
+          List.length
+              (Unified.Rails.Endpoint.Upper.atTime s k ++
+                Unified.Rails.Endpoint.Bits.binary.put (Unified.Rails.Endpoint.Upper.limit (List.length s) - k)) ≤
+            3 * Unified.Rails.Endpoint.Upper.totalBudget (List.length s) + 5) ∧
+        ∃ I,
+          Unified.Rails.Endpoint.readBits3 s = some I ∧
+            I.Legal ∧
+              Unified.Rails.Endpoint.SearchBounds s I ∧
+                ∀ (k : Nat),
+                  ∃ a,
+                    Unified.Rails.Endpoint.Upper.untape (Unified.Rails.Endpoint.Upper.atTime s k) = some a ∧
+                      Unified.Rails.Endpoint.Upper.Valid I a.fst ∧
+                        a.snd.fst ≤ Unified.Rails.Endpoint.Upper.span (List.length s) ∧
+                          ∀ (i j : Nat),
+                            a.fst.fst = Unified.Rails.Endpoint.Upper.Job.ask 0 i j →
+                              Unified.Rails.Endpoint.Upper.SmallPoint (List.length s) I i ∧
+                                Unified.Rails.Endpoint.Upper.SmallPoint (List.length s) I j
+'Unified.Rails.Endpoint.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

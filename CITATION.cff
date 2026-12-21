@@ -33,7 +33,7 @@ keywords:
   - formal verification
 references:
   - type: article
-    title: "What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs"
+    title: "What Clearance Determines for Shared-Reference Rounded Addition Guards"
     authors:
       - given-names: "Zhendong"
         family-names: "Zhong"

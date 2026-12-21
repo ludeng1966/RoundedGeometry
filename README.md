@@ -2,10 +2,10 @@
 
 `RoundedGeometry` is the unified, zero-custom-axiom **Lean 4.37.0** formalization and deterministic experimental reproducibility repository accompanying two companion papers on floating-point rounding geometry, critical clearance topology, and connected-component complexity:
 
-1. **Paper 1 (FMSD)** — *What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs*
-   - Characterizes what the boundary-clearance field and multi-radius component counts of a fixed-precision (`binary32`) program determine across closed-cube perturbations: strong deformation retraction onto a single closed core across collision-free regular intervals (Theorem 7, Corollaries 1–2), unlabelled reachability ambiguity across an eight-program `binary32` two-level family at shifted-wall collisions (Theorem 8), exact Bell-number coding capacity $B_n$ and $2^n B_n$ across all radii simultaneously (Theorems 9–10), scene-binding via marked-component parity (Proposition 2, Theorem 11), and kernel-verified path, oblique plane-barrier, eroded-quotient, and mixed-precision origin-rebasing checkers (Theorems 3, 5, 6, 12, and Equation (35)).
+1. **Paper 1 (FMSD)** — *What Clearance Determines for Shared-Reference Rounded Addition Guards*
+   - Characterizes what the boundary-clearance field and multi-radius component counts of fixed-precision (`binary32`) shared-reference rounded addition guards determine across closed-cube perturbations: strong deformation retraction onto a single closed core across collision-free regular intervals (Theorem 7, Corollaries 1–2), clearance-field uniqueness without singleton box clipping (Proposition 1) versus unlabelled reachability ambiguity across an eight-program `binary32` two-level family under midpoint cuts (Theorem 8), exact Bell-number coding capacity $B_n$ and $2^n B_n$ across all radii simultaneously (Theorems 9–10), $O(n)$-witness scene-binding via spanning forests, bipartite cut barriers, and marked-component parity (Proposition 2, Theorem 11), and kernel-verified path, oblique plane-barrier, eroded-quotient, PDAL/USGS/Waymo LiDAR, and mixed-precision origin-rebasing checkers paired with an automatic witness synthesizer (Theorems 3, 5, 6, 12, and Equation (35)).
 2. **Paper 2 (TCS)** — *Counting Components of Rounded Addition Guards in Three Dimensions*
-   - Classifies two-point reachability and connected-component counting for three-dimensional shared-operand rounded addition guards across both the accepted set and its ambient interior, at radius zero and under positive rational $L_\infty$ erosion: polynomial-time phase-compressed dynamic programming under bounded multi-scale interactions versus exponential labelled boundary templates (Section 3, mechanized in `Span*.lean`), `#P` separations on isolated parallel-row slices and two-terminal serial chains together with the $\mathrm{NP} \subseteq \mathrm{SPP}$ barrier (Sections 4–5, mechanized in `Rows*.lean`), `PSPACE`-completeness of reachability and count parity alongside `FPSPACE(poly)`-completeness of exact counting via nested quantifier slice blocks (Section 6, mechanized in `RoundedGuards/` and `Unified/CountingQueries.lean`), a sharp $> 2\varepsilon$ cell-width invariance threshold and translated-union parity readout (Theorems 7.1–7.4, mechanized with `Unified/CrossPaper.lean`), and promise-preserving `PSPACE`-completeness of critical attainment at supremum $1$ even when both probes remain strictly safe at $1$ (Theorem 7.5, mechanized in `Unified.Rails.Endpoint`).
+   - Classifies two-point reachability and connected-component counting for three-dimensional shared-operand rounded addition guards across both the accepted set and its ambient interior, at radius zero and under positive rational $L_\infty$ erosion: polynomial-time phase-compressed dynamic programming under bounded multi-scale interactions versus exponential full-list boundary templates (Section 3, mechanized in `Span*.lean`), polynomial-time canonical list decoding, single-query `#P` separations, and $\mathrm{GapP} \iff \mathrm{NP} \subseteq \mathrm{SPP}$ on isolated parallel-row slices and two-terminal serial chains (Sections 4–5, mechanized in `Rows*.lean` and `artifacts/tcs/evidence/Upgrade.lean`), `PSPACE`-completeness of reachability and count parity alongside nonadaptive `FPSPACE(poly)`-completeness of exact counting via nested quantifier slice blocks (Section 6, mechanized in `RoundedGuards/` and `Unified/CountingQueries.lean`), a sharp $> 2\varepsilon$ cell-width invariance threshold and translated-union parity readout (Theorems 7.1–7.4, mechanized with `Unified/CrossPaper.lean`), and both `PromisePSPACE`-completeness of critical attainment and unpromised `PSPACE`-completeness of critical spectra at supremum $1$ even when both probes remain safe at $1$ (Theorem 7.5 and Corollary 7.6, mechanized in `Unified.Rails.Endpoint`, `Upgrade.Spectra`, and `tcs_tm_extension/`).
 
 Canonical shared Lean source revision (covering all **297** core proof modules and **7** CLI adapters, with **1,269** audited declarations in [Audit.lean](Audit.lean)):
 `b52c9d392483a9ff384d5ecefa34a3129778a6c7a3a8dc76df9357a8e3840085`.
@@ -34,8 +34,8 @@ Canonical shared Lean source revision (covering all **297** core proof modules a
 ├── critical_layers/          # Paper 1 CriticalLayers 1.0.0 library (110 modules) + scene/SceneCheck.lean
 ├── tcs_tm_extension/         # Paper 2 multitape TM & Phase-Writer overlay (285 modules, 3,425 declarations, 48 results)
 ├── artifacts/
-│   ├── fmsd/                 # Paper 1 & Supplement (C1–C4, S1–S9) checks, Dear ImGui, LAS/LAZ & Z3 suites
-│   └── tcs/                  # Paper 2 & Supplement (S1–S6) slice scanner, forward block flooding & ablations
+│   ├── fmsd/                 # Paper 1 & Supplement (S1–S16) checks, witness synthesizer, Waymo/LAS/LAZ, ImGui & Z3 suites
+│   └── tcs/                  # Paper 2 & Supplement (S1–S7) slice scanner, forward block flooding, ablations & phase DAG bench
 ├── release/                  # Templates for exporting standalone FMSD, TCS, or Endpoint Lean archives
 ├── docs/zh/                  # Archived Chinese mathematical notes and Chinese overview
 ├── verify.py / .cmd / .sh    # Integrity check, clean Lake build, dual fresh kernel replay & axiom audit
@@ -75,12 +75,12 @@ python -B artifacts/fmsd/check.py --integrity
 python -B artifacts/tcs/check.py --integrity
 python -B tcs_tm_extension/verify_extension.py --integrity
 
-# Reproduce Paper 2 (TCS) geometric scans, Theorem 7.5 sandwich checks, and Supplement S1–S6
+# Reproduce Paper 2 (TCS) geometric scans, Theorem 7.5 sandwich checks, and Supplement S1–S7
 python -B artifacts/tcs/check.py
 python -B artifacts/tcs/check.py --experiments
 # Add --full to rescan all 75 3D QBF instances from scratch
 
-# Reproduce Paper 1 (FMSD) critical-layer readbacks, certificate controls, and Supplement C1–C4 / S1–S9
+# Reproduce Paper 1 (FMSD) critical-layer readbacks, witness synthesis, Waymo two-scan checks, and Supplement S1–S16
 python -B artifacts/fmsd/check.py
 python -B artifacts/fmsd/check.py --critical
 ```
@@ -99,8 +99,9 @@ python -B bridge/verify.py
 python -B artifacts/fmsd/check.py --layers
 python -B artifacts/fmsd/check.py --scene
 
-# 4. Paper 2 Lean-to-Python 202,440-endpoint QBF check, 40,384-endpoint row/serial check & Theorem 7.5 check
+# 4. Paper 2 Lean-to-Python 202,440-endpoint QBF check, 40,384-endpoint row/serial check, Theorem 7.5 & R4.9 Upgrade.lean (33 theorems)
 python -B artifacts/tcs/check.py --lean
+python -B artifacts/tcs/check.py --upgrade
 
 # 5. Paper 2 multitape TM & Phase-Writer overlay (285 modules, 3,425 declarations, 48 focused results + dual --fresh replays)
 python -B tcs_tm_extension/verify_extension.py
@@ -119,7 +120,7 @@ python -B export.py --paper FMSD TCS Endpoint --out ../exported_bundles
 ## Trusted Computing Base & Scope Boundaries
 
 - **Real Geometry Hypothesis**: Continuous topological statements quantify explicitly over linearly ordered fields satisfying the least-upper-bound property (`RN.CompleteD K`), without axiomatizing floating-point rounding, wire incidences, or cellular homology.
-- **Axiom Gate**: Every audited theorem in `Audit.lean` (1,269, including the 13 `CrossPaper` bridge declarations), `critical_layers/CriticalLayers/Audit.lean` (1,899), `critical_layers/scene/Audit.lean`, and `tcs_tm_extension/ExtensionIndex.lean` (3,425 declarations / 2,075 theorems, including all 48 principal results in `tcs_tm_extension/ResultAudit.lean`) is checked to depend exclusively on subsets of Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with both `leanchecker --fresh` and `leanchecker-paranoid --fresh` replaying the full root environment closures from scratch.
+- **Axiom Gate**: Every audited theorem in `Audit.lean` (1,269, including the 13 `CrossPaper` bridge declarations), `critical_layers/CriticalLayers/Audit.lean` (1,899), `critical_layers/scene/Audit.lean` (8), `artifacts/tcs/evidence/UpgradeAudit.lean` (33), and `tcs_tm_extension/ExtensionIndex.lean` (3,425 declarations / 2,075 theorems, including all 48 principal results in `tcs_tm_extension/ResultAudit.lean`) is checked to depend exclusively on subsets of Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with both `leanchecker --fresh` and `leanchecker-paranoid --fresh` replaying the full root environment closures from scratch.
 - **Formal vs. Paper Boundaries**: In Paper 2, Lean formalizes the Section 3 seam algebra, phase recurrence, compressed evaluation DAGs, and two-track exponential boundary-template lower bounds (`Span*.lean`); the Section 4–5 parallel-row and serial-chain physical component counts, monotone 2-CNF / parsimonious NAND-circuit single-query reductions, accepting-tree witness depth bounds, and parametric `NP ⊆ SPP` gap construction (`Rows*.lean`); and the Section 6–7 3D QBF reductions, bitwise counting-query reconstruction (`Unified/CountingQueries.lean`), sharp cell-width threshold, exact probe spectra, de Bruijn QBF normalization, rule-writer transition counts, and bounded-countdown search state widths. In addition, the `tcs_tm_extension/` overlay (285 modules, 3,425 declarations, 2,075 theorems) mechanizes standard multitape Turing-machine bounds (including autonomous halting counterparts) for Theorem 3.2 (raw-bitstring periodicity-certificate extraction, $V \cdot \mathrm{poly}(s)$ DAG writer, and polynomial-time candidate verifier), Section 5 two-pillar serial chains (full-string single-`#P`-query metric completeness and `GapP ⇔ NP ⊆ SPP`), and Section 7 unpromised full-string `PSPACE`-completeness with arbitrary real radii. Explicit multitape control tables for parallel-row Theorem 4.3 and general-list `FPSPACE(poly)` (Theorem 1.1) remain paper arguments built on the baseline Lean reductions. Compiler toolchains, OS I/O, and external C++17 / Python / Z3 drivers lie outside the Lean kernel TCB.
 
 ---

@@ -29,7 +29,7 @@ for r,label in enumerate(labels,1):
                 sum(t['boxes'] for t in tests),sum(t['bricks'] for t in tests)])
 sums=list(map(sum,zip(*(r[2:] for r in rows))))
 assert sums==[134,6,536,67880,302304]
-save('flood',rows+[['','All',*sums]])
+save('flood',rows+[['','Total',*sums]])
 A=read('wiring')
 assert sum(a['instances'] for a in A['totals'].values())==496 and A['boxes']==35562464
 Q=A['records']

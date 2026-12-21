@@ -1,9 +1,9 @@
 # CriticalLayers 1.0.0 & Named-Scene Comparator (`SceneCheck`)
 
-This directory hosts the pinned **Lean 4.37.0** formalization of Theorems 7–11 and Proposition 1 for Paper 1 (*What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs*, FMSD):
+This directory hosts the pinned **Lean 4.37.0** formalization of Theorems 7–11, mixed-precision dyadic voxel binning, and Proposition 1 for Paper 1 (*What Clearance Determines for Shared-Reference Rounded Addition Guards*, FMSD):
 
 - [`CriticalLayers/`](CriticalLayers/) — Pinned `CriticalLayers 1.0.0` library (**110** modules, **1,899** zero-custom-axiom `#print axioms` checks in [`CriticalLayers/Audit.lean`](CriticalLayers/Audit.lean), plus expanded standalone specifications in [`CriticalLayers/Review.lean`](CriticalLayers/Review.lean)). Its internal SHA-256 manifest ([`CriticalLayers/SHA256SUMS`](CriticalLayers/SHA256SUMS)) is preserved byte-for-byte intact.
-- [`scene/`](scene/) — Named-scene comparator [`scene/SceneCheck.lean`](scene/SceneCheck.lean) and 64-substitution replay harness [`scene/Replay.lean`](scene/Replay.lean) for Theorem 11 and Supplement Table C2.
+- [`scene/`](scene/) — Named-scene comparator [`scene/SceneCheck.lean`](scene/SceneCheck.lean) (**8** audited declarations in [`scene/Audit.lean`](scene/Audit.lean)) and 64-substitution + $O(n)$-witness replay harness [`scene/Replay.lean`](scene/Replay.lean) for Theorem 11, mixed-precision voxel-binning hypotheses, and Supplement Table S2 (archived C2).
 
 ## English Theorem-to-Lean Map (Paper 1, Theorems 7–11 & Proposition 1)
 
@@ -17,7 +17,8 @@ This directory hosts the pinned **Lean 4.37.0** formalization of Theorems 7–11
 | Theorem 8 (Two-level `binary32` family) | [`Roof.simultaneous`](CriticalLayers/CriticalLayers/TwoEvents.lean#L72), [`Readback.two_events`](CriticalLayers/Review.lean#L193) | Common `binary32` format, operating box, pins, distance field, all-radius three-track counts, and ambient coordinate isometry realizing every label partition at $5/2$ and every self-query vector at $3$. |
 | Theorem 9 (Simultaneous all-radius Bell coding) | [`FiltrationCode.Nested.decode`](CriticalLayers/CriticalLayers/NestedPartitions.lean#L92), [`FiltrationCode.Solver.table_exact`](CriticalLayers/CriticalLayers/TableRecovery.lean#L115), [`Readback.simultaneous`](CriticalLayers/Review.lean#L187) | Least-representative folding decoder and matching lower bounds ($B_n$ distinct-pair messages, $2^n B_n$ full messages, and optimal bit widths). |
 | Theorem 10 (Admissible completions of a height matrix) | [`Readback.realization`](CriticalLayers/Review.lean#L256), [`Readback.needed`](CriticalLayers/Review.lean#L273), [`Readback.local_round_trip`](CriticalLayers/Review.lean#L291), [`Profile.completion_count`](CriticalLayers/CriticalLayers/HeightEncode.lean#L98) | Decorated ultrametric characterization on a single $(n+1)$-dimensional grid, closed-form event-factor completion count, and optimal mixed-radix integer codec. |
-| Theorem 11 (Binding a report to a named program) | [`SceneCheck.accept_iff`](scene/SceneCheck.lean#L17), [`SceneCheck.decode_accepted`](scene/SceneCheck.lean#L42) | Entrywise equality with the named program's reference solver table given verified critical heights and critical-level closed-cube observations. |
+| Theorem 11 (Binding a report to a named program with $O(n)$ witnesses) | [`SceneCheck.accept_tree_iff`](scene/SceneCheck.lean#L168), [`SceneCheck.decode_tree_accepted`](scene/SceneCheck.lean#L197), [`SceneCheck.tree_cert_exists`](scene/SceneCheck.lean#L877), [`SceneCheck.accept_iff`](scene/SceneCheck.lean#L27), [`SceneCheck.decode_accepted`](scene/SceneCheck.lean#L52) | $O(n)$ spanning-forest ($\le n-1$ positive route edges) and bipartite cut-barrier ($\le n-1$ truthful cuts) soundness, constructive Kruskal completeness, and entrywise solver-table equivalence. |
+| Section 9 & Supplement Table S6 (Mixed-precision dyadic voxel binning) | [`SceneCheck.single_64`](scene/SceneCheck.lean#L971), [`SceneCheck.voxel_mixed_bound`](scene/SceneCheck.lean#L1103), [`SceneCheck.voxel_mixed_floor`](scene/SceneCheck.lean#L1182) | Discharges all three arithmetic hypotheses of `VoxelBinning.voxelFloor` inside `RN.Mixed` (`binary64` difference + `binary32` cast/scale) across all 32,000 centimeter–width pairs $(w, 2^m)$. |
 
 ## Verification Commands
 

@@ -7,6 +7,7 @@ Supports:
 All build outputs go to tcs_tm_extension/out/ and logs go to tcs_tm_extension/rerun/.
 """
 import argparse
+import ast
 import concurrent.futures
 import os
 from pathlib import Path
@@ -65,6 +66,10 @@ def main() -> None:
     info = verify.inventory(lib)
     check(info["revision"] == EXPECTED_REV, "wrong baseline revision: " + info["revision"])
     check(verify.hash_file(base / "PaperIndex.lean") == EXPECTED_PAPER_INDEX_SHA, "PaperIndex.lean hash mismatch")
+    for py_path in sorted(lib.rglob("*.py")):
+        if {".git", ".lake", "__pycache__", "out", "rerun"}.intersection(py_path.relative_to(lib).parts):
+            continue
+        ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
     fee_check = subprocess.run(
         [sys.executable, "-B", "-X", "utf8", "build_fees.py", "--check"],
         stdout=subprocess.PIPE,
@@ -302,9 +307,28 @@ def main() -> None:
     )
     note("WriterChecks PASS", demo[:284])
 
+    prefix_proc = subprocess.run(
+        [lean_exe, "--print-prefix"],
+        cwd=base,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        encoding="utf-8",
+        errors="replace",
+    )
+    tool_dirs: list[str] = []
+    if prefix_proc.returncode == 0 and prefix_proc.stdout.strip():
+        tc_bin = Path(prefix_proc.stdout.strip()) / "bin"
+        if tc_bin.is_dir():
+            tool_dirs.append(str(tc_bin))
+    tool_dirs.append(str(Path(lean_exe).resolve().parent))
+    if env.get("PATH"):
+        tool_dirs.append(env["PATH"])
+    tool_search_path = os.pathsep.join(tool_dirs)
+
     def replay(tool: str) -> None:
-        exe = shutil.which(tool, path=env.get("PATH"))
-        check(exe is not None, f"{tool} not found on PATH")
+        exe = shutil.which(tool, path=tool_search_path)
+        check(exe is not None, f"{tool} not found via lean --print-prefix or PATH")
         argv = [exe, "-v", "--fresh", "ReviewProofs"]
         note("starting", tool, "-v", "--fresh", "ReviewProofs")
         result = run(argv, tool)

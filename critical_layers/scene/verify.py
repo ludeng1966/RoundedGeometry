@@ -86,7 +86,7 @@ def run(*args, capture=False):
         return text
 
 
-run("build", "CriticalLayers")
+run("build", "CriticalLayers", "RN32Proof.MixedBounds", "RN32Proof.VoxelBinning")
 for name in ["SceneCheck.lean", "Audit.lean"]:
     print(hashlib.sha256((here / name).read_bytes()).hexdigest(), name)
     dest = cwd / build / ("SceneCheckAudit.lean" if name.startswith("Audit") else name)

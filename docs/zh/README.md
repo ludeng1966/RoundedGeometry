@@ -11,23 +11,29 @@
 ├── RoundedGeometry.lean      # 统一理论总入口（汇聚 RN32Proof / RoundedGuards / Unified）
 ├── RN32Proof.lean            # FMSD 论文证明入口
 ├── Unified.lean              # 统一语义与拓展证明入口
-├── Audit.lean                # 887 项具名定理的公理审计入口
-├── lakefile.lean             # Lake 4.37.0 构建配置（含 5 个库与 6 个可执行目标）
+├── Audit.lean                # 1,269 项具名定理的公理审计入口
+├── lakefile.lean             # Lake 4.37.0 构建配置（含 5 个库与 7 个可执行目标）
 ├── lean-toolchain            # 锁定 leanprover/lean4:v4.37.0
 ├── lake-manifest.json        # 无外部依赖清单
 ├── release.json              # 模块清单、可执行程序映射与共享源版本
 ├── SHA256SUMS                # 全部仓库源码与测试夹具的 SHA-256 校验表
 ├── GeometryCore/             # 共享最大范数、连续路径、折线与闭立方体侵蚀核心
 ├── RN32Proof/                # FMSD 论文证明模块（余量证书、限值连通、刚体失败与求解器）
-├── RoundedGuards/            # TCS 论文证明模块（含 RoundedGuards.lean 及 59 个子模块）
+├── RoundedGuards/            # TCS 论文证明模块（含 RoundedGuards.lean 及 86 个子模块）
 ├── Unified/                  # 统一浮点语义、滤波持久性与承诺端点复杂度证明模块
-├── cli/                      # 6 个 Lean 控制台可执行程序入口
+├── cli/                      # 7 个 Lean 控制台可执行程序入口
 │   ├── Main.lean             # rn32_dag_checker
 │   ├── MarginMain.lean       # rn32_margin_checker
 │   ├── CoupledMain.lean      # rn32_fiber_checker
 │   ├── ReferenceMain.lean    # rn32_reference
 │   ├── EmitMain.lean         # guard_words
+│   ├── RowsMain.lean         # row_words
 │   └── RoundedMain.lean      # rounded_reference
+├── critical_layers/          # FMSD 临界层编码库（CriticalLayers 1.0.0）与 SceneCheck 验证器
+├── tcs_tm_extension/         # TCS 多带图灵机与相位压缩写出器扩展（285 个证明模块）
+├── artifacts/                # FMSD 与 TCS 实验补充材料复现数据、驱动与校验脚本
+├── bridge/                   # 跨论文 13 项共享定理（Unified.CrossPaper）独立重放脚本
+├── docs/                     # 多语言导航与扩展归档说明
 ├── proof/                    # 半径 1 承诺问题的数学证明与编码说明（中文）
 ├── tests/                    # Python 回归测试驱动与夹具（含 tests/data/）
 ├── release/                  # 分篇导出包 README / 定理表模板
@@ -68,7 +74,7 @@ Windows 也可双击 `verify.cmd`，Unix 可运行 `sh verify.sh`。若 Lean 工
 - `--proofs`：只构建并重放证明与公理审计，跳过原生命令行回归；
 - `--serial`：在低内存环境下串行执行两个内核重放与全部测试。
 
-默认运行会构建全部库与 6 个可执行程序，执行 `leanchecker --fresh` 与 `leanchecker-paranoid --fresh` 双重内核重放，再运行 `Audit.lean` 公理审计及全部原生回归测试；日志与汇总结果输出至 `rerun/`（含 `rerun/results.json`），该目录已由 `.gitignore` 与 `SHA256SUMS` 排除。编译器、硬件、文件读写与 Python 测试驱动不在 Lean 数学证明范围内。
+默认运行会构建全部库与 7 个可执行程序，执行 `leanchecker --fresh` 与 `leanchecker-paranoid --fresh` 双重内核重放，再运行 `Audit.lean` 公理审计及全部原生回归测试；日志与汇总结果输出至 `rerun/`（含 `rerun/results.json`），该目录已由 `.gitignore` 与 `SHA256SUMS` 排除。编译器、硬件、文件读写与 Python 测试驱动不在 Lean 数学证明范围内。
 
 ## 导出独立投稿包
 

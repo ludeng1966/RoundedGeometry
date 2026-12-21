@@ -84,7 +84,7 @@ if args.decode:
     sys.exit('Use --decode with --experiments.')
 
 check('marked_counts')
-for name in ('endpoint_pair','critical','seam','barrier','figure_checks','handoff','motion','partitions'):
+for name in ('endpoint_pair','critical','seam','barrier','figure_checks','handoff','motion','partitions','synthesize_witness','waymo_check'):
     check(name)
 check('experiments')
 if args.gui:

@@ -1,5 +1,6 @@
 """Verify an independent Lean 4.37.0 submission or the full research release."""
 import argparse
+import ast
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -32,6 +33,10 @@ def sums(d):
     return "".join(hash_file(p)+"  "+n+"\n" for n,p in sorted(sources(d).items()))
 
 def check_sums(d):
+    for py_path in sorted(d.rglob("*.py")):
+        if {".git", ".lake", "__pycache__", "rerun", "out"}.intersection(py_path.relative_to(d).parts):
+            continue
+        ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
     actual = sums(d)
     wanted = (d/"SHA256SUMS").read_text(encoding="utf8")
     if actual != wanted:

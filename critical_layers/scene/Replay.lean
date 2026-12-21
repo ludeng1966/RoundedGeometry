@@ -20,6 +20,8 @@ def perform : IO Unit := do
   for i in List.range 8 do
     let T := proposal i
     if !Profile.check T then throw (IO.userError "unexpected consistency failure")
+    let cert := SceneCheck.buildTreeCert T
+    if !SceneCheck.checkTree T cert then throw (IO.userError "O(n) tree certificate check failed")
     let decoded := Solver.read H (send T)
     for j in List.finRange 2 do
       for k in List.finRange 2 do

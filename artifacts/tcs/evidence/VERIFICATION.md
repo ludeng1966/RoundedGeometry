@@ -8,6 +8,8 @@ This directory accompanies the unified `RoundedGeometry 2.4` Lean 4.37.0 reposit
 | `python -B check.py --lean` | Proofs-only verification of the repository root (`--proofs`) plus compiled `guard_words`, `row_words`, and `unit_bypass --lean` comparisons. |
 | `python -B check.py --unified` | Full shared `RoundedGeometry 2.4` verification at the repository root (`../../../verify.py`), including all 7 compiled CLI suites. |
 | `python -B check.py --bridge` | An isolated build, audit and two fresh replays of the theorems relating the two articles. |
+| `python -B check.py --upgrade` | An isolated build, 33-theorem axiom audit and two fresh replays of [`Upgrade.lean`](Upgrade.lean) (`Upgrade.Parallel`, `Upgrade.Decode`, `Upgrade.Chains`, `Upgrade.Spectra`). |
+| `python -B ../../tcs_tm_extension/verify_extension.py` | Full build, 3,425-declaration / 48-result audit, 10 regression checks and two fresh replays of the multitape TM overlay. |
 | `python -B ../../verify.py --integrity` | The shared project's inner manifest and the local import closure of `RoundedGeometry`. |
 | `python -B ../../verify.py --proofs` | Build, axiom report and both fresh replays, omitting the native tests. |
 
@@ -20,7 +22,7 @@ In this unified `RoundedGeometry 2.4` repository (canonical Lean source revision
 | `lean/` | `RoundedGeometry_TCS.zip` | `ac0bcc0ae15dc7e18f18b91a9cde248398f35ac121afb77faa947cc1130ba539` |
 | `unified/` | `RoundedGeometry_Research.zip` | `77e6ff676aea4dfdd89fd1f35cab172fa365545086365362abc7d62070c2a109` |
 
-The release files preserve their own historical labels. For the present manuscript use the theorem titles and the proof map in the article. In particular, the first paper's finite-candidate result is now Theorem 6, the contact theorem is Theorem 5, the new stability statement is Corollary 1, and the mixed-precision error budget (25) is now (35). The independent proof export contains the paper's core results. The homotopies and the two-paper correspondence require the shared project and the extension described below.
+The release files preserve their own historical labels. For the present manuscript use the theorem titles and the proof map in the article ([`PaperIndex.lean`](PaperIndex.lean), [`PaperExamples.lean`](PaperExamples.lean), and [`FORMALIZATION.zh.md`](FORMALIZATION.zh.md)). In addition to the 25 baseline labels, R4.9 adds Proposition 5.5 (`Upgrade.Decode`) and Corollary 7.6 (`Upgrade.Spectra`) and strengthens Theorem 4.3 (`Upgrade.Parallel`) and Corollaries 5.3–5.4 (`Upgrade.Chains`); [`verify_upgrade.py`](verify_upgrade.py) stages a clean temporary copy of the shared repository manifest, builds `+Upgrade`, audits all 33 theorems against `{propext, Classical.choice, Quot.sound}`, and runs both `--fresh` kernel replays (archived in [`upgrade-records/results.json`](upgrade-records/results.json)). The default Python suite also runs [`canonical.py`](canonical.py), [`metric_check.py`](metric_check.py), and [`phase_bench.py`](phase_bench.py).
 
 ## Scope of the shared proof
 

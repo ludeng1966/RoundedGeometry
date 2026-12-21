@@ -1,4 +1,4 @@
-# What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs
+# What Clearance Determines for Shared-Reference Rounded Addition Guards
 
 This standalone artifact uses `import RN32Proof`. It contains the proof modules needed by this paper, its four console adapters, the regression inputs and the verification record. The common geometry files and the finite-coordinate cache are included locally. No sibling project is needed.
 
@@ -20,4 +20,4 @@ Running `verify.py` writes verification logs and its summary result to `rerun/re
 
 ## Source identity
 
-The common Lean source revision is `{{REVISION}}`. It covers the complete research library and all six Lean console adapters. [release.json](release.json) identifies this package's {{MODULES}} local proof modules, entry points and audit size. File hashes for this distribution are in [SHA256SUMS](SHA256SUMS).
+The common Lean source revision is `{{REVISION}}`. It covers the complete research library and all seven Lean console adapters. [release.json](release.json) identifies this package's {{MODULES}} local proof modules, entry points and audit size. File hashes for this distribution are in [SHA256SUMS](SHA256SUMS).

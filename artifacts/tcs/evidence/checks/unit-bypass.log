@@ -1,0 +1,1 @@
+PASS Theorem 7.5 unit-bypass 3D sandwich scan: 41 runs (27 true -> [0,1], 14 false -> [0,1)), 59986 anchor slices, 9812400/10267520 lower/upper segment nodes, probe safety & shaft-deletion control verified

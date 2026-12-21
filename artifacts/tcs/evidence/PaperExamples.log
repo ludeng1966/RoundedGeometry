@@ -1,0 +1,7 @@
+'PaperExamples.truth_table' depends on axioms: [propext]
+'PaperExamples.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperExamples.zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperExamples.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperExamples.path_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperExamples.leaf_templates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperExamples.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]

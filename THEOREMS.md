@@ -1,6 +1,6 @@
 # Shared Theory Map & Formalization Scope
 
-Paper-specific theorem tables are documented in [FMSD_THEOREMS.md](FMSD_THEOREMS.md) (Paper 1: *What Clearance Determines: Critical Topology and Certified Reachability in Rounded Programs*) and [TCS_THEOREMS.md](TCS_THEOREMS.md) (Paper 2: *Counting Components of Rounded Addition Guards in Three Dimensions*). All relative paths below refer to the root of this repository. Continuous geometry theorems quantify over any linearly ordered field satisfying the least-upper-bound hypothesis `RN.CompleteD K`, while executable checkers and decoders operate over exact integers and rationals.
+Paper-specific theorem tables are documented in [FMSD_THEOREMS.md](FMSD_THEOREMS.md) (Paper 1: *What Clearance Determines for Shared-Reference Rounded Addition Guards*) and [TCS_THEOREMS.md](TCS_THEOREMS.md) (Paper 2: *Counting Components of Rounded Addition Guards in Three Dimensions*). All relative paths below refer to the root of this repository. Continuous geometry theorems quantify over any linearly ordered field satisfying the least-upper-bound hypothesis `RN.CompleteD K`, while executable checkers and decoders operate over exact integers and rationals.
 
 ## Counting Reductions, Phase Compression & Cross-Paper Bridge (Paper 2, Sections 3–7)
 

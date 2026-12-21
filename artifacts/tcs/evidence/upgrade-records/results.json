@@ -1,0 +1,64 @@
+{
+  "base_manifest": "66f26cf4ee638409c407cc007c61d642d1a26206652aec5182eac473cb62e419",
+  "sources": {
+    "UpgradeAudit.lean": "7b9a866b949fdd5b035ecc8791f0b6709a98465b8af72ac2911bf948be95da9e",
+    "Upgrade.lean": "8427e7c3dec93adf9dc8a7376ee774c930a1add0cc6c2abc31997cdc35f4b050",
+    "verify_upgrade.py": "abf92eefcd4a424c62a4bcd9e167267e543d6fa150121b8b89a472c4e4940330"
+  },
+  "steps": [
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "version.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "+Upgrade"
+      ],
+      "exit_code": 0,
+      "log": "build.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "UpgradeAudit.lean"
+      ],
+      "exit_code": 0,
+      "log": "audit.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "--fresh",
+        "Upgrade"
+      ],
+      "exit_code": 0,
+      "log": "fresh.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "-v",
+        "--fresh",
+        "Upgrade"
+      ],
+      "exit_code": 0,
+      "log": "paranoid.log"
+    }
+  ],
+  "audited": 33
+}

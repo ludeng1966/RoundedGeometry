@@ -1,0 +1,35 @@
+import Upgrade
+
+#print axioms Upgrade.Chains.metric_pair
+#print axioms Upgrade.Chains.gap_iff
+#print axioms Upgrade.Spectra.lower_test
+#print axioms Upgrade.Spectra.beyond_test
+#print axioms Upgrade.Spectra.half_open
+#print axioms Upgrade.Spectra.sup_one
+#print axioms Upgrade.Spectra.bypass_false
+#print axioms Upgrade.Spectra.unfilled_true
+#print axioms Upgrade.Decode.cut_point
+#print axioms Upgrade.Decode.split_point
+#print axioms Upgrade.Decode.mark_in
+#print axioms Upgrade.Decode.mark_unique
+#print axioms Upgrade.Decode.z_distinct
+#print axioms Upgrade.Decode.band_nontrivial
+#print axioms Upgrade.Decode.only_lane
+#print axioms Upgrade.Decode.decoded
+#print axioms Upgrade.Decode.band_distinct
+#print axioms Upgrade.Decode.band_read
+#print axioms Upgrade.Decode.pillar_count
+#print axioms Upgrade.Decode.singleton_index
+#print axioms Upgrade.Decode.last_lane
+#print axioms Upgrade.Decode.dimensions
+#print axioms Upgrade.Decode.literal_read
+#print axioms Upgrade.Parallel.no_edge
+#print axioms Upgrade.Parallel.unique_position
+#print axioms Upgrade.Parallel.complete_choice
+#print axioms Upgrade.Parallel.positions_count
+#print axioms Upgrade.Parallel.top_count
+#print axioms Upgrade.Parallel.clone_cover
+#print axioms Upgrade.Parallel.nonempty_masks
+#print axioms Upgrade.Parallel.lower_digits
+#print axioms Upgrade.Parallel.digit_query
+#print axioms Upgrade.Parallel.graph_recovery
