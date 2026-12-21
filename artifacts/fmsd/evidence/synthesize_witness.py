@@ -1,12 +1,13 @@
 """Automatic untrusted witness synthesizer for rounded-addition margin scenes.
 
-Given only a raw scene file (`.stmt` or `.rstmt`) and a rational query radius
-`eps` (with ZERO access to archived `.cert`, `path.json`, or `BarrierTree.json`
+Given only a raw scene file (`.stmt`, `.rstmt`, or `.las100`) and a rational query
+radius `eps` (with ZERO access to archived `.cert`, `path.json`, or `BarrierTree.json`
 files), automatically synthesizes a compact positive route certificate (`yes;...`),
 strict upper-bound refutation (`upper;...`), exact attainment pair (`max;...`),
-or negative barrier certificate (`no;...`) — including automatic separating
-hyperplane discovery and recursive branch-and-bound KD-tree partition (`hcut`) —
-and verifies every synthesized witness through `rn32_margin_checker` when built.
+open supremum pair (`open;...`), or negative barrier certificate (`no;...`) —
+including automatic separating hyperplane discovery and recursive branch-and-bound
+KD-tree partition (`hcut`) — and verifies every synthesized witness through
+`rn32_margin_checker` when built.
 """
 from __future__ import annotations
 
@@ -20,14 +21,37 @@ import sys
 import tempfile
 from time import perf_counter
 
-from exact import ROOT, accepts, bands, hull, image, inside, rank, read, solve, value, wall
+from exact import ROOT, accepts, add, bands, hull, image, inside, rank, read, solve, value, wall
 
 UNIT_Q = 1 << 1074
 
 
-def parse_base_scale(path: Path) -> int:
-    head = path.read_text(encoding="ascii").split(None, 5)
-    return int(head[4]) if head[0] == "RSTMT" else 1
+def load_scene(path: Path) -> tuple[list[tuple[F, F]], list, list[list[F]], int]:
+    """Parse `.stmt`, `.rstmt`, or shifted centimetre `.las100` scene files."""
+    raw = path.read_text(encoding="ascii")
+    tokens = raw.split()
+    if tokens and tokens[0] == "LAS100":
+        lines = raw.splitlines()
+        ns = [int(tok) for tok in lines[0].split()[1:]]
+        body = "\n".join(lines[1:]).strip()
+        if not body.startswith("U11E"):
+            body = "U11E " + body
+        with tempfile.NamedTemporaryFile("w", suffix=".stmt", encoding="ascii", delete=False) as tf:
+            tf.write(body + "\n")
+            tmp_path = Path(tf.name)
+        try:
+            B0, W, (p0, q0) = read(tmp_path)
+        finally:
+            tmp_path.unlink(missing_ok=True)
+        assert len(ns) == len(B0)
+        shifts = [F(cm, 100) - p0_i for cm, p0_i in zip(ns, p0)]
+        B = [(lo + s, hi + s) for (lo, hi), s in zip(B0, shifts)]
+        p = [p0_i + s for p0_i, s in zip(p0, shifts)]
+        q = [q0_i + s for q0_i, s in zip(q0, shifts)]
+        return B, W, [p, q], 100
+    B, W, P = read(path)
+    base = int(tokens[4]) if tokens and tokens[0] == "RSTMT" else 1
+    return B, W, P, base
 
 
 def mult_q(base: int, eps_str: str) -> int:
@@ -108,11 +132,79 @@ def check_endpoint_miss(
     return None
 
 
-def point_safe(B: list[tuple[F, F]], W: list, M: tuple, x: list[F], rho: F) -> bool:
+def discover_channel_cut(
+    M: tuple, p: list[F], q: list[F], rho: F, dq: int, strict: bool
+) -> str | None:
+    """Discover a 2-axis diagonal tie-pinch obstruction `cut@j,a,b,l,m,u,w` (`cutQ`)."""
+    d = len(p)
+    for j in range(1, d):
+        dp_diff = p[0] - p[j]
+        dq_diff = q[0] - q[j]
+        if dp_diff == dq_diff:
+            continue
+        for num, den in ((1, 2), (1, 4), (3, 4), (1, 8), (3, 8), (5, 8), (7, 8)):
+            t = F(num, den)
+            a = snap_to_tick(p[0] + t * (q[0] - p[0]), dq)
+            b = snap_to_tick(p[j] + t * (q[j] - p[j]), dq)
+            diff = a - b
+            if not ((dp_diff < diff < dq_diff) or (dq_diff < diff < dp_diff)):
+                continue
+            lo_a, lo_b = a - rho, b - rho
+            l = rank(lo_a)
+            if wall(l - 1) == lo_a and (strict or (l - 1) % 2 == 0):
+                l -= 1
+            elif not strict and wall(l) == lo_a and l % 2 != 0:
+                l += 1
+            m = rank(lo_b)
+            if wall(m - 1) == lo_b and (strict or (m - 1) % 2 == 0):
+                m -= 1
+            elif not strict and wall(m) == lo_b and m % 2 != 0:
+                m += 1
+
+            hi_a, hi_b = a + rho, b + rho
+            u = rank(hi_a)
+            if wall(u) == hi_a:
+                u += 1
+            w = rank(hi_b)
+            if wall(w) == hi_b:
+                w += 1
+
+            if not (
+                lo_a <= wall(l)
+                and lo_b <= wall(m)
+                and wall(u - 1) <= hi_a
+                and wall(w - 1) <= hi_b
+            ):
+                continue
+            low_sum = add(m, l)
+            high_sum = add(w, u)
+            if all(low_sum < row[j - 1][0] and row[j - 1][1] < high_sum for row in M):
+                return f"cut@{j},{to_tick(a, dq)},{to_tick(b, dq)},{l},{m},{u},{w}"
+    return None
+
+
+def point_safe(B: list[tuple[F, F]], W: list, M: tuple, x: list[F], rho: F, strict_exact: bool = False) -> bool:
     tb = hull(x, x, rho)
     if not inside(tb, B):
         return False
-    return solve(M, image(tb))[0] is None
+    rbox = open_rank_box(tb) if strict_exact else image(tb)
+    if any(lo > hi for lo, hi in rbox):
+        return False
+    return solve(M, rbox)[0] is None
+
+
+def open_rank_box(tb: list[tuple[F, F]]) -> tuple[tuple[int, int], ...]:
+    """Tight rank enclosure for open ball perturbations `e < rho` (`Tube D c n`)."""
+    out: list[tuple[int, int]] = []
+    for lo, hi in tb:
+        k_lo = rank(lo)
+        if lo < hi and wall(k_lo) == lo:
+            k_lo += 1
+        k_hi = rank(hi)
+        if lo < hi and wall(k_hi - 1) == hi:
+            k_hi -= 1
+        out.append((k_lo, k_hi))
+    return tuple(out)
 
 
 def fit_single_mode(W: list, a: tuple[int, ...], b: tuple[int, ...]) -> int | None:
@@ -143,13 +235,21 @@ def segment_legs(
     tb_exact = hull(x, y, rho)
     if not inside(tb_exact, B):
         return None
-    extra = F(0) if strict_exact else F(1, dq * UNIT_Q)
-    tb = hull(x, y, rho + extra)
-    if not inside(tb, B):
-        tb = tb_exact
-    rbox = tuple((rank(lo), rank(hi)) for lo, hi in tb)
+    can_qband = True
+    if strict_exact:
+        rbox = open_rank_box(tb_exact)
+        if any(lo > hi for lo, hi in rbox):
+            return None
+    else:
+        extra = F(1, dq * UNIT_Q)
+        tb = hull(x, y, rho + extra)
+        if not inside(tb, B):
+            can_qband = False
+            rbox = tuple((rank(lo), rank(hi)) for lo, hi in tb_exact)
+        else:
+            rbox = tuple((rank(lo), rank(hi)) for lo, hi in tb)
     a, b = zip(*rbox)
-    w_idx = fit_single_mode(W, a, b)
+    w_idx = fit_single_mode(W, a, b) if can_qband else None
     vec = lambda it: ",".join(map(str, it))
     zeros = vec([0] * len(B))
     if w_idx is not None:
@@ -165,7 +265,9 @@ def segment_legs(
                 return left + right
 
     # Fallback: check bounded multi-mode rank-box cover (`qwalk`)
-    rbox_e = tuple((rank(lo), rank(hi)) for lo, hi in tb_exact)
+    rbox_e = open_rank_box(tb_exact) if strict_exact else tuple((rank(lo), rank(hi)) for lo, hi in tb_exact)
+    if any(lo > hi for lo, hi in rbox_e):
+        return None
     cells = math.prod(hi - lo + 1 for lo, hi in rbox_e)
     if cells <= max_qwalk_cells and solve(M, rbox_e)[0] is None:
         ae, be = zip(*rbox_e)
@@ -180,7 +282,7 @@ def snap_to_tick(x: F, dq: int) -> F:
 
 
 def generate_candidate_waypoints(
-    B: list[tuple[F, F]], W: list, M: tuple, p: list[F], q: list[F], rho: F, dq: int
+    B: list[tuple[F, F]], W: list, M: tuple, p: list[F], q: list[F], rho: F, dq: int, strict_exact: bool = False
 ) -> list[list[F]]:
     """Generate geometric mode-center & coordinate-handoff waypoints purely from (B, W, p, q)."""
     d = len(B)
@@ -290,7 +392,7 @@ def generate_candidate_waypoints(
     seen: set[tuple[F, ...]] = set()
     for pt in cands:
         key = tuple(pt)
-        if key not in seen and (pt == p or pt == q or point_safe(B, W, M, pt, rho)):
+        if key not in seen and (pt == p or pt == q or point_safe(B, W, M, pt, rho, strict_exact)):
             seen.add(key)
             unique.append(pt)
     return unique
@@ -389,7 +491,7 @@ def try_affine_qtube_corridor(
 def search_positive_route(
     B: list[tuple[F, F]], W: list, M: tuple, p: list[F], q: list[F], rho: F, dq: int, strict_exact: bool
 ) -> list[str] | None:
-    if not (point_safe(B, W, M, p, rho) and point_safe(B, W, M, q, rho)):
+    if not (point_safe(B, W, M, p, rho, strict_exact) and point_safe(B, W, M, q, rho, strict_exact)):
         return None
     direct = segment_legs(B, W, M, p, q, rho, dq, q, strict_exact)
     if direct is not None:
@@ -398,7 +500,7 @@ def search_positive_route(
     if affine_tube is not None:
         return affine_tube
 
-    nodes = generate_candidate_waypoints(B, W, M, p, q, rho, dq)
+    nodes = generate_candidate_waypoints(B, W, M, p, q, rho, dq, strict_exact)
     if len(nodes) < 2 or nodes[0] != p or nodes[1] != q:
         return None
 
@@ -522,11 +624,15 @@ def discover_hyperplane_and_tree(
         dp, dq_val = dot(p), dot(q)
         if not (max_p < min_q or dp < dq_val):
             continue
-        # Candidate beta values: midpoint of (max_p, min_q) and midpoint of (dp, dq_val)
+        # Candidate beta values: cloud midpoint plus dyadic & tertile quantiles across (dp, dq_val)
         betas: list[F] = []
         if max_p < min_q:
             betas.append(snap_to_tick((max_p + min_q) / 2, dq))
-        betas.append(snap_to_tick((dp + dq_val) / 2, dq))
+        lo_p, hi_p = min(dp, dq_val), max(dp, dq_val)
+        for num, den in ((1, 2), (1, 4), (3, 4), (1, 8), (3, 8), (5, 8), (7, 8), (1, 3), (2, 3)):
+            b_cand = snap_to_tick(lo_p + F(num, den) * (hi_p - lo_p), dq)
+            if b_cand not in betas:
+                betas.append(b_cand)
 
         for beta in betas:
             if not ((dp < beta < dq_val) or (dq_val < beta < dp)):
@@ -633,60 +739,70 @@ def build_rpn_barrier_tree(
 def synthesize(stmt_path: Path, eps_str: str, mode: str = "auto") -> dict:
     """Synthesize a certificate for `(stmt_path, eps_str)` from scratch and measure elapsed time."""
     t0 = perf_counter()
-    B, W, (p, q) = read(stmt_path)
+    B, W, (p, q), base = load_scene(stmt_path)
     M = bands(W)
     rho = F(eps_str)
-    base = parse_base_scale(stmt_path)
     dq = mult_q(base, eps_str)
 
     cert: str | None = None
     kind = ""
     detail = ""
 
+    def find_negative(strict: bool) -> tuple[str | None, str]:
+        fast = (
+            check_edge_obstruction(B, p, rho, strict=strict)
+            or check_endpoint_miss(M, p, q, rho, strict=strict)
+            or discover_channel_cut(M, p, q, rho, dq, strict=strict)
+        )
+        if fast is not None:
+            return fast, fast.split("@", 1)[0]
+        ht = discover_hyperplane_and_tree(B, W, M, p, q, rho, dq, strict=strict)
+        if ht is not None:
+            c, beta_t, rpn, leaves = ht
+            return f"hcut@{','.join(map(str, c))}@{beta_t}@{'|'.join(rpn)}", f"normal={c}, {leaves} leaves"
+        return None, ""
+
     if mode in ("auto", "yes", "max"):
         legs = search_positive_route(B, W, M, p, q, rho, dq, strict_exact=False)
         if legs is not None:
             if mode == "max":
-                # Also synthesize strict upper-bound refutation (`o = True`)!
-                neg = (
-                    check_edge_obstruction(B, p, rho, strict=True)
-                    or check_endpoint_miss(M, p, q, rho, strict=True)
-                )
-                if neg is None:
-                    ht = discover_hyperplane_and_tree(B, W, M, p, q, rho, dq, strict=True)
-                    if ht is not None:
-                        c, beta_t, rpn, _ = ht
-                        neg = f"hcut@{','.join(map(str, c))}@{beta_t}@{'|'.join(rpn)}"
+                neg, neg_detail = find_negative(strict=True)
                 if neg is not None:
                     cert = f"max;{'|'.join(legs)};{neg}\n"
                     kind = "max"
-                    detail = f"{len(legs)} legs + {neg.split('@', 1)[0]}"
+                    detail = f"{len(legs)} legs + {neg_detail}"
             else:
                 cert = f"yes;{'|'.join(legs)}\n"
                 kind = "yes"
                 detail = f"{len(legs)} legs"
 
+    if cert is None and mode == "open":
+        legs = search_positive_route(B, W, M, p, q, rho, dq, strict_exact=True)
+        neg, neg_detail = find_negative(strict=False)
+        if legs is not None and neg is not None:
+            cert = f"open;{'|'.join(legs)};{neg}\n"
+            kind = "open"
+            detail = f"{len(legs)} legs + {neg_detail}"
+
     if cert is None and mode in ("auto", "no", "upper"):
         strict = mode == "upper"
         prefix = "upper" if strict else "no"
-        fast_neg = (
-            check_edge_obstruction(B, p, rho, strict=strict)
-            or check_endpoint_miss(M, p, q, rho, strict=strict)
-        )
-        if fast_neg is not None:
-            cert = f"{prefix};{fast_neg}\n"
-            kind = prefix
-            detail = fast_neg.split("@", 1)[0]
-        else:
-            ht = discover_hyperplane_and_tree(B, W, M, p, q, rho, dq, strict=strict)
-            if ht is not None:
-                c, beta_t, rpn, leaves = ht
-                cert = f"{prefix};hcut@{','.join(map(str, c))}@{beta_t}@{'|'.join(rpn)}\n"
-                kind = f"{prefix}/hcut"
-                detail = f"normal={c}, {leaves} leaves"
+        neg, neg_detail = find_negative(strict=strict)
+        if neg is not None:
+            cert = f"{prefix};{neg}\n"
+            kind = f"{prefix}/hcut" if neg.startswith("hcut@") else prefix
+            detail = neg_detail
 
     elapsed_ms = round((perf_counter() - t0) * 1000.0, 3)
-    assert cert is not None, f"Failed to synthesize witness for {stmt_path.name} @ {eps_str} ({mode})"
+    if cert is None:
+        q_edge = check_edge_obstruction(B, q, rho, strict=(mode in ("max", "upper")))
+        p_edge = check_edge_obstruction(B, p, rho, strict=(mode in ("max", "upper")))
+        if q_edge is not None and p_edge is None:
+            raise ValueError(
+                f"Second pin exits box ({q_edge}) on {stmt_path.name} @ {eps_str} ({mode}); "
+                "rn32_margin_checker's edge@i rule inspects the first pin (reverse pin order as in seam_return.rstmt)."
+            )
+        raise AssertionError(f"Failed to synthesize witness for {stmt_path.name} @ {eps_str} ({mode})")
     return {
         "scene": stmt_path.name,
         "dim": len(B),
@@ -706,11 +822,16 @@ def main() -> None:
         "rn32_margin_checker" + (".exe" if sys.platform == "win32" else "")
     )
     workloads = [
+        ("pair_open.stmt", "2", "open"),
+        ("pair_max.stmt", "2", "max"),
+        ("seam_handoff_2d.rstmt", "1/67108864", "yes"),
         ("seam_return.rstmt", "3/134217728", "max"),
         ("oblique_detour_5d.stmt", "29", "no"),
         ("sensor_handoff_8d.rstmt", "31/10000", "no"),
         ("sensor_handoff_8d.rstmt", "3/1000", "max"),
         ("voxel_16pts.stmt", "7/800", "yes"),
+        ("voxel_16pts.stmt", "9395241/1073741824", "open"),
+        ("voxel_16pts.las100", "7/800", "open"),
     ]
     summary = []
     checked_with_lean = False

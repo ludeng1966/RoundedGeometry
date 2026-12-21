@@ -6,7 +6,9 @@ multi-guard, multi-scale (`D = 0..3`) floating-point addition guard instances
 with seam horizons up to `H_s = 2^31 = 2,147,483,648`, comparing actual
 constructed DAG summary nodes against:
   1. Direct seam-by-seam sweep (`H_s + 1` nodes), and
-  2. The mechanized worst-case analytical bound `2 * (2 * ceil_log2(H_s) + 281) * 70^D`.
+  2. The mechanized worst-case analytical bound
+     `S * (2 * (2 * (floor_log2(H_s) + 1) + 281) * 70^D + 4)`
+     (`Wiring.Phase.DAG.logarithmic` in `RoundedGuards/SpanDAG.lean`).
 Cross-checks the 32-bit `H_s = 2^31` reference counts (`512` and `1,527` nodes)
 verified inside Lean (`tcs_tm_extension/NodeChecks.lean` and `WriterChecks.lean`).
 """
@@ -76,36 +78,39 @@ def count_phase_dag_nodes(
     guards: tuple[GuardScale, ...],
 ) -> tuple[int, int]:
     """Construct the deduplicated phase-compression summary DAG and return `(unique_nodes, tree_evals)`."""
-    dag_nodes: set[tuple] = set()
+    intern_map: dict[tuple, int] = {}
     tree_ops = 0
 
-    def build_doubling(period_sig: tuple, count: int) -> tuple:
+    def intern(node_key: tuple) -> int:
+        nid = intern_map.get(node_key)
+        if nid is None:
+            nid = len(intern_map)
+            intern_map[node_key] = nid
+        return nid
+
+    def build_doubling(period_id: int, count: int) -> int:
         nonlocal tree_ops
         assert count >= 1
         if count == 1:
-            return period_sig
-        half = build_doubling(period_sig, count // 2)
-        doubled = ("join", half, half)
-        dag_nodes.add(doubled)
+            return period_id
+        half = build_doubling(period_id, count // 2)
+        doubled = intern(("join", half, half))
         tree_ops += 1
         if count % 2 == 1:
-            full = ("join", doubled, period_sig)
-            dag_nodes.add(full)
+            full = intern(("join", doubled, period_id))
             tree_ops += 1
             return full
         return doubled
 
-    def solve_span(y0: int, h: int, ceil_ratio: int | None) -> tuple:
+    def solve_span(y0: int, h: int, ceil_ratio: int | None) -> int:
         nonlocal tree_ops
         assert h >= 1
         scales = active_coarser_scales(guards, ceil_ratio)
         if h == 1:
             # Canonical leaf signature depends on active threshold phases modulo each active spacing
             phase_key = tuple((g.ratio, (4 * y0 - g.offset) % (4 * g.ratio)) for g in guards)
-            leaf = ("leaf", phase_key)
-            dag_nodes.add(leaf)
             tree_ops += 1
-            return leaf
+            return intern(("leaf", phase_key))
 
         if not scales:
             # D = 0: period P = 2 anchor steps
@@ -114,19 +119,16 @@ def count_phase_dag_nodes(
                 cur = solve_span(y0, 1, 1)
                 for k in range(1, h):
                     nxt = solve_span(y0 + k, 1, 1)
-                    cur = ("join", cur, nxt)
-                    dag_nodes.add(cur)
+                    cur = intern(("join", cur, nxt))
                     tree_ops += 1
                 return cur
-            per = ("join", solve_span(y0, 1, 1), solve_span(y0 + 1, 1, 1))
-            dag_nodes.add(per)
+            per = intern(("join", solve_span(y0, 1, 1), solve_span(y0 + 1, 1, 1)))
             tree_ops += 1
             q, r = divmod(h, P)
             res = build_doubling(per, q)
             if r:
                 tail = solve_span(y0 + q * P, r, 1)
-                res = ("join", res, tail)
-                dag_nodes.add(res)
+                res = intern(("join", res, tail))
                 tree_ops += 1
             return res
 
@@ -138,8 +140,7 @@ def count_phase_dag_nodes(
                 cur = solve_span(y0, 1, 1)
                 for k in range(1, h):
                     nxt = solve_span(y0 + k, 1, 1)
-                    cur = ("join", cur, nxt)
-                    dag_nodes.add(cur)
+                    cur = intern(("join", cur, nxt))
                     tree_ops += 1
                 return cur
             runs = split_short_span(y0, h, delta_ratio, guards)
@@ -150,8 +151,7 @@ def count_phase_dag_nodes(
             ]
             cur = pieces[0]
             for nxt in pieces[1:]:
-                cur = ("join", cur, nxt)
-                dag_nodes.add(cur)
+                cur = intern(("join", cur, nxt))
                 tree_ops += 1
             return cur
 
@@ -161,13 +161,12 @@ def count_phase_dag_nodes(
         res = build_doubling(per, q)
         if r:
             tail = solve_span(y0 + q * P, r, ceil_ratio)
-            res = ("join", res, tail)
-            dag_nodes.add(res)
+            res = intern(("join", res, tail))
             tree_ops += 1
         return res
 
     solve_span(y_start, seams, None)
-    return len(dag_nodes), tree_ops
+    return len(intern_map), tree_ops
 
 
 def theoretical_budget(seams: int, d_scales: int, spans: int = 1) -> int:
