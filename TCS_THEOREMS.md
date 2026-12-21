@@ -63,3 +63,11 @@ The global geometric equivalence and the size inequalities are formalized. The P
 | Equation (23) (Sub-critical parity readout) | [CrossPaper.unit_gap, unit_readout and root_contact](Unified/CrossPaper.lean) | Recovers unit-scale critical attainment at $\varepsilon = 1$ from the translated-union count parity at $\eta = 1/4$ and links to minimum-clearance bottleneck safety. |
 | Theorem 7.5 (Promised supremum $1$) | [Unified.Rails.Endpoint.hardness and upper](Unified/PromiseComplexity.lean) (full map in [ENDPOINT.md](ENDPOINT.md)) | End-to-end binary de Bruijn QBF normalization, three-guard trapdoor bypass ($[0,1]$ vs. $[0,1)$ with both probes safe in $E_0(1)$), rule-writer step bounds, and bounded-countdown search. |
 
+## Multitape Turing-Machine & Phase-Writer Extension (`tcs_tm_extension/`)
+
+Built cleanly on top of the unmodified 297-module `RoundedGeometry 2.4.0` core without custom axioms (**285** additional modules, **3,425** named declarations, **2,075** theorems, **48** focused principal results; see [tcs_tm_extension/README.md](tcs_tm_extension/README.md) and [tcs_tm_extension/ResultAudit.lean](tcs_tm_extension/ResultAudit.lean)):
+
+- **Theorem 3.2 (Raw-bitstring certificate extraction, DAG writer & verifier)**: `Uniform.TM.phase_writer`, `phase_writer_fixed`, and `phase_verify` in [PhaseWriter.lean](tcs_tm_extension/PhaseWriter.lean) and [WriterVerifier.lean](tcs_tm_extension/WriterVerifier.lean).
+- **Section 5 (Two-pillar full-string metric completeness & `GapP ⇔ NP ⊆ SPP`)**: `Uniform.TM.two_pillars_total`, `counting_class`, and `full_signed_iff` in [PillarsComplete.lean](tcs_tm_extension/PillarsComplete.lean) and [GeneratorGap.lean](tcs_tm_extension/GeneratorGap.lean).
+- **Section 7 (Arbitrary real radii & unpromised `PSPACE`-completeness)**: `Unified.Rails.Endpoint.Total.feasible_iff` and `Uniform.TM.total_pspace` in [TotalSpectra.lean](tcs_tm_extension/TotalSpectra.lean) and [StarComplete.lean](tcs_tm_extension/StarComplete.lean).
+- **Autonomous halting upgrades**: `Uniform.TM.stopping_counting` and `stopping_pspace` in [TuringNormal.lean](tcs_tm_extension/TuringNormal.lean).

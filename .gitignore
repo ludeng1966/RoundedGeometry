@@ -9,3 +9,5 @@ __pycache__/
 *.out
 .DS_Store
 Thumbs.db
+tcs_tm_extension/out/
+tcs_tm_extension/rerun/

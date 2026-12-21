@@ -32,6 +32,7 @@ Canonical shared Lean source revision (covering all **297** core proof modules a
 ├── tests/                    # Native CLI & rounding regression drivers (incl. compare_words.py & compare_rows.py)
 ├── bridge/                   # Isolated dual-kernel replay harness for Unified/CrossPaper.lean (13 declarations)
 ├── critical_layers/          # Paper 1 CriticalLayers 1.0.0 library (110 modules) + scene/SceneCheck.lean
+├── tcs_tm_extension/         # Paper 2 multitape TM & Phase-Writer overlay (285 modules, 3,425 declarations, 48 results)
 ├── artifacts/
 │   ├── fmsd/                 # Paper 1 & Supplement (C1–C4, S1–S9) checks, Dear ImGui, LAS/LAZ & Z3 suites
 │   └── tcs/                  # Paper 2 & Supplement (S1–S6) slice scanner, forward block flooding & ablations
@@ -50,7 +51,7 @@ Canonical shared Lean source revision (covering all **297** core proof modules a
 
 - **Shared Unified Semantics, Counting Queries & Filtrations**: [THEOREMS.md](THEOREMS.md)
 - **Paper 1 (FMSD) Theorem Map**: [FMSD_THEOREMS.md](FMSD_THEOREMS.md), [critical_layers/README.md](critical_layers/README.md), and [artifacts/fmsd/README.md](artifacts/fmsd/README.md)
-- **Paper 2 (TCS) Complete Sections 3–7 Theorem Map (469 Declarations)**: [TCS_THEOREMS.md](TCS_THEOREMS.md) and [artifacts/tcs/README.md](artifacts/tcs/README.md)
+- **Paper 2 (TCS) Complete Sections 3–7 Theorem Map (469 Declarations + TM Overlay)**: [TCS_THEOREMS.md](TCS_THEOREMS.md), [tcs_tm_extension/README.md](tcs_tm_extension/README.md), and [artifacts/tcs/README.md](artifacts/tcs/README.md)
 - **Unit-Supremum Promised Reachability (`Unified.Rails.Endpoint`, Paper 2 Theorem 7.5)**: [ENDPOINT.md](ENDPOINT.md)
 - **Cross-Paper Marked-Component & Parity Bridge (`CrossPaper`)**: [Unified/CrossPaper.lean](Unified/CrossPaper.lean)
 - **Chinese Reference Notes**: [docs/zh/README.md](docs/zh/README.md) and [docs/zh/proof/](docs/zh/proof/)
@@ -72,6 +73,7 @@ python -B verify.py --integrity
 python -B critical_layers/CriticalLayers/verify.py --integrity
 python -B artifacts/fmsd/check.py --integrity
 python -B artifacts/tcs/check.py --integrity
+python -B tcs_tm_extension/verify_extension.py --integrity
 
 # Reproduce Paper 2 (TCS) geometric scans, Theorem 7.5 sandwich checks, and Supplement S1–S6
 python -B artifacts/tcs/check.py
@@ -99,6 +101,9 @@ python -B artifacts/fmsd/check.py --scene
 
 # 4. Paper 2 Lean-to-Python 202,440-endpoint QBF check, 40,384-endpoint row/serial check & Theorem 7.5 check
 python -B artifacts/tcs/check.py --lean
+
+# 5. Paper 2 multitape TM & Phase-Writer overlay (285 modules, 3,425 declarations, 48 focused results + dual --fresh replays)
+python -B tcs_tm_extension/verify_extension.py
 ```
 
 ### 3. Exporting Standalone Per-Paper Lean Bundles
@@ -114,8 +119,8 @@ python -B export.py --paper FMSD TCS Endpoint --out ../exported_bundles
 ## Trusted Computing Base & Scope Boundaries
 
 - **Real Geometry Hypothesis**: Continuous topological statements quantify explicitly over linearly ordered fields satisfying the least-upper-bound property (`RN.CompleteD K`), without axiomatizing floating-point rounding, wire incidences, or cellular homology.
-- **Axiom Gate**: Every audited theorem in `Audit.lean` (1,269, including the 13 `CrossPaper` bridge declarations), `critical_layers/CriticalLayers/Audit.lean` (1,899), and `critical_layers/scene/Audit.lean` is checked to depend exclusively on subsets of Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with both `leanchecker --fresh` and `leanchecker-paranoid --fresh` replaying the full root environment closures from scratch.
-- **Formal vs. Paper Boundaries**: In Paper 2, Lean formalizes the Section 3 seam algebra, phase recurrence, compressed evaluation DAGs, and two-track exponential boundary-template lower bounds (`Span*.lean`); the Section 4–5 parallel-row and serial-chain physical component counts, monotone 2-CNF / parsimonious NAND-circuit single-query reductions, accepting-tree witness depth bounds, and parametric `NP ⊆ SPP` gap construction (`Rows*.lean`); and the Section 6–7 3D QBF reductions, bitwise counting-query reconstruction (`Unified/CountingQueries.lean`), sharp cell-width threshold, exact probe spectra, de Bruijn QBF normalization, rule-writer transition counts, and bounded-countdown search state widths. Deriving periodicity certificates directly from arbitrary unstructured inputs, standard Boolean source-problem completeness theorems, and low-level multitape Turing-machine head/arithmetic bit costs remain mathematical arguments in the manuscript. Compiler toolchains, OS I/O, and external C++17 / Python / Z3 drivers lie outside the Lean kernel TCB.
+- **Axiom Gate**: Every audited theorem in `Audit.lean` (1,269, including the 13 `CrossPaper` bridge declarations), `critical_layers/CriticalLayers/Audit.lean` (1,899), `critical_layers/scene/Audit.lean`, and `tcs_tm_extension/ExtensionIndex.lean` (3,425 declarations / 2,075 theorems, including all 48 principal results in `tcs_tm_extension/ResultAudit.lean`) is checked to depend exclusively on subsets of Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with both `leanchecker --fresh` and `leanchecker-paranoid --fresh` replaying the full root environment closures from scratch.
+- **Formal vs. Paper Boundaries**: In Paper 2, Lean formalizes the Section 3 seam algebra, phase recurrence, compressed evaluation DAGs, and two-track exponential boundary-template lower bounds (`Span*.lean`); the Section 4–5 parallel-row and serial-chain physical component counts, monotone 2-CNF / parsimonious NAND-circuit single-query reductions, accepting-tree witness depth bounds, and parametric `NP ⊆ SPP` gap construction (`Rows*.lean`); and the Section 6–7 3D QBF reductions, bitwise counting-query reconstruction (`Unified/CountingQueries.lean`), sharp cell-width threshold, exact probe spectra, de Bruijn QBF normalization, rule-writer transition counts, and bounded-countdown search state widths. In addition, the `tcs_tm_extension/` overlay (285 modules, 3,425 declarations, 2,075 theorems) mechanizes standard multitape Turing-machine bounds (including autonomous halting counterparts) for Theorem 3.2 (raw-bitstring periodicity-certificate extraction, $V \cdot \mathrm{poly}(s)$ DAG writer, and polynomial-time candidate verifier), Section 5 two-pillar serial chains (full-string single-`#P`-query metric completeness and `GapP ⇔ NP ⊆ SPP`), and Section 7 unpromised full-string `PSPACE`-completeness with arbitrary real radii. Explicit multitape control tables for parallel-row Theorem 4.3 and general-list `FPSPACE(poly)` (Theorem 1.1) remain paper arguments built on the baseline Lean reductions. Compiler toolchains, OS I/O, and external C++17 / Python / Z3 drivers lie outside the Lean kernel TCB.
 
 ---
 
