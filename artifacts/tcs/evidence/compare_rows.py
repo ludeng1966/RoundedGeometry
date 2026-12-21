@@ -102,7 +102,7 @@ def verify_case(it, mode, r, b, cs):
 def main():
     if not __debug__:
         sys.exit("Enable Python assertions")
-    exe = Path(__file__).resolve().parents[2] / ".lake/build/bin/row_words"
+    exe = Path(__file__).resolve().parents[3] / ".lake/build/bin/row_words"
     if sys.platform == "win32":
         exe = exe.with_suffix(".exe")
     data = list(cases())

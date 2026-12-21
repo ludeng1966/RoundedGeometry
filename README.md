@@ -49,7 +49,7 @@ Canonical shared Lean source revision (covering all **297** core proof modules a
 ## Theorem & Documentation Maps
 
 - **Shared Unified Semantics, Counting Queries & Filtrations**: [THEOREMS.md](THEOREMS.md)
-- **Paper 1 (FMSD) Theorem Map**: [FMSD_THEOREMS.md](FMSD_THEOREMS.md), [critical_layers/CriticalLayers/THEOREMS.md](critical_layers/CriticalLayers/THEOREMS.md), and [artifacts/fmsd/README.md](artifacts/fmsd/README.md)
+- **Paper 1 (FMSD) Theorem Map**: [FMSD_THEOREMS.md](FMSD_THEOREMS.md), [critical_layers/README.md](critical_layers/README.md), and [artifacts/fmsd/README.md](artifacts/fmsd/README.md)
 - **Paper 2 (TCS) Complete Sections 3–7 Theorem Map (469 Declarations)**: [TCS_THEOREMS.md](TCS_THEOREMS.md) and [artifacts/tcs/README.md](artifacts/tcs/README.md)
 - **Unit-Supremum Promised Reachability (`Unified.Rails.Endpoint`, Paper 2 Theorem 7.5)**: [ENDPOINT.md](ENDPOINT.md)
 - **Cross-Paper Marked-Component & Parity Bridge (`CrossPaper`)**: [Unified/CrossPaper.lean](Unified/CrossPaper.lean)

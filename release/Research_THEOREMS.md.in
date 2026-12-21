@@ -11,7 +11,7 @@ Paper-specific theorem tables are in [FMSD_THEOREMS.md](FMSD_THEOREMS.md) and [T
 - [Diagram.correct](Unified/Diagram.lean), [Program.spectrum](Unified/Program.lean): multi-format critical-radius spectra over positive-dimensional rational boxes.
 - [Legacy.binary_eq, Legacy.exact_eq](Unified/FrontEnd.lean), [Legacy.certificate_agreement](Unified/Agreement.lean): front-end equivalence and solver/certificate agreement across common denominators.
 - [Filtration.Regular.trivialize](Unified/Isotopy.lean), [Filtration.Regular.equivalence](Unified/Persistence.lean), [Filtration.Regular.preserves](Unified/ComponentMaps.lean): ambient isotopy, homotopy equivalence, and component bijections across collision-free intervals.
-- [Quotients.roots_reps](Unified/Enumeration.lean), [Quotients.representatives_spec, Quotients.count_spec, count_equiv](Unified/Levels.lean): equivalence of finite-grid polygonal classes and topological components.
+- [Quotients.roots_reps](Unified/Enumeration.lean), [Quotients.representatives_spec, Quotients.count_spec](Unified/Levels.lean), [count_equiv](Unified/Reports.lean): equivalence of finite-grid polygonal classes and topological components.
 - [Rails.exact_closed, Rails.exact_strict, Rails.program_phase, Rails.exact_answer](Unified/ExactRails.lean) and [Rails.broad_counts, Rails.uniform_window](Unified/RobustRails.lean): exact root-probe spectra and uniform count-preservation windows.
 - Acceleration equivalence: [RN.cover_eq_enum](RN32Proof/RankCover.lean), [prepared_eq](Unified/Memo.lean), [RN.prepared_binaryD, RN.prepared_rationalD](RN32Proof/Prepared.lean), [quick_eq](Unified/Quick.lean), [bracket_iff, index_eq, exact_round](Unified/Selector.lean), and [Wiring.Frame.batch_eq](RoundedGuards/FastWords.lean).
 

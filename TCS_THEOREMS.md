@@ -1,4 +1,10 @@
-# Theorem map for the counting paper
+# Theorem map for Paper 2 (TCS): *Counting Components of Rounded Addition Guards in Three Dimensions*
+
+This index maps every mathematical result in Sections 3–7 (matching Table A.2 of the manuscript) to its verified Lean 4.37.0 declaration:
+- **Sections 4–5 (Isolated slices, parallel rows, and serial chains)**: [`Rows*.lean`](#restricted-families-in-sections-4-and-5) below
+- **Section 3 (Boundary summaries and phase compression)**: [`Span*.lean`](#span-summaries-in-section-3) below
+- **Sections 6–7 (Normalized QBF circuit and sharp $> 2\varepsilon$ width threshold)**: [`RoundedGuards/*.lean`](#quantified-formulas-in-sections-6-and-7) below
+- **Section 6.8 & Sections 7.2–7.4 (Bitwise counting queries, exact probe spectra, parity readout, and Theorem 7.5 unit-supremum promise)**: [`Unified/*.lean`](#shared-unified-extensions-section-68-and-sections-7274) below and [ENDPOINT.md](ENDPOINT.md)
 
 ## Restricted families in Sections 4 and 5
 
@@ -44,4 +50,16 @@ The input to the quantified reduction is a `Wiring.Formula`. It has a nonempty p
 | Executable evaluation | [Wiring.evaluate_iff](RoundedGuards/Evaluation.lean) | The recursive Boolean evaluator agrees with the formula semantics. |
 | Faster generation | [Wiring.Frame.batch_eq](RoundedGuards/FastWords.lean) | One list construction followed by filling and vertical translation produces exactly the same three lists in the same order, with all multiplicities preserved. |
 
-The global geometric equivalence and the size inequalities are formalized. The Python preprocessing, text parser, output formatting and general Turing-machine time and space bounds are outside those proofs. The full list of 469 audited declarations is in [Audit.lean](Audit.lean).
+The global geometric equivalence and the size inequalities are formalized. The Python preprocessing, text parser, output formatting and general Turing-machine time and space bounds are outside those proofs. The standalone `TCS` export (`python -B export.py --paper TCS`) isolates the 90 `RoundedGuards` modules (**469** audited declarations), while the shared root [Audit.lean](Audit.lean) audits **1,269** declarations across all **297** modules, including the `Unified` extensions below.
+
+## Shared Unified Extensions (Section 6.8 and Sections 7.2–7.4)
+
+| Paper result | Lean declarations | What is checked |
+|---|---|---|
+| Lemma 2.2 (Cellular vs. topological count) | [Unified.count_equiv](Unified/Reports.lean) | Polygonal path-connectivity classes on any finite axis-aligned cellular grid coincide with topological connected components across arbitrary lower-dimensional contacts. |
+| Section 6.8, Theorem 1.1 (`FPSPACE(poly)` queries) | [Unified.CountingQueries.stream_queries and bit_reconstruction](Unified/CountingQueries.lean) | Connects binary QBF normalization to the three-list guard reduction under a uniform scale shift and reconstructs any natural count from output-length many parity queries. |
+| Theorem 7.2 & Theorem 7.4 (Exact probe spectra) | [Unified.Rails.exact_closed, exact_strict and exact_answer](Unified/ExactRails.lean) | Exact root-probe spectra $([0, s_t], [0, s_t))$ when true versus $(\varnothing, \varnothing)$ when false, and critical-margin readout at $s_t$. |
+| Corollary 7.3 (Uniform count window) | [Unified.Rails.broad_counts and uniform_window](Unified/RobustRails.lean) | Simultaneous persistence of $C, C^+, C + C^+$ whenever $2\varepsilon < s_t$, with a formula-independent shift $t = f + 1 + z$ covering $[0, E]$. |
+| Equation (23) (Sub-critical parity readout) | [CrossPaper.unit_gap, unit_readout and root_contact](Unified/CrossPaper.lean) | Recovers unit-scale critical attainment at $\varepsilon = 1$ from the translated-union count parity at $\eta = 1/4$ and links to minimum-clearance bottleneck safety. |
+| Theorem 7.5 (Promised supremum $1$) | [Unified.Rails.Endpoint.hardness and upper](Unified/PromiseComplexity.lean) (full map in [ENDPOINT.md](ENDPOINT.md)) | End-to-end binary de Bruijn QBF normalization, three-guard trapdoor bypass ($[0,1]$ vs. $[0,1)$ with both probes safe in $E_0(1)$), rule-writer step bounds, and bounded-countdown search. |
+

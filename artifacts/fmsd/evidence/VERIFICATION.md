@@ -1,6 +1,6 @@
 # Verification guide
 
-See [LEAN_MAP.md](LEAN_MAP.md) first for the new article, including the proof dependencies and executable controls in CriticalLayers and SceneCheck. The following guide covers both pinned RoundedGeometry 2.3 projects and their extensions under Lean 4.37.0. Start at the directory containing `check.py` and put the Lean toolchain on PATH. Each command is separate. Use a short extraction path on Windows. No network service or mathlib checkout is required for a Lean build with the pinned toolchain installed.
+See [LEAN_MAP.md](LEAN_MAP.md) first for the new article, including the proof dependencies and executable controls in CriticalLayers and SceneCheck. The following guide covers the unified `RoundedGeometry 2.4` root project (`../../../`), `CriticalLayers 1.0.0`, and `SceneCheck` under Lean 4.37.0. Start at the directory containing `check.py` and put the Lean toolchain on PATH. Each command is separate. Use a short extraction path on Windows. No network service or mathlib checkout is required for a Lean build with the pinned toolchain installed.
 
 | Command | What it checks |
 | --- | --- |
@@ -8,15 +8,15 @@ See [LEAN_MAP.md](LEAN_MAP.md) first for the new article, including the proof de
 | `python -B check.py --layers` | The complete CriticalLayers release, including the expanded review file, kernel replays and regenerated test data. |
 | `python -B check.py --scene` | Comparison against supplied true scene data, both kernel replays and the two-pin comparison client. |
 | `python -B check.py --integrity` | The outer archive manifest, including manuscript, inputs, tables, proofs and reproduction files. Run this before editing. |
-| `python -B check.py --lean` | The standalone project in `evidence/lean` and the paper-specific compiled tests. |
-| `python -B check.py --unified` | The complete shared release in `evidence/unified`. This calls its own verifier and includes application replays. |
+| `python -B check.py --lean` | Proofs-only verification of the repository root (`--proofs`) plus compiled `rn32_reference` and `rn32_margin_checker` replays. |
+| `python -B check.py --unified` | Full shared `RoundedGeometry 2.4` verification at the repository root (`../../../verify.py`), including all 7 compiled CLI suites. |
 | `python -B check.py --bridge` | An isolated build, audit and two fresh replays of the theorems relating the two articles. |
 | `python -B ../../verify.py --integrity` | The shared project's inner manifest and the local import closure of `RoundedGeometry`. |
 | `python -B ../../verify.py --proofs` | Build, axiom report and both fresh replays, omitting the native tests. |
 
-Run the scripts with assertions enabled. The shared verifier writes new logs under `evidence/unified/rerun/`. The compiled programs are built locally. The archive excludes temporary Lake files. Obtain both papers' shared theorems from either copy of the shared project. The projects have separate Lake roots and should be built in their own directories.
+Run the scripts with assertions enabled. The shared verifier writes new logs under `../../../rerun/` (or exported standalone `rerun/`). The compiled programs are built locally. The archive excludes temporary Lake files. Obtain both papers' shared theorems from either copy of the shared project. The projects have separate Lake roots and should be built in their own directories.
 
-Both baseline projects in the following table are unmodified extracts of RoundedGeometry 2.3 (Lean 4.37.0). The common Lean source revision is `1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c`. The archives used to construct this tree were identified by these SHA-256 values.
+In this unified `RoundedGeometry 2.4` repository (canonical Lean source revision `b52c9d392483a9ff384d5ecefa34a3129778a6c7a3a8dc76df9357a8e3840085`), standalone per-paper bundles (`FMSD`: 114 modules / 87 audits; `TCS`: 90 modules / 469 audits; `Endpoint`: 171 modules / 454 audits) are exported directly from the root via `python -B export.py`. For historical provenance, the earlier 2.3 archives (source revision `1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c`, pinned inside `CriticalLayers/Baseline`) had the following digests:
 
 | Inner tree | Archive | SHA-256 |
 | --- | --- | --- |
@@ -27,9 +27,9 @@ The release files preserve their own historical labels. For the present manuscri
 
 ## Scope of the shared proof
 
-The inventory for `RoundedGeometry` reaches 268 local modules. The 887 entries in `Audit.lean` are selected public declarations and overlap with the standalone audits. An audit checks the dependencies of each named declaration. It is distinct from a full kernel replay of the library root. The only allowed dependencies in these reports are `propext`, `Classical.choice` and `Quot.sound`. The geometric theorems over a linearly ordered field use `CompleteD` where a least-upper-bound property is required. Read the statements with their type and completeness hypotheses.
+The inventory for `RoundedGeometry 2.4` reaches 297 local modules. The 1,269 entries in root `Audit.lean` are selected public declarations (encompassing all 87 standalone FMSD declarations, 469 standalone TCS declarations, and 13 `CrossPaper` bridge declarations). An audit checks the dependencies of each named declaration. It is distinct from a full kernel replay of the library root. The only allowed dependencies in these reports are `propext`, `Classical.choice` and `Quot.sound`. The geometric theorems over a linearly ordered field use `CompleteD` where a least-upper-bound property is required. Read the statements with their type and completeness hypotheses.
 
-| Shared source under `evidence/unified/Unified/` | Result |
+| Shared source under `../../../Unified/` | Result |
 | --- | --- |
 | `Reports.lean` | `Unified.count_equiv` compares representatives of polygonal and topological components on a finite grid. `Unified.both_reports` resolves either margin query at nonnegative radius from one valid endpoint answer. |
 | `FrontEnd.lean`, `Agreement.lean` | `Unified.Legacy.from_binary` and `from_exact` connect parsed scenes to the mathematical solver. `certificate_agreement` requires success of the exact solver and acceptance of the certificate for the same scene. |
@@ -42,7 +42,7 @@ The native tests exercise 7,700 rational rank comparisons including 1,540 midpoi
 
 ## Standalone project
 
-The audit in `evidence/lean/Audit.lean` names 87 declarations. Start with the modules under `RN32Proof/`. The continuous limiting argument is in `CompactLimit.lean`. Read `Bottleneck.lean` for the quantifiers in Theorem 5. The absence of contact is required at every minimum-clearance point of some maximizing path. The reference search in `EndpointSolver.lean` filters the positive candidates by the pin clearances, uses the limiting test and then evaluates the closed test. The initial zero-radius check distinguishes no solution from a zero maximum.
+The standalone FMSD audit (`export.py --paper FMSD`) names 87 declarations. Start with the modules under `RN32Proof/`. The continuous limiting argument is in `CompactLimit.lean`. Read `Bottleneck.lean` for the quantifiers in Theorem 5. The absence of contact is required at every minimum-clearance point of some maximizing path. The reference search in `EndpointSolver.lean` filters the positive candidates by the pin clearances, uses the limiting test and then evaluates the closed test. The initial zero-radius check distinguishes no solution from a zero maximum.
 
 For Section 9 and Appendix D the finite rigid-motion count and the mixed-precision statements have their own scopes. Continuous displacement length uses the article's analysis of all walls and intervening intervals. The executable checks do not establish facts about an entire third-party application. The timing comparison uses archived launches.
 
@@ -50,7 +50,7 @@ Table S10 gives the binary results from `evidence/reference.py` and the shared t
 
 ## Connecting the count to the critical radius
 
-The separate module [CrossPaper.lean](../../../Unified/CrossPaper.lean) imports `RoundedGeometry`. To replay it run `python -B check.py --bridge` at the archive root. The wrapper checks the shared manifest, copies the listed files to a temporary project and adds one library target in that copy. It requires a local Lean 4.37.0 toolchain with both checkers on PATH. It preserves the shared release byte for byte. Fresh runs write to `evidence/bridge/rerun/`. Run `python -B ../../../bridge/verify.py` to execute the isolated build, axiom audit, and two fresh kernel replays (writing logs to `bridge/rerun/`). The audit covers 13 names in this extension separately from the 887 selected names in the shared release.
+The separate module [CrossPaper.lean](../../../Unified/CrossPaper.lean) imports `RoundedGeometry`. To replay it run `python -B check.py --bridge` at the archive root. The wrapper checks the shared manifest, copies the listed files to a temporary project and adds one library target in that copy. It requires a local Lean 4.37.0 toolchain with both checkers on PATH. It preserves the shared release byte for byte. Run `python -B check.py --bridge` (or `python -B ../../../bridge/verify.py`) to execute the isolated build, 13-declaration axiom audit, and two fresh kernel replays (writing logs to `../../../bridge/rerun/`); all 13 declarations are also integrated into root `Audit.lean` (1,269 total).
 
 | Declarations in `CrossPaper` | What is proved |
 | --- | --- |

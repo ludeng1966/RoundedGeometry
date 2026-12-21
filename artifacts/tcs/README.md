@@ -1,6 +1,6 @@
 # Counting Components of Rounded Addition Guards in Three Dimensions
 
-This directory contains the deterministic geometric scan suite, forward-rounding 3D block-flooding checks, eight-row QBF circuit ablations, figure/table verification data, and Theorem 7.5 unit-bypass regressions for Paper 2 (*Counting Components of Rounded Addition Guards in Three Dimensions*, TCS). The shared `RoundedGeometry 2.4` Lean 4.37.0 library resides at the [repository root](../../README.md), and the cross-paper bridge resides in [`../../bridge/`](../../Unified/CrossPaper.lean).
+This directory contains the deterministic geometric scan suite, forward-rounding 3D block-flooding checks, eight-row QBF circuit ablations, figure/table verification data, and Theorem 7.5 unit-bypass regressions for Paper 2 (*Counting Components of Rounded Addition Guards in Three Dimensions*, TCS). The shared `RoundedGeometry 2.4` Lean 4.37.0 library resides at the [repository root](../../README.md), and the cross-paper bridge resides in [`../../Unified/CrossPaper.lean`](../../Unified/CrossPaper.lean) (isolated replay harness in [`../../bridge/verify.py`](../../bridge/verify.py)).
 
 ## Independent experimental supplement & verification
 
@@ -50,7 +50,7 @@ python -B check.py --unified
 python -B check.py --bridge
 ~~~
 
-With Lean 4.37.0 on PATH, `--lean` verifies the shared Lean library at the repository root, builds `guard_words` with both kernel checkers, audits 103 selected declarations and compares 225 generated guard lists with Python. Run `--unified` separately to check the shared project, including its two fresh kernel replays, 887 declaration reports and the exact probe spectrum. This includes the modified list in Theorem 7.5. Run `--bridge` separately to build and replay 13 additional declarations covering marked counts, the exact solver answer and agreement with the prepared solver. See the [proof and reproduction guide](evidence/VERIFICATION.md).
+With Lean 4.37.0 on PATH, `--lean` verifies the shared `RoundedGeometry 2.4` library at the repository root (`297` modules, `1,269` audited declarations encompassing all `469` standalone TCS declarations), builds `guard_words` and `row_words` with both fresh kernel checkers, and compares all `225` QBF guard lists (`202,440` endpoint ranks), `426` parallel/serial row layouts (`40,384` endpoint ranks), and the Theorem 7.5 unit-bypass lists against Python. Run `--unified` to execute the full shared verifier (including native CLI regressions across both papers). Run `--bridge` separately to build and replay 13 additional declarations covering marked counts, the exact solver answer and agreement with the prepared solver. See the [proof and reproduction guide](evidence/VERIFICATION.md).
 
 ## How to inspect a geometric check
 
