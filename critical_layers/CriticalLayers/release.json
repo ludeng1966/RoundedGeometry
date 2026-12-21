@@ -8,7 +8,7 @@
     "revision": "1f21615719a319d6b63924112ff5a48355fcecb218202179f0f02752d1636e4c",
     "modules": 268,
     "audit": 887,
-    "sha256sums": "7ec31a6abee36b8ffa6da112bffbce7140f4ff067ee8b3f888353cd400106295"
+    "sha256sums": "f6505fde79f0de51904ccd1b27ceb4c81bb274e9f78b79aa39da513a9c8e8d8e"
   },
   "root": "CriticalLayers",
   "lean": "4.37.0",
